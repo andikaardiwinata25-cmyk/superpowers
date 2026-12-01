@@ -79,7 +79,7 @@ export const Scene04: React.FC = () => {
 					TINGGI AWAL · KINI ±138,5 M
 				</div>
 				<div style={{marginTop: 30, display: 'flex', alignItems: 'center', gap: 18, opacity: progress(frame, tFloors, 12)}}>
-					<span style={{background: COLORS.yellow, padding: '4px 12px', fontFamily: FONTS.display, fontWeight: 900, fontSize: 40, letterSpacing: '-0.02em', color: COLORS.black}}>
+					<span style={{background: COLORS.yellow, padding: '9px 16px 11px', lineHeight: 1, display: 'inline-block', fontFamily: FONTS.display, fontWeight: 900, fontSize: 40, letterSpacing: '-0.02em', color: COLORS.black}}>
 						≈ <DataCounter from={0} to={45} at={tCompare + 4} duration={Math.max(20, tFloors - tCompare)} size={59} style={{display: 'inline-block'}} /> LANTAI
 					</span>
 					<Tag kind="ilustrasi" />
@@ -90,7 +90,7 @@ export const Scene04: React.FC = () => {
 			<div style={{position: 'absolute', left: 72, top: 205, opacity: headlineB, transform: `translateY(${(1 - headlineB) * 30}px)`}}>
 				<DataCounter from={0} to={2300000} locale="en" at={tBlocks + 6} duration={Math.max(30, tMillion - tBlocks)} size={190} finalText="2.3 MILLION" />
 				<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 60, letterSpacing: '-0.025em', color: COLORS.black, lineHeight: 1, marginTop: 6}}>
-					<span style={{background: COLORS.yellow, padding: '0 12px'}}>STONE BLOCKS</span>
+					<span style={{background: COLORS.yellow, padding: '8px 16px 10px', display: 'inline-block', lineHeight: 1}}>STONE BLOCKS</span>
 				</div>
 				<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 21, letterSpacing: '0.08em', color: COLORS.charcoal, marginTop: 14}}>
 					PERKIRAAN · ±2,3 JUTA BLOK BATU

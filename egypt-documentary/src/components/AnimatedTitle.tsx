@@ -39,7 +39,7 @@ export const AnimatedTitle: React.FC<Props> = ({
 	font = FONTS.display,
 	weight = 900,
 	align = 'left',
-	lineHeight = 0.94,
+	lineHeight = 1.02,
 	letterSpacing = -0.03,
 	staggerFrames = 3,
 	markerDelay = 4,
@@ -78,8 +78,10 @@ export const AnimatedTitle: React.FC<Props> = ({
 						perspective: 900,
 					}}
 				>
-					{line.split(/\s+/).map((raw, wi) => {
+					{line.split(/\s+/).map((raw, wi, all) => {
 						const m0 = raw.match(/^\[(.+)\]([.,!?:;]*)$/);
+						// consecutive marked words share one continuous highlighter bar
+						const joinNext = Boolean(m0) && !m0![2] && /^\[.+\]/.test(all[wi + 1] ?? '');
 						const marked = Boolean(m0);
 						const word = m0 ? m0[1] : raw;
 						const trail = m0 ? m0[2] : '';
@@ -110,7 +112,8 @@ export const AnimatedTitle: React.FC<Props> = ({
 										style={{
 											position: 'relative',
 											display: 'inline-block',
-											padding: marked ? '0 0.08em' : 0,
+											padding: marked ? '0 0.14em' : 0,
+											margin: marked ? '0 0.02em' : 0,
 											color: marked && m > 0.5 ? markerTextColor : color,
 										}}
 									>
@@ -119,9 +122,10 @@ export const AnimatedTitle: React.FC<Props> = ({
 												style={{
 													position: 'absolute',
 													left: 0,
-													top: '0.08em',
-													bottom: '0.02em',
-													width: `${m * 100}%`,
+													// generous highlighter: extends above the caps and below the baseline
+													top: '-0.03em',
+													bottom: '-0.09em',
+													width: joinNext ? `calc(${m * 100}% + ${m * 0.3}em)` : `${m * 100}%`,
 													background: markerColor,
 													zIndex: -1,
 												}}

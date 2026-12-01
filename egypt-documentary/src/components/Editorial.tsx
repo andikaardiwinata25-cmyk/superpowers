@@ -49,7 +49,7 @@ export const ChapterTag: React.FC<{index: number; title: string; dark?: boolean}
 				textTransform: 'uppercase',
 			}}
 		>
-			<span style={{background: COLORS.yellow, color: COLORS.black, padding: '4px 10px', fontWeight: 800}}>
+			<span style={{background: COLORS.yellow, color: COLORS.black, padding: '6px 12px', fontWeight: 800, lineHeight: 1}}>
 				{String(index + 1).padStart(2, '0')}
 			</span>
 			<span style={{opacity: 0.85}}>{title}</span>

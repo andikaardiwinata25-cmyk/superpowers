@@ -111,8 +111,8 @@ export const Subtitle: React.FC<{
 						style={{
 							position: 'relative',
 							display: 'inline-block',
-							padding: w.key ? '0 8px' : 0,
-							margin: w.key ? '0 -8px' : 0,
+							padding: w.key ? '0 10px' : 0,
+							margin: w.key ? '0 -4px' : 0,
 							color: w.key && mark > 0.4 ? COLORS.black : base,
 							opacity: spoken ? 1 : 0.42,
 							transform: active ? 'translateY(-2px)' : 'none',
@@ -124,8 +124,8 @@ export const Subtitle: React.FC<{
 								style={{
 									position: 'absolute',
 									left: 0,
-									top: 6,
-									bottom: 2,
+									top: -3,
+									bottom: -5,
 									width: `${mark * 100}%`,
 									background: COLORS.yellow,
 									zIndex: -1,
