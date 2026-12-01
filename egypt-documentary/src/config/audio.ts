@@ -4,8 +4,8 @@ export const AUDIO = {
 	/** Sound of the opening clip: full level over the opening, ducked under narration, then hands over to the music bed. */
 	opening: {
 		enabled: true,
-		bed: 0.75,
-		underVoice: 0.14,
+		bed: 0.32, // the clip's own track is mastered hot (-11.5 LUFS)
+		underVoice: 0.07,
 		fadeOutSec: 3,
 	},
 	music: {

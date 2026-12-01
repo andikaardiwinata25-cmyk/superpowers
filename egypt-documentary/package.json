@@ -2,13 +2,14 @@
   "name": "egypt-documentary",
   "version": "1.0.0",
   "private": true,
-  "description": "Misteri Piramida Mesir — Vox-inspired vertical documentary explainer for Rehlata Tour (Remotion)",
+  "description": "Misteri Piramida Mesir \u2014 Vox-inspired vertical documentary explainer for Rehlata Tour (Remotion)",
   "scripts": {
     "studio": "remotion studio",
     "sync": "python3 scripts/sync_voiceover.py",
     "still": "remotion still MisteriPiramida out/still.png --frame=300",
-    "render": "remotion render MisteriPiramida out/misteri-piramida-mesir.mp4 --codec=h264 --crf=16 --audio-bitrate=320k",
-    "typecheck": "tsc --noEmit"
+    "render": "remotion render MisteriPiramida out/render.mp4 --codec=h264 --crf=16 --audio-bitrate=320k && bash scripts/master.sh out/render.mp4 out/misteri-piramida-mesir.mp4",
+    "typecheck": "tsc --noEmit",
+    "render:audio": "remotion render MisteriPiramida out/mix.wav --codec=wav"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",
