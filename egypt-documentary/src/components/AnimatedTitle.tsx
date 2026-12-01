@@ -1,0 +1,136 @@
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {COLORS, FONTS} from '../config/theme';
+import {EASE_OUT, progress} from './anim';
+
+type Props = {
+	/** Lines of text. Wrap a word in [brackets] to give it a yellow marker highlight. */
+	lines: string[];
+	at: number; // frame (relative to parent Sequence)
+	size?: number;
+	color?: string;
+	markerColor?: string;
+	markerTextColor?: string;
+	font?: string;
+	weight?: number;
+	align?: 'left' | 'center' | 'right';
+	lineHeight?: number;
+	letterSpacing?: number;
+	staggerFrames?: number;
+	/** Delay before the marker sweeps in, after the word appears. */
+	markerDelay?: number;
+	uppercase?: boolean;
+	style?: React.CSSProperties;
+	/** Frame at which the title exits (slides up and out). */
+	exitAt?: number;
+};
+
+/**
+ * Editorial kinetic headline: each word rises out of a mask, important words
+ * receive a yellow highlighter sweep.
+ */
+export const AnimatedTitle: React.FC<Props> = ({
+	lines,
+	at,
+	size = 112,
+	color = COLORS.paper,
+	markerColor = COLORS.yellow,
+	markerTextColor = COLORS.black,
+	font = FONTS.display,
+	weight = 900,
+	align = 'left',
+	lineHeight = 0.98,
+	letterSpacing = -0.02,
+	staggerFrames = 3,
+	markerDelay = 4,
+	uppercase = true,
+	style,
+	exitAt,
+}) => {
+	const frame = useCurrentFrame();
+	let wordIndex = 0;
+	const exit = exitAt === undefined ? 0 : progress(frame, exitAt, 12);
+
+	return (
+		<div
+			style={{
+				fontFamily: font,
+				fontWeight: weight,
+				fontSize: size,
+				lineHeight,
+				letterSpacing: `${letterSpacing}em`,
+				color,
+				textAlign: align,
+				textTransform: uppercase ? 'uppercase' : 'none',
+				opacity: 1 - exit,
+				transform: `translateY(${-exit * 40}px)`,
+				...style,
+			}}
+		>
+			{lines.map((line, li) => (
+				<div
+					key={li}
+					style={{
+						display: 'flex',
+						flexWrap: 'wrap',
+						justifyContent: align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start',
+						columnGap: '0.24em',
+					}}
+				>
+					{line.split(/\s+/).map((raw, wi) => {
+						const m0 = raw.match(/^\[(.+)\]([.,!?:;]*)$/);
+						const marked = Boolean(m0);
+						const word = m0 ? m0[1] : raw;
+						const trail = m0 ? m0[2] : '';
+						const start = at + wordIndex++ * staggerFrames;
+						const p = progress(frame, start, 16, EASE_OUT);
+						const m = marked ? progress(frame, start + markerDelay, 12, EASE_OUT) : 0;
+						return (
+							<span
+								key={wi}
+								style={{
+									display: 'inline-block',
+									overflow: 'hidden',
+									paddingBottom: '0.06em',
+									marginBottom: '-0.06em',
+								}}
+							>
+								<span
+									style={{
+										display: 'inline-block',
+										transform: `translateY(${(1 - p) * 105}%)`,
+									}}
+								>
+									<span
+										style={{
+											position: 'relative',
+											display: 'inline-block',
+											padding: marked ? '0 0.08em' : 0,
+											color: marked && m > 0.5 ? markerTextColor : color,
+										}}
+									>
+										{marked ? (
+											<span
+												style={{
+													position: 'absolute',
+													left: 0,
+													top: '0.08em',
+													bottom: '0.02em',
+													width: `${m * 100}%`,
+													background: markerColor,
+													zIndex: -1,
+												}}
+											/>
+										) : null}
+										{word}
+									</span>
+									{trail}
+								</span>
+							</span>
+						);
+					})}
+				</div>
+			))}
+		</div>
+	);
+};

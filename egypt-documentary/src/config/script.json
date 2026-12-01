@@ -1,0 +1,63 @@
+{
+  "_comment": "Canonical narration. *asterisks* mark keywords highlighted in yellow in the subtitles. Edit text here, then run `npm run sync` to rebuild timings.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Pembuka",
+      "sentences": [
+        "Bayangkan, *4.500 tahun* yang lalu, manusia berhasil membangun sebuah bangunan *raksasa* di tengah gurun.",
+        "Tanpa *crane,* tanpa *alat berat,* bahkan tanpa *teknologi modern* seperti yang kita kenal sekarang."
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Piramida Agung",
+      "sentences": [
+        "Bangunan itu adalah *Piramida Agung Giza,* salah satu peninggalan peradaban *Mesir Kuno* yang paling mengagumkan."
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Konteks Sejarah",
+      "sentences": [
+        "Piramida ini dibangun sekitar tahun *2560 sebelum Masehi,* pada masa pemerintahan *Firaun Khufu.*"
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Angka",
+      "sentences": [
+        "Tinggi awalnya mencapai *146,6 meter.*",
+        "Untuk membayangkannya, itu setara dengan gedung sekitar *45 lantai.*",
+        "Bangunan ini diperkirakan tersusun dari sekitar *2,3 juta* blok batu."
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Rekor Dunia",
+      "sentences": [
+        "Namun, bukan hanya ukurannya yang luar biasa.",
+        "Piramida Agung Giza pernah menjadi struktur buatan manusia *tertinggi di dunia* selama hampir *3.800 tahun.*"
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Misteri",
+      "sentences": [
+        "Lalu, muncul *pertanyaan besar.*",
+        "Bagaimana manusia pada zaman itu mampu *memindahkan* jutaan balok batu, menyusunnya dengan *presisi,* dan membangun struktur sebesar ini?",
+        "Hingga sekarang, para peneliti masih terus *mempelajari* teknik konstruksi yang digunakan dalam pembangunannya."
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Penutup",
+      "sentences": [
+        "Piramida ini bukan sekadar tumpukan batu di tengah gurun.",
+        "Ini adalah bukti *kecerdasan,* *kemampuan,* dan *kehebatan* peradaban manusia ribuan tahun yang lalu.",
+        "Dan ini baru satu dari sekian banyak *keajaiban* yang dimiliki Mesir.",
+        "Jelajahi kisah peradaban Mesir bersama *Rehlata Tour.*"
+      ]
+    }
+  ]
+}

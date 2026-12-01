@@ -1,0 +1,24 @@
+/** Mix settings. All values are linear gain (1 = unchanged). */
+export const AUDIO = {
+	voiceover: 1.0,
+	music: {
+		enabled: true,
+		bed: 0.3, // when nobody is speaking
+		underVoice: 0.11, // ducked level under narration
+		duckAttackSec: 0.25,
+		duckReleaseSec: 0.6,
+		fadeInSec: 1.2,
+		fadeOutSec: 2.5,
+	},
+	sfx: {
+		master: 0.55,
+		whoosh: 0.5,
+		impact: 0.75,
+		riser: 0.45,
+		pop: 0.35,
+		mapScan: 0.45,
+		counter: 0.22,
+		stone: 0.5,
+		shimmer: 0.45,
+	},
+} as const;

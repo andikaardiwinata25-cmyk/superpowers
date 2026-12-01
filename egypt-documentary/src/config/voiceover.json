@@ -1,0 +1,1777 @@
+{
+ "source": "estimated",
+ "file": null,
+ "durationSec": 92.14,
+ "words": [
+  {
+   "text": "Bayangkan,",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 0.0,
+   "end": 0.49
+  },
+  {
+   "text": "4.500",
+   "key": true,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 0.67,
+   "end": 1.91
+  },
+  {
+   "text": "tahun",
+   "key": true,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 1.93,
+   "end": 2.27
+  },
+  {
+   "text": "yang",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 2.29,
+   "end": 2.48
+  },
+  {
+   "text": "lalu,",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 2.5,
+   "end": 2.84
+  },
+  {
+   "text": "manusia",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 3.02,
+   "end": 3.51
+  },
+  {
+   "text": "berhasil",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 3.53,
+   "end": 4.02
+  },
+  {
+   "text": "membangun",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 4.04,
+   "end": 4.53
+  },
+  {
+   "text": "sebuah",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 4.55,
+   "end": 4.89
+  },
+  {
+   "text": "bangunan",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 4.91,
+   "end": 5.4
+  },
+  {
+   "text": "raksasa",
+   "key": true,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 5.42,
+   "end": 5.91
+  },
+  {
+   "text": "di",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 5.93,
+   "end": 6.12
+  },
+  {
+   "text": "tengah",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 6.14,
+   "end": 6.48
+  },
+  {
+   "text": "gurun.",
+   "key": false,
+   "scene": "s01",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 6.5,
+   "end": 6.84
+  },
+  {
+   "text": "Tanpa",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 7.29,
+   "end": 7.63
+  },
+  {
+   "text": "crane,",
+   "key": true,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 7.65,
+   "end": 7.99
+  },
+  {
+   "text": "tanpa",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 8.17,
+   "end": 8.51
+  },
+  {
+   "text": "alat",
+   "key": true,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 8.53,
+   "end": 8.87
+  },
+  {
+   "text": "berat,",
+   "key": true,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 8.89,
+   "end": 9.23
+  },
+  {
+   "text": "bahkan",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 9.41,
+   "end": 9.75
+  },
+  {
+   "text": "tanpa",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 9.77,
+   "end": 10.11
+  },
+  {
+   "text": "teknologi",
+   "key": true,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 10.13,
+   "end": 10.77
+  },
+  {
+   "text": "modern",
+   "key": true,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 10.79,
+   "end": 11.13
+  },
+  {
+   "text": "seperti",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 11.15,
+   "end": 11.64
+  },
+  {
+   "text": "yang",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 11.66,
+   "end": 11.85
+  },
+  {
+   "text": "kita",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 11.87,
+   "end": 12.21
+  },
+  {
+   "text": "kenal",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 12.23,
+   "end": 12.57
+  },
+  {
+   "text": "sekarang.",
+   "key": false,
+   "scene": "s01",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 12.59,
+   "end": 13.08
+  },
+  {
+   "text": "Bangunan",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 13.78,
+   "end": 14.27
+  },
+  {
+   "text": "itu",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 14.29,
+   "end": 14.63
+  },
+  {
+   "text": "adalah",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 14.65,
+   "end": 15.14
+  },
+  {
+   "text": "Piramida",
+   "key": true,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 15.16,
+   "end": 15.8
+  },
+  {
+   "text": "Agung",
+   "key": true,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 15.82,
+   "end": 16.16
+  },
+  {
+   "text": "Giza,",
+   "key": true,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 16.18,
+   "end": 16.52
+  },
+  {
+   "text": "salah",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 16.7,
+   "end": 17.04
+  },
+  {
+   "text": "satu",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 17.06,
+   "end": 17.4
+  },
+  {
+   "text": "peninggalan",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 17.42,
+   "end": 18.06
+  },
+  {
+   "text": "peradaban",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 18.08,
+   "end": 18.72
+  },
+  {
+   "text": "Mesir",
+   "key": true,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 18.74,
+   "end": 19.08
+  },
+  {
+   "text": "Kuno",
+   "key": true,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 19.1,
+   "end": 19.44
+  },
+  {
+   "text": "yang",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 19.46,
+   "end": 19.65
+  },
+  {
+   "text": "paling",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 19.67,
+   "end": 20.01
+  },
+  {
+   "text": "mengagumkan.",
+   "key": false,
+   "scene": "s02",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 20.03,
+   "end": 20.67
+  },
+  {
+   "text": "Piramida",
+   "key": false,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 21.37,
+   "end": 22.01
+  },
+  {
+   "text": "ini",
+   "key": false,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 22.03,
+   "end": 22.37
+  },
+  {
+   "text": "dibangun",
+   "key": false,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 22.39,
+   "end": 22.88
+  },
+  {
+   "text": "sekitar",
+   "key": false,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 22.9,
+   "end": 23.39
+  },
+  {
+   "text": "tahun",
+   "key": false,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 23.41,
+   "end": 23.75
+  },
+  {
+   "text": "2560",
+   "key": true,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 23.77,
+   "end": 25.46
+  },
+  {
+   "text": "sebelum",
+   "key": true,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 25.48,
+   "end": 25.97
+  },
+  {
+   "text": "Masehi,",
+   "key": true,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 25.99,
+   "end": 26.48
+  },
+  {
+   "text": "pada",
+   "key": false,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 26.66,
+   "end": 27.0
+  },
+  {
+   "text": "masa",
+   "key": false,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 27.02,
+   "end": 27.36
+  },
+  {
+   "text": "pemerintahan",
+   "key": false,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 27.38,
+   "end": 28.17
+  },
+  {
+   "text": "Firaun",
+   "key": true,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 28.19,
+   "end": 28.53
+  },
+  {
+   "text": "Khufu.",
+   "key": true,
+   "scene": "s03",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 28.55,
+   "end": 28.89
+  },
+  {
+   "text": "Tinggi",
+   "key": false,
+   "scene": "s04",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 29.59,
+   "end": 29.93
+  },
+  {
+   "text": "awalnya",
+   "key": false,
+   "scene": "s04",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 29.95,
+   "end": 30.44
+  },
+  {
+   "text": "mencapai",
+   "key": false,
+   "scene": "s04",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 30.46,
+   "end": 30.95
+  },
+  {
+   "text": "146,6",
+   "key": true,
+   "scene": "s04",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 30.97,
+   "end": 32.96
+  },
+  {
+   "text": "meter.",
+   "key": true,
+   "scene": "s04",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 32.98,
+   "end": 33.32
+  },
+  {
+   "text": "Untuk",
+   "key": false,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 33.77,
+   "end": 34.11
+  },
+  {
+   "text": "membayangkannya,",
+   "key": false,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 34.13,
+   "end": 34.92
+  },
+  {
+   "text": "itu",
+   "key": false,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 35.1,
+   "end": 35.44
+  },
+  {
+   "text": "setara",
+   "key": false,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 35.46,
+   "end": 35.95
+  },
+  {
+   "text": "dengan",
+   "key": false,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 35.97,
+   "end": 36.31
+  },
+  {
+   "text": "gedung",
+   "key": false,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 36.33,
+   "end": 36.67
+  },
+  {
+   "text": "sekitar",
+   "key": false,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 36.69,
+   "end": 37.18
+  },
+  {
+   "text": "45",
+   "key": true,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 37.2,
+   "end": 38.14
+  },
+  {
+   "text": "lantai.",
+   "key": true,
+   "scene": "s04",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 38.16,
+   "end": 38.5
+  },
+  {
+   "text": "Bangunan",
+   "key": false,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 38.95,
+   "end": 39.44
+  },
+  {
+   "text": "ini",
+   "key": false,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 39.46,
+   "end": 39.8
+  },
+  {
+   "text": "diperkirakan",
+   "key": false,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 39.82,
+   "end": 40.61
+  },
+  {
+   "text": "tersusun",
+   "key": false,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 40.63,
+   "end": 41.12
+  },
+  {
+   "text": "dari",
+   "key": false,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 41.14,
+   "end": 41.48
+  },
+  {
+   "text": "sekitar",
+   "key": false,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 41.5,
+   "end": 41.99
+  },
+  {
+   "text": "2,3",
+   "key": true,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 42.01,
+   "end": 42.8
+  },
+  {
+   "text": "juta",
+   "key": true,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 42.82,
+   "end": 43.16
+  },
+  {
+   "text": "blok",
+   "key": false,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 43.18,
+   "end": 43.37
+  },
+  {
+   "text": "batu.",
+   "key": false,
+   "scene": "s04",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 43.39,
+   "end": 43.73
+  },
+  {
+   "text": "Namun,",
+   "key": false,
+   "scene": "s05",
+   "sentence": 0,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 44.43,
+   "end": 44.77
+  },
+  {
+   "text": "bukan",
+   "key": false,
+   "scene": "s05",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 44.95,
+   "end": 45.29
+  },
+  {
+   "text": "hanya",
+   "key": false,
+   "scene": "s05",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 45.31,
+   "end": 45.65
+  },
+  {
+   "text": "ukurannya",
+   "key": false,
+   "scene": "s05",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 45.67,
+   "end": 46.31
+  },
+  {
+   "text": "yang",
+   "key": false,
+   "scene": "s05",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 46.33,
+   "end": 46.52
+  },
+  {
+   "text": "luar",
+   "key": false,
+   "scene": "s05",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 46.54,
+   "end": 46.73
+  },
+  {
+   "text": "biasa.",
+   "key": false,
+   "scene": "s05",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 46.75,
+   "end": 47.09
+  },
+  {
+   "text": "Piramida",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 47.54,
+   "end": 48.18
+  },
+  {
+   "text": "Agung",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 48.2,
+   "end": 48.54
+  },
+  {
+   "text": "Giza",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 48.56,
+   "end": 48.9
+  },
+  {
+   "text": "pernah",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 48.92,
+   "end": 49.26
+  },
+  {
+   "text": "menjadi",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 49.28,
+   "end": 49.77
+  },
+  {
+   "text": "struktur",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 49.79,
+   "end": 50.13
+  },
+  {
+   "text": "buatan",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 50.15,
+   "end": 50.49
+  },
+  {
+   "text": "manusia",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 50.51,
+   "end": 51.0
+  },
+  {
+   "text": "tertinggi",
+   "key": true,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 51.02,
+   "end": 51.51
+  },
+  {
+   "text": "di",
+   "key": true,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 51.53,
+   "end": 51.72
+  },
+  {
+   "text": "dunia",
+   "key": true,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 51.74,
+   "end": 52.08
+  },
+  {
+   "text": "selama",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 52.1,
+   "end": 52.59
+  },
+  {
+   "text": "hampir",
+   "key": false,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 52.61,
+   "end": 52.95
+  },
+  {
+   "text": "3.800",
+   "key": true,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 52.97,
+   "end": 54.36
+  },
+  {
+   "text": "tahun.",
+   "key": true,
+   "scene": "s05",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 54.38,
+   "end": 54.72
+  },
+  {
+   "text": "Lalu,",
+   "key": false,
+   "scene": "s06",
+   "sentence": 0,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 55.42,
+   "end": 55.76
+  },
+  {
+   "text": "muncul",
+   "key": false,
+   "scene": "s06",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 55.94,
+   "end": 56.28
+  },
+  {
+   "text": "pertanyaan",
+   "key": true,
+   "scene": "s06",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 56.3,
+   "end": 56.79
+  },
+  {
+   "text": "besar.",
+   "key": true,
+   "scene": "s06",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 56.81,
+   "end": 57.15
+  },
+  {
+   "text": "Bagaimana",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 57.6,
+   "end": 58.24
+  },
+  {
+   "text": "manusia",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 58.26,
+   "end": 58.75
+  },
+  {
+   "text": "pada",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 58.77,
+   "end": 59.11
+  },
+  {
+   "text": "zaman",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 59.13,
+   "end": 59.47
+  },
+  {
+   "text": "itu",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 59.49,
+   "end": 59.83
+  },
+  {
+   "text": "mampu",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 59.85,
+   "end": 60.19
+  },
+  {
+   "text": "memindahkan",
+   "key": true,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 60.21,
+   "end": 60.85
+  },
+  {
+   "text": "jutaan",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 60.87,
+   "end": 61.21
+  },
+  {
+   "text": "balok",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 61.23,
+   "end": 61.57
+  },
+  {
+   "text": "batu,",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 61.59,
+   "end": 61.93
+  },
+  {
+   "text": "menyusunnya",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 62.11,
+   "end": 62.75
+  },
+  {
+   "text": "dengan",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 62.77,
+   "end": 63.11
+  },
+  {
+   "text": "presisi,",
+   "key": true,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 63.13,
+   "end": 63.62
+  },
+  {
+   "text": "dan",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 63.8,
+   "end": 63.99
+  },
+  {
+   "text": "membangun",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 64.01,
+   "end": 64.5
+  },
+  {
+   "text": "struktur",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 64.52,
+   "end": 64.86
+  },
+  {
+   "text": "sebesar",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 64.88,
+   "end": 65.37
+  },
+  {
+   "text": "ini?",
+   "key": false,
+   "scene": "s06",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 65.39,
+   "end": 65.73
+  },
+  {
+   "text": "Hingga",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 66.18,
+   "end": 66.52
+  },
+  {
+   "text": "sekarang,",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 66.54,
+   "end": 67.03
+  },
+  {
+   "text": "para",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 67.21,
+   "end": 67.55
+  },
+  {
+   "text": "peneliti",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 67.57,
+   "end": 68.21
+  },
+  {
+   "text": "masih",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 68.23,
+   "end": 68.57
+  },
+  {
+   "text": "terus",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 68.59,
+   "end": 68.93
+  },
+  {
+   "text": "mempelajari",
+   "key": true,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 68.95,
+   "end": 69.74
+  },
+  {
+   "text": "teknik",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 69.76,
+   "end": 70.1
+  },
+  {
+   "text": "konstruksi",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 70.12,
+   "end": 70.61
+  },
+  {
+   "text": "yang",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 70.63,
+   "end": 70.82
+  },
+  {
+   "text": "digunakan",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 70.84,
+   "end": 71.48
+  },
+  {
+   "text": "dalam",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 71.5,
+   "end": 71.84
+  },
+  {
+   "text": "pembangunannya.",
+   "key": false,
+   "scene": "s06",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 71.86,
+   "end": 72.65
+  },
+  {
+   "text": "Piramida",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 73.35,
+   "end": 73.99
+  },
+  {
+   "text": "ini",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 74.01,
+   "end": 74.35
+  },
+  {
+   "text": "bukan",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 74.37,
+   "end": 74.71
+  },
+  {
+   "text": "sekadar",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 74.73,
+   "end": 75.22
+  },
+  {
+   "text": "tumpukan",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 75.24,
+   "end": 75.73
+  },
+  {
+   "text": "batu",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 75.75,
+   "end": 76.09
+  },
+  {
+   "text": "di",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 76.11,
+   "end": 76.3
+  },
+  {
+   "text": "tengah",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 76.32,
+   "end": 76.66
+  },
+  {
+   "text": "gurun.",
+   "key": false,
+   "scene": "s07",
+   "sentence": 0,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 76.68,
+   "end": 77.02
+  },
+  {
+   "text": "Ini",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 77.47,
+   "end": 77.81
+  },
+  {
+   "text": "adalah",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 77.83,
+   "end": 78.32
+  },
+  {
+   "text": "bukti",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 78.34,
+   "end": 78.68
+  },
+  {
+   "text": "kecerdasan,",
+   "key": true,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 78.7,
+   "end": 79.34
+  },
+  {
+   "text": "kemampuan,",
+   "key": true,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": true,
+   "sentEnd": false,
+   "start": 79.52,
+   "end": 80.01
+  },
+  {
+   "text": "dan",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 80.19,
+   "end": 80.38
+  },
+  {
+   "text": "kehebatan",
+   "key": true,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 80.4,
+   "end": 81.04
+  },
+  {
+   "text": "peradaban",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 81.06,
+   "end": 81.7
+  },
+  {
+   "text": "manusia",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 81.72,
+   "end": 82.21
+  },
+  {
+   "text": "ribuan",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 82.23,
+   "end": 82.57
+  },
+  {
+   "text": "tahun",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 82.59,
+   "end": 82.93
+  },
+  {
+   "text": "yang",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 82.95,
+   "end": 83.14
+  },
+  {
+   "text": "lalu.",
+   "key": false,
+   "scene": "s07",
+   "sentence": 1,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 83.16,
+   "end": 83.5
+  },
+  {
+   "text": "Dan",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 83.95,
+   "end": 84.14
+  },
+  {
+   "text": "ini",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 84.16,
+   "end": 84.5
+  },
+  {
+   "text": "baru",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 84.52,
+   "end": 84.86
+  },
+  {
+   "text": "satu",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 84.88,
+   "end": 85.22
+  },
+  {
+   "text": "dari",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 85.24,
+   "end": 85.58
+  },
+  {
+   "text": "sekian",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 85.6,
+   "end": 85.94
+  },
+  {
+   "text": "banyak",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 85.96,
+   "end": 86.3
+  },
+  {
+   "text": "keajaiban",
+   "key": true,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 86.32,
+   "end": 86.81
+  },
+  {
+   "text": "yang",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 86.83,
+   "end": 87.02
+  },
+  {
+   "text": "dimiliki",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 87.04,
+   "end": 87.68
+  },
+  {
+   "text": "Mesir.",
+   "key": false,
+   "scene": "s07",
+   "sentence": 2,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 87.7,
+   "end": 88.04
+  },
+  {
+   "text": "Jelajahi",
+   "key": false,
+   "scene": "s07",
+   "sentence": 3,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 88.49,
+   "end": 89.13
+  },
+  {
+   "text": "kisah",
+   "key": false,
+   "scene": "s07",
+   "sentence": 3,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 89.15,
+   "end": 89.49
+  },
+  {
+   "text": "peradaban",
+   "key": false,
+   "scene": "s07",
+   "sentence": 3,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 89.51,
+   "end": 90.15
+  },
+  {
+   "text": "Mesir",
+   "key": false,
+   "scene": "s07",
+   "sentence": 3,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 90.17,
+   "end": 90.51
+  },
+  {
+   "text": "bersama",
+   "key": false,
+   "scene": "s07",
+   "sentence": 3,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 90.53,
+   "end": 91.02
+  },
+  {
+   "text": "Rehlata",
+   "key": true,
+   "scene": "s07",
+   "sentence": 3,
+   "clauseEnd": false,
+   "sentEnd": false,
+   "start": 91.04,
+   "end": 91.53
+  },
+  {
+   "text": "Tour.",
+   "key": true,
+   "scene": "s07",
+   "sentence": 3,
+   "clauseEnd": false,
+   "sentEnd": true,
+   "start": 91.55,
+   "end": 91.74
+  }
+ ]
+}
