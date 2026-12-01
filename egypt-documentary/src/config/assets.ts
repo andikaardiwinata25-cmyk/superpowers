@@ -63,6 +63,8 @@ export const ASSETS = {
 			counter: staticFile('audio/sfx/counter.mp3'),
 			stone: staticFile('audio/sfx/stone-rumble.mp3'),
 			shimmer: staticFile('audio/sfx/shimmer.mp3'),
+			logoReveal: staticFile('audio/sfx/logo-reveal.mp3'), // airy whoosh → glass chime
+			sparkle: staticFile('audio/sfx/sparkle.mp3'), // golden glint
 		},
 	},
 } as const;

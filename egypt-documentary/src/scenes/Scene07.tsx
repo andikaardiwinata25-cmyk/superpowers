@@ -123,8 +123,9 @@ export const Scene07: React.FC = () => {
 			<Sfx name="whoosh" at={tAsk} />
 			<Sfx name="whoosh" at={tYou} volume={0.35} />
 			<Sfx name="whoosh" at={tHistory} volume={0.35} />
-			<Sfx name="whoosh" at={tOutro} />
-			<Sfx name="shimmer" at={tOutro + 6} />
+			{/* logo sting: chime as the star turns in, sparkle as "Tour" is drawn */}
+			<Sfx name="logoReveal" at={tOutro} />
+			<Sfx name="sparkle" at={tOutro + 34} />
 		</AbsoluteFill>
 	);
 };

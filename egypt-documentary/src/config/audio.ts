@@ -28,5 +28,7 @@ export const AUDIO = {
 		counter: 0.6, // digital counting under every moving number / build-up
 		stone: 0.5,
 		shimmer: 0.45,
+		logoReveal: 0.85,
+		sparkle: 0.6,
 	},
 } as const;
