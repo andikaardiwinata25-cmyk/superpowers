@@ -26,7 +26,13 @@ type Props = {
 	color?: string;
 	accent?: string;
 	labelSize?: number;
+	/** Hide the SVG event texts (when years are shown as LiquidGlassPill overlays instead). */
+	hideEventLabels?: boolean;
 };
+
+/** x position of a year on a timeline laid out with the same props. */
+export const timelineX = (year: number, x: number, width: number, domain: [number, number]) =>
+	x + ((year - domain[0]) / (domain[1] - domain[0])) * width;
 
 /** Horizontal editorial timeline (render inside a full-frame <svg>). */
 export const Timeline: React.FC<Props> = ({
@@ -41,9 +47,10 @@ export const Timeline: React.FC<Props> = ({
 	color = COLORS.paper,
 	accent = COLORS.yellow,
 	labelSize = 26,
+	hideEventLabels = false,
 }) => {
 	const frame = useCurrentFrame();
-	const sx = (year: number) => x + ((year - domain[0]) / (domain[1] - domain[0])) * width;
+	const sx = (year: number) => timelineX(year, x, width, domain);
 	const draw = progress(frame, drawAt, 24, EASE_IN_OUT);
 	const fp = fill ? progress(frame, fill.at, fill.duration, EASE_IN_OUT) : 0;
 
@@ -98,6 +105,7 @@ export const Timeline: React.FC<Props> = ({
 							stroke={e.highlight ? accent : color}
 							strokeWidth={3}
 						/>
+						{hideEventLabels ? null : (
 						<text
 							x={ex}
 							y={top ? y - stem - 52 : y + stem + 58}
@@ -109,7 +117,8 @@ export const Timeline: React.FC<Props> = ({
 						>
 							{e.label}
 						</text>
-						{e.sub ? (
+						)}
+						{e.sub && !hideEventLabels ? (
 							<text
 								x={ex}
 								y={top ? y - stem - 20 : y + stem + 92}

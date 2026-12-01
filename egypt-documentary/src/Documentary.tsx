@@ -10,7 +10,7 @@ import {COLORS} from './config/theme';
 import {FPS, INTRO, SCENES, SceneId, TOTAL_FRAMES, VO, isSpeaking, sec} from './config/timing';
 import {Scene01} from './scenes/Scene01';
 import {Scene02} from './scenes/Scene02';
-import {Scene03} from './scenes/Scene03';
+import {Scene03, khufuStart} from './scenes/Scene03';
 import {Scene04} from './scenes/Scene04';
 import {Scene05} from './scenes/Scene05';
 import {Scene06} from './scenes/Scene06';
@@ -116,6 +116,7 @@ const SceneDolly: React.FC<{children: React.ReactNode; enabled: boolean}> = ({ch
 
 export const Documentary: React.FC = () => {
 	const s07 = SCENES.find((s) => s.id === 's07')!;
+	const s03 = SCENES.find((s) => s.id === 's03')!;
 	return (
 		<AbsoluteFill style={{background: COLORS.black}}>
 			<Sequence durationInFrames={sec(INTRO.videoSec)} name="Opening clip">
@@ -136,7 +137,10 @@ export const Documentary: React.FC = () => {
 			<Grain />
 
 			{/* subtitles sit under the transition panels so a wipe cleanly covers everything */}
-			<Subtitle darkFromFrame={s07.from + outroStart()} />
+			<Subtitle
+				darkFromFrame={s07.from + outroStart()}
+				overrides={[{from: s03.from + khufuStart(), to: s03.from + s03.durationInFrames, theme: 'light'}]}
+			/>
 
 			{SCENES.slice(1).map((s) => {
 				const kind = TRANSITION_IN[s.id];

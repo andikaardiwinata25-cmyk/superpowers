@@ -25,7 +25,7 @@ export const AUDIO = {
 		riser: 0.45,
 		pop: 0.35,
 		mapScan: 0.45,
-		counter: 0.22,
+		counter: 0.6, // digital counting under every moving number / build-up
 		stone: 0.5,
 		shimmer: 0.45,
 	},

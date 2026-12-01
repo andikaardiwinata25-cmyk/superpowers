@@ -167,9 +167,14 @@ export const Footnote: React.FC<{text: string; dark?: boolean; at?: number; y?: 
 	);
 };
 
-/** One-shot sound effect at a frame (relative to the parent Sequence). */
-export const Sfx: React.FC<{name: SfxName; at: number; volume?: number; maxSec?: number}> = ({name, at, volume, maxSec = 6}) => (
-	<Sequence from={Math.max(0, at)} durationInFrames={Math.round(maxSec * 30)} layout="none" name={`sfx:${name}`}>
-		<Audio src={ASSETS.audio.sfx[name]} volume={(volume ?? AUDIO.sfx[name]) * AUDIO.sfx.master} />
-	</Sequence>
-);
+/** One-shot sound effect at a frame (relative to the parent Sequence), with a short fade-out when trimmed. */
+export const Sfx: React.FC<{name: SfxName; at: number; volume?: number; maxSec?: number}> = ({name, at, volume, maxSec = 6}) => {
+	const dur = Math.max(2, Math.round(maxSec * 30));
+	const gain = (volume ?? AUDIO.sfx[name]) * AUDIO.sfx.master;
+	const fade = Math.min(8, Math.floor(dur / 2));
+	return (
+		<Sequence from={Math.max(0, at)} durationInFrames={dur} layout="none" name={`sfx:${name}`}>
+			<Audio src={ASSETS.audio.sfx[name]} volume={(f) => gain * Math.min(1, (dur - f) / fade)} />
+		</Sequence>
+	);
+};

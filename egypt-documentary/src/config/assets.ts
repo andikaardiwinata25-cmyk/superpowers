@@ -21,12 +21,17 @@ export const ASSETS = {
 	},
 	historical: {
 		papyrus: staticFile('assets/historical/hieroglyph-papyrus.jpg'),
+		khufu: staticFile('assets/historical/khufu-painting.jpg'), // client-supplied painting (illustration)
 		patternDark: staticFile('assets/historical/hieroglyph-pattern-dark.jpg'),
 		scholar: staticFile('assets/historical/scholar-hieroglyph-wall.jpg'),
 		stone: staticFile('assets/historical/inscribed-stone.jpg'),
 	},
 	maps: {
 		nile: staticFile('assets/maps/nile-antique-map.jpg'),
+		// client-supplied maps for scene 03 (world → Egypt → Nile delta)
+		world: staticFile('assets/maps/world-parchment.jpg'), // 1200x800
+		egypt: staticFile('assets/maps/egypt-nile-illustrated.jpg'), // 1100x844
+		delta: staticFile('assets/maps/nile-delta-illustrated.jpg'), // 1200x1177
 		parchment: staticFile('assets/maps/parchment-astrolabe.jpg'),
 	},
 	infographic: {

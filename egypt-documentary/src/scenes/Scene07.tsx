@@ -68,7 +68,7 @@ export const Scene07: React.FC = () => {
 				/>
 			</div>
 
-			<BrandOutro at={tOutro} ctaAt={tCta} />
+			<BrandOutro at={tOutro} />
 
 			{frame < tOutro ? <ChapterTag index={6} title={S.title} /> : null}
 			<Sfx name="whoosh" at={tWonder - 4} volume={0.35} />

@@ -59,12 +59,17 @@ export const buildPhrases = (words: Word[]): Phrase[] => {
 const PHRASES = buildPhrases(WORDS);
 
 /** `darkFromFrame`: phrases starting after this frame use black text (e.g. over the paper end card). */
-export const Subtitle: React.FC<{darkFromFrame?: number}> = ({darkFromFrame = Infinity}) => {
+export const Subtitle: React.FC<{
+	darkFromFrame?: number;
+	/** Per-range colour overrides (absolute frames), e.g. a dark photo inside a paper scene. */
+	overrides?: {from: number; to: number; theme: SubtitleTheme}[];
+}> = ({darkFromFrame = Infinity, overrides = []}) => {
 	const frame = useCurrentFrame();
 	const phrase = useMemo(() => PHRASES.find((p) => frame >= p.from && frame < p.to), [frame]);
 	if (!phrase) return null;
 
-	const theme: SubtitleTheme = phrase.from >= darkFromFrame ? 'dark' : SUBTITLE_THEME[phrase.scene];
+	const override = overrides.find((o) => phrase.from + 3 >= o.from && phrase.from < o.to);
+	const theme: SubtitleTheme = override ? override.theme : phrase.from >= darkFromFrame ? 'dark' : SUBTITLE_THEME[phrase.scene];
 	const base = theme === 'light' ? COLORS.paper : COLORS.black;
 	const t = frame / FPS;
 	const enter = progress(frame, phrase.from, 6, EASE_OUT);

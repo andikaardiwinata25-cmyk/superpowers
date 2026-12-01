@@ -182,9 +182,13 @@ export const Scene04: React.FC = () => {
 			<Sfx name="counter" at={tMeasure} maxSec={Math.max(1, (tValue - tMeasure) / 30)} />
 			<Sfx name="impact" at={tValue} volume={0.4} />
 			<Sfx name="pop" at={tFloors} />
+			{/* digital counting under the tower build + floor counter */}
+			<Sfx name="counter" at={tCompare + 4} maxSec={Math.max(1, (tFloors - tCompare + 4) / 30)} />
 			<Sfx name="stone" at={tBlocks + 4} />
 			<Sfx name="stone" at={tBlocks + 4 + Math.round(blockSpan / 2)} volume={0.35} />
 			<Sfx name="impact" at={tMillion} volume={0.4} />
+			{/* digital counting under the block assembly + 2.3 million counter */}
+			<Sfx name="counter" at={tBlocks + 4} maxSec={Math.max(1.5, (Math.max(blockSpan, tMillion - tBlocks) + 6) / 30)} />
 		</AbsoluteFill>
 	);
 };

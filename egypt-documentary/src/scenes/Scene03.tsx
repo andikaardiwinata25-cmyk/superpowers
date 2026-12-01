@@ -1,79 +1,168 @@
 import React from 'react';
-import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, useCurrentFrame} from 'remotion';
 import {AnimatedTitle} from '../components/AnimatedTitle';
 import {EASE_IN_OUT, EASE_OUT, progress} from '../components/anim';
-import {ChapterTag, Footnote, Sfx, Tag} from '../components/Editorial';
-import {MapAnimation} from '../components/MapAnimation';
-import {Timeline} from '../components/Timeline';
+import {ChapterTag, Sfx, Tag} from '../components/Editorial';
+import {LiquidGlassPill} from '../components/LiquidGlassPill';
+import {Timeline, timelineX} from '../components/Timeline';
 import {ASSETS} from '../config/assets';
 import {COLORS, FONTS} from '../config/theme';
 import {cues, scene} from '../config/timing';
 
-const GIZA = {lon: 31.1342, lat: 29.9792};
+/** Frame (scene-relative) where the Khufu painting takes over — used for subtitle colour. */
+export const khufuStart = () => cues('s03')('Firaun Khufu') - 6;
 
-/** 03 — Context: globe → Africa → Egypt → Giza, date + timeline, then Pharaoh Khufu. */
+type MapPhotoProps = {
+	src: string;
+	w: number; // natural image size
+	h: number;
+	focus: [number, number]; // point of interest in image pixels
+	anchor?: [number, number]; // where the focus sits on screen
+	scale: number;
+	opacity: number;
+	tilt?: number;
+	marker?: {at: number; label: string; sub?: string};
+};
+
+/** A photographic/illustrated map, positioned so `focus` stays on `anchor` while zooming. */
+const MapPhoto: React.FC<MapPhotoProps> = ({src, w, h, focus, anchor = [540, 760], scale, opacity, tilt = 0, marker}) => {
+	const frame = useCurrentFrame();
+	const mp = marker ? progress(frame, marker.at, 16, EASE_OUT) : 0;
+	const pulse = marker ? (((frame - marker.at) % 40) + 40) % 40 / 40 : 0;
+	return (
+		<AbsoluteFill style={{opacity, perspective: 1600}}>
+			<AbsoluteFill style={{transform: `rotateX(${tilt}deg)`, transformOrigin: `${anchor[0]}px ${anchor[1]}px`}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 0,
+						top: 0,
+						width: w,
+						height: h,
+						transformOrigin: '0 0',
+						transform: `translate(${anchor[0] - focus[0] * scale}px, ${anchor[1] - focus[1] * scale}px) scale(${scale})`,
+					}}
+				>
+					<Img src={src} style={{width: w, height: h, display: 'block'}} />
+				</div>
+				{marker && mp > 0 ? (
+					<div style={{position: 'absolute', left: anchor[0], top: anchor[1]}}>
+						<div
+							style={{
+								position: 'absolute',
+								left: -22 - pulse * 40,
+								top: -22 - pulse * 40,
+								width: 44 + pulse * 80,
+								height: 44 + pulse * 80,
+								borderRadius: 9999,
+								border: `4px solid ${COLORS.yellow}`,
+								opacity: (1 - pulse) * mp,
+							}}
+						/>
+						<div
+							style={{
+								position: 'absolute',
+								left: -13,
+								top: -13,
+								width: 26,
+								height: 26,
+								borderRadius: 9999,
+								background: COLORS.yellow,
+								border: `4px solid ${COLORS.black}`,
+								transform: `scale(${mp})`,
+							}}
+						/>
+					</div>
+				) : null}
+			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
+/** 03 — Context: world map → illustrated Egypt → Nile delta at Giza, date + timeline, then Pharaoh Khufu. */
 export const Scene03: React.FC = () => {
 	const frame = useCurrentFrame();
 	const S = scene('s03');
 	const c = cues('s03');
 	const tBuilt = c('dibangun');
+	const tEgypt = c('sekitar');
+	const tGiza = c('tahun');
 	const tYear = c('2560');
 	const tKhufu = c('Firaun Khufu');
+	const kStart = khufuStart();
 	const end = S.durationInFrames;
 
-	const mapKeys = [
-		{at: 0, lon: 5, lat: 18, scale: 330},
-		{at: tBuilt, lon: 22, lat: 8, scale: 560},
-		{at: c('sekitar'), lon: 30, lat: 27, scale: 1900},
-		{at: tYear, lon: 30.8, lat: 28.6, scale: 3300},
-		{at: end, lon: 31.0, lat: 29.2, scale: 3800},
-	];
+	const ease = (a: number, b: number) => interpolate(frame, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE_IN_OUT});
 
-	const date = progress(frame, tYear, 16, EASE_OUT);
-	const khufuIn = progress(frame, tKhufu - 6, 18, EASE_IN_OUT);
+	// world map: push towards Egypt
+	const worldS = 1.5 * Math.pow(4.2 / 1.5, ease(4, tEgypt + 8)); // whole world → Egypt (log zoom)
+	const worldO = 1 - progress(frame, tEgypt - 4, 12);
+	// illustrated Egypt & Nile map
+	const egyptS = 3.0 + 1.3 * ease(tEgypt - 4, tYear + 8);
+	const egyptO = progress(frame, tEgypt - 4, 12) * (1 - progress(frame, tYear - 6, 12));
+	// illustrated Nile delta, pyramids of Giza
+	const deltaS = 2.35 + 0.35 * ease(tYear - 6, kStart + 20);
+	const deltaO = progress(frame, tYear - 6, 12);
+
+	const khufuIn = progress(frame, kStart, 20, EASE_IN_OUT);
+	const TL = {x: 110, y: 1225, width: 860, domain: [-3000, 2026] as [number, number]};
 
 	return (
 		<AbsoluteFill style={{background: COLORS.paper}}>
-			<Img
-				src={ASSETS.maps.parchment}
-				style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.12, mixBlendMode: 'multiply'}}
-			/>
-			{/* map plane tilts back into 3D as we arrive in Egypt */}
-			<AbsoluteFill style={{perspective: 1500}}>
-			<AbsoluteFill style={{transform: `rotateX(${24 * progress(frame, c('sekitar'), 40, EASE_IN_OUT)}deg) rotateZ(${-4 * progress(frame, c('sekitar'), 60, EASE_IN_OUT)}deg) scale(${1 + 0.12 * progress(frame, c('sekitar'), 40, EASE_IN_OUT)})`, transformOrigin: '50% 55%'}}>
-			<MapAnimation
-				keys={mapKeys}
-				cy={820}
-				highlight={{id: '818', at: tBuilt + 6, label: 'MESIR', labelLonLat: [29.2, 25.2]}}
-				nileAt={c('sekitar')}
-				marker={{...GIZA, at: c('tahun'), label: 'GIZA', sub: 'Tepi barat Sungai Nil'}}
-			/>
+			<MapPhoto src={ASSETS.maps.world} w={1200} h={800} focus={[632, 365]} scale={worldS} opacity={worldO} tilt={6 * ease(0, tEgypt)} />
+			{/* Egypt glow on the world map */}
+			<AbsoluteFill style={{opacity: worldO * progress(frame, 6, 14)}}>
+				<div
+					style={{
+						position: 'absolute',
+						left: 540 - 140,
+						top: 760 - 140,
+						width: 280,
+						height: 280,
+						borderRadius: 9999,
+						border: `5px solid ${COLORS.yellow}`,
+						boxShadow: '0 0 40px rgba(255,213,42,0.7), inset 0 0 40px rgba(255,213,42,0.35)',
+						transform: `scale(${(1.3 - 0.3 * progress(frame, 6, 16, EASE_OUT)) * (worldS / 2.6)})`,
+					}}
+				/>
+				<div style={{position: 'absolute', left: 0, right: 0, top: 940, display: 'flex', justifyContent: 'center'}}>
+					<LiquidGlassPill text="MESIR" at={10} size={40} tone="light" dot={false} />
+				</div>
 			</AbsoluteFill>
-			</AbsoluteFill>
+			<MapPhoto src={ASSETS.maps.egypt} w={1100} h={844} focus={[505, 238]} anchor={[540, 700]} scale={egyptS} opacity={egyptO} tilt={8 * ease(tEgypt, tYear)} marker={{at: tGiza - 2, label: 'GIZA'}} />
+			<MapPhoto src={ASSETS.maps.delta} w={1200} h={1177} focus={[243, 391]} scale={deltaS} opacity={deltaO} tilt={10 - 4 * ease(tYear, end)} marker={{at: tYear + 4, label: 'GIZA'}} />
 
-			{/* date block */}
-			<div style={{position: 'absolute', left: 72, top: 200, opacity: date, transform: `translateY(${(1 - date) * -20}px)`}}>
-				<div style={{display: 'inline-block', background: COLORS.black, padding: '14px 24px 18px'}}>
-					<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 78, lineHeight: 1, color: COLORS.yellow, letterSpacing: '-0.035em'}}>
-						c. 2560 BCE
-					</div>
-				</div>
-				<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 22, color: COLORS.black, marginTop: 12, letterSpacing: '0.06em'}}>
-					± 2560 SEBELUM MASEHI · DINASTI KE-4
-				</div>
+			{/* place label */}
+			<div
+				style={{
+					position: 'absolute',
+					left: 0,
+					right: 0,
+					top: 820,
+					display: 'flex',
+					justifyContent: 'center',
+					opacity: 1 - progress(frame, kStart - 6, 8),
+				}}
+			>
+				<LiquidGlassPill text="GIZA" sub="tepi barat Sungai Nil" at={tGiza + 2} size={40} tone="light" dot={false} />
 			</div>
 
-			{/* timeline strip */}
+			{/* soft paper fade at the bottom keeps subtitles legible on busy maps */}
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(243,240,232,0) 60%, rgba(243,240,232,0.85) 70%, rgba(243,240,232,0.95) 100%)'}} />
+
+			{/* date: liquid glass oval */}
+			<div style={{position: 'absolute', left: 72, top: 205}}>
+				<LiquidGlassPill text="c. 2560 BCE" sub="± 2560 sebelum Masehi · Dinasti ke-4" at={tYear} size={66} tone="light" />
+			</div>
+
+			{/* timeline with glass year ovals */}
 			<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-				<rect x={0} y={1110} width={1080} height={200} fill={COLORS.paper} opacity={0.9 * progress(frame, tYear, 10)} />
 				<Timeline
-					x={96}
-					y={1230}
-					width={880}
-					domain={[-3000, 2026]}
+					{...TL}
 					drawAt={tYear}
 					color={COLORS.black}
 					accent={COLORS.black}
+					hideEventLabels
 					ticks={[
 						{year: -3000, label: '3000 SM'},
 						{year: -2000, label: '2000 SM'},
@@ -83,87 +172,61 @@ export const Scene03: React.FC = () => {
 						{year: 2026},
 					]}
 					events={[
-						{year: -2560, label: '2560 SM', at: tYear + 8, highlight: true, side: 'top'},
-						{year: 2026, label: 'HARI INI', at: tYear + 18, side: 'top'},
+						{year: -2560, label: '', at: tYear + 8, highlight: true, side: 'top'},
+						{year: 2026, label: '', at: tYear + 18, side: 'top'},
 					]}
 					labelSize={24}
 				/>
 			</svg>
+			<div style={{position: 'absolute', left: Math.max(60, timelineX(-2560, TL.x, TL.width, TL.domain) - 40), top: TL.y - 150}}>
+				<LiquidGlassPill text="2560 SM" at={tYear + 12} size={30} tone="light" />
+			</div>
+			<div style={{position: 'absolute', right: 1080 - timelineX(2026, TL.x, TL.width, TL.domain) - 30, top: TL.y - 150}}>
+				<LiquidGlassPill text="HARI INI" at={tYear + 22} size={30} tone="light" dot={false} />
+			</div>
 
-			{/* Pharaoh Khufu panel slides in */}
-			<AbsoluteFill style={{transform: `perspective(1400px) translateX(${(1 - khufuIn) * 105}%) rotateY(${(1 - khufuIn) * -55}deg)`, transformOrigin: '0% 50%'}}>
-				<div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 1350, background: COLORS.black, overflow: 'hidden'}}>
+			{/* Pharaoh Khufu — full-bleed painting swings in in 3D */}
+			<AbsoluteFill
+				style={{
+					opacity: khufuIn > 0 ? 1 : 0,
+					transform: `perspective(1500px) translateX(${(1 - khufuIn) * 100}%) rotateY(${(1 - khufuIn) * -60}deg)`,
+					transformOrigin: '0% 50%',
+					background: COLORS.black,
+				}}
+			>
+				<AbsoluteFill style={{overflow: 'hidden'}}>
 					<Img
-						src={ASSETS.historical.papyrus}
+						src={ASSETS.historical.khufu}
 						style={{
-							position: 'absolute',
-							inset: 0,
 							width: '100%',
 							height: '100%',
 							objectFit: 'cover',
-							opacity: 0.38,
-							filter: 'sepia(0.3) contrast(1.1)',
-							transform: `scale(${1.1 + 0.05 * progress(frame, tKhufu, end - tKhufu)})`,
+							objectPosition: '30% 40%',
+							transform: `scale(${1.12 - 0.08 * progress(frame, kStart, end - kStart + 20)}) translateY(${-16 * progress(frame, kStart, end - kStart + 20)}px)`,
+							filter: 'saturate(0.95) contrast(1.05)',
 						}}
 					/>
-					<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(17,17,17,0.2), rgba(17,17,17,0.92) 70%)'}} />
-					{/* cartouche */}
-					<svg width={200} height={433} style={{position: 'absolute', right: 110, top: 300, transform: `perspective(900px) rotateY(${(1 - khufuIn) * 70 - 12 + 6 * Math.sin(frame / 30)}deg)`}} viewBox="0 0 240 520">
-						<rect
-							x={20}
-							y={20}
-							width={200}
-							height={450}
-							rx={100}
-							fill="none"
-							stroke={COLORS.yellow}
-							strokeWidth={10}
-							pathLength={1}
-							strokeDasharray={1}
-							strokeDashoffset={1 - progress(frame, tKhufu, 24, EASE_IN_OUT)}
-						/>
-						<line x1={40} x2={200} y1={500} y2={500} stroke={COLORS.yellow} strokeWidth={12} opacity={progress(frame, tKhufu + 18, 8)} />
-						<text
-							x={120}
-							y={245}
-							textAnchor="middle"
-							fill={COLORS.paper}
-							fontFamily={FONTS.display}
-							fontWeight={900}
-							fontSize={58}
-							letterSpacing="0.1em"
-							writingMode="tb"
-							opacity={progress(frame, tKhufu + 10, 12)}
-						>
-							KHUFU
-						</text>
-					</svg>
-					<div style={{position: 'absolute', left: 72, top: 800, right: 72}}>
-						<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 22, letterSpacing: '0.24em', color: COLORS.yellow, opacity: khufuIn}}>
-							FIRAUN
-						</div>
-						<AnimatedTitle lines={['KHUFU']} at={tKhufu} size={210} color={COLORS.paper} />
-						<div style={{fontFamily: FONTS.body, fontWeight: 600, fontSize: 24, lineHeight: 1.32, color: COLORS.paper, opacity: progress(frame, tKhufu + 12, 14), marginTop: 14}}>
-							Raja Dinasti ke-4, Kerajaan Lama Mesir.
-							<br />
-							Orang Yunani menyebutnya <b>Cheops</b>.
-						</div>
-						<div style={{marginTop: 26, opacity: progress(frame, tKhufu + 20, 12)}}>
-							<Tag kind="fakta" style={{background: COLORS.yellow, color: COLORS.black, borderColor: COLORS.yellow}} />
-							<span style={{fontFamily: FONTS.body, fontWeight: 600, fontSize: 20, color: COLORS.paper, marginLeft: 14, opacity: 0.8}}>
-								Patung utuhnya yang dikenal hanya setinggi ±7,5 cm
-							</span>
-						</div>
+				</AbsoluteFill>
+				<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0) 22%, rgba(17,17,17,0) 45%, rgba(17,17,17,0.85) 68%, rgba(17,17,17,0.92) 100%)'}} />
+				<div style={{position: 'absolute', left: 72, right: 72, top: 1000}}>
+					<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 22, letterSpacing: '0.24em', color: COLORS.yellow, opacity: khufuIn}}>FIRAUN</div>
+					<AnimatedTitle lines={['KHUFU']} at={tKhufu} size={200} color={COLORS.paper} />
+					<div style={{fontFamily: FONTS.body, fontWeight: 600, fontSize: 24, lineHeight: 1.32, color: COLORS.paper, opacity: progress(frame, tKhufu + 10, 14), marginTop: 12}}>
+						Raja Dinasti ke-4, Kerajaan Lama Mesir. Orang Yunani menyebutnya <b>Cheops</b>.
+					</div>
+					<div style={{marginTop: 16, opacity: progress(frame, tKhufu + 16, 12)}}>
+						<Tag kind="ilustrasi" style={{color: COLORS.paper, borderColor: 'rgba(243,240,232,0.6)'}} />
 					</div>
 				</div>
 			</AbsoluteFill>
 
-			{khufuIn < 0.5 ? <Footnote dark text="Peta: Natural Earth · Alur Sungai Nil disederhanakan" y={1330} /> : null}
 			<ChapterTag index={2} title={S.title} dark={khufuIn < 0.5} />
 			<Sfx name="mapScan" at={tBuilt} />
-			<Sfx name="pop" at={c('tahun')} />
+			<Sfx name="whoosh" at={tEgypt - 6} volume={0.35} />
+			<Sfx name="pop" at={tGiza} />
 			<Sfx name="impact" at={tYear} volume={0.45} />
-			<Sfx name="whoosh" at={tKhufu - 8} />
+			<Sfx name="pop" at={tYear + 12} volume={0.25} />
+			<Sfx name="whoosh" at={kStart} />
 		</AbsoluteFill>
 	);
 };

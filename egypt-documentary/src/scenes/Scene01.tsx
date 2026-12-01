@@ -4,6 +4,7 @@ import {AnimatedTitle} from '../components/AnimatedTitle';
 import {EASE_IN_OUT, EASE_OUT, progress} from '../components/anim';
 import {DataCounter} from '../components/DataCounter';
 import {ChapterTag, Sfx} from '../components/Editorial';
+import {LiquidGlassPill} from '../components/LiquidGlassPill';
 import {GRADE, ImageParallax} from '../components/ImageParallax';
 import {ASSETS} from '../config/assets';
 import {COLORS, FONTS} from '../config/theme';
@@ -109,26 +110,14 @@ export const Scene01: React.FC = () => {
 				})}
 			</div>
 
-			<div
-				style={{
-					position: 'absolute',
-					left: 72,
-					top: 1250,
-					fontFamily: FONTS.body,
-					fontWeight: 600,
-					fontSize: 21,
-					letterSpacing: '0.14em',
-					color: COLORS.grey,
-					opacity: progress(frame, tTanpa[2] + 20, 14),
-				}}
-			>
-				GIZA, MESIR · ± 2560 SM
+			<div style={{position: 'absolute', left: 72, top: 1230}}>
+				<LiquidGlassPill text="± 2560 SM" sub="Giza, Mesir" at={tTanpa[2] + 20} size={28} />
 			</div>
 
 			{frame > tFootage ? <ChapterTag index={0} title={S.title} /> : null}
 
 			<Sfx name="impact" at={tNumber} volume={0.8} />
-			<Sfx name="counter" at={tNumber} maxSec={0.8} />
+			<Sfx name="counter" at={tNumber - 2} maxSec={0.9} />
 			<Sfx name="whoosh" at={tFootage - 4} />
 			{tTanpa.map((t, i) => (
 				<Sfx key={i} name="pop" at={t} />

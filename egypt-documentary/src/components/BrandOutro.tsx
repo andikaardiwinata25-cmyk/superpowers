@@ -5,15 +5,13 @@ import {COLORS, FONTS} from '../config/theme';
 import {EASE_OUT, pop, progress} from './anim';
 
 /**
- * Rehlata Tour end card: paper panel rises, the official logo swings in in 3D,
- * then the CTA bar wipes in. Falls back to a wordmark if no logo is set.
+ * Rehlata Tour end card: paper panel rises and the official logo swings in in 3D.
+ * Clean frame, no text (client revision). Falls back to a wordmark if no logo is set.
  */
-export const BrandOutro: React.FC<{at: number; ctaAt: number}> = ({at, ctaAt}) => {
+export const BrandOutro: React.FC<{at: number}> = ({at}) => {
 	const frame = useCurrentFrame();
 	const bg = progress(frame, at, 20, EASE_OUT);
 	const logo = pop(frame, at + 6, {damping: 16, mass: 0.9, stiffness: 90});
-	const bar = progress(frame, ctaAt, 18, EASE_OUT);
-	const cta = progress(frame, ctaAt + 6, 18, EASE_OUT);
 	const float = Math.sin((frame - at) / 22) * 3; // gentle idle sway
 
 	return (
@@ -25,7 +23,7 @@ export const BrandOutro: React.FC<{at: number; ctaAt: number}> = ({at, ctaAt}) =
 					transformOrigin: '50% 100%',
 				}}
 			/>
-			<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: bg, flexDirection: 'column', paddingBottom: 120}}>
+			<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: bg, flexDirection: 'column', paddingBottom: 60}}>
 				<div
 					style={{
 						opacity: Math.min(1, logo * 1.4),
@@ -35,35 +33,10 @@ export const BrandOutro: React.FC<{at: number; ctaAt: number}> = ({at, ctaAt}) =
 					}}
 				>
 					{ASSETS.brand.hasLogo ? (
-						<Img src={ASSETS.brand.logo} style={{width: 400, height: 'auto', display: 'block'}} />
+						<Img src={ASSETS.brand.logo} style={{width: 460, height: 'auto', display: 'block'}} />
 					) : (
 						<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 96, color: COLORS.black}}>REHLATA TOUR</div>
 					)}
-				</div>
-				<div
-					style={{
-						marginTop: 70,
-						position: 'relative',
-						padding: '16px 26px',
-						transform: `rotateX(${(1 - cta) * -70}deg)`,
-						transformOrigin: '50% 100%',
-					}}
-				>
-					<div style={{position: 'absolute', inset: 0, background: COLORS.black, transform: `scaleX(${bar})`, transformOrigin: 'left center'}} />
-					<div
-						style={{
-							position: 'relative',
-							fontFamily: FONTS.display,
-							fontWeight: 800,
-							fontSize: 30,
-							letterSpacing: '0.05em',
-							color: COLORS.paper,
-							opacity: cta,
-							whiteSpace: 'nowrap',
-						}}
-					>
-						EXPLORE EGYPT WITH <span style={{color: COLORS.yellow}}>REHLATA TOUR</span>
-					</div>
 				</div>
 			</AbsoluteFill>
 		</AbsoluteFill>

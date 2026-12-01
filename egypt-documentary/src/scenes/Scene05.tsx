@@ -5,7 +5,8 @@ import {EASE_IN_OUT, pop, progress} from '../components/anim';
 import {DataCounter} from '../components/DataCounter';
 import {ChapterTag, Footnote, Sfx} from '../components/Editorial';
 import {ImageParallax} from '../components/ImageParallax';
-import {Timeline} from '../components/Timeline';
+import {LiquidGlassPill} from '../components/LiquidGlassPill';
+import {Timeline, timelineX} from '../components/Timeline';
 import {ASSETS} from '../config/assets';
 import {COLORS, FONTS} from '../config/theme';
 import {cues, scene} from '../config/timing';
@@ -68,16 +69,13 @@ export const Scene05: React.FC = () => {
 			</div>
 
 			{/* timeline lies on a 3D floor and rises as the record is revealed */}
-			<svg
-				width={1080}
-				height={1920}
+			<AbsoluteFill
 				style={{
-					position: 'absolute',
-					inset: 0,
 					transform: `perspective(1300px) rotateX(${38 - 30 * progress(frame, tPyr, 40, EASE_IN_OUT)}deg)`,
 					transformOrigin: '50% 57%',
 				}}
 			>
+			<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
 				<Timeline
 					x={90}
 					y={1080}
@@ -99,23 +97,34 @@ export const Scene05: React.FC = () => {
 					]}
 					fill={{fromYear: -2560, toYear: 1311, at: tTallest, duration: Math.max(30, t3800 - tTallest + 14)}}
 					events={[
-						{year: -2560, label: '±2560 SM', sub: 'selesai dibangun', at: tPyr + 10, highlight: true, side: 'bottom'},
-						{year: 1311, label: '±1311 M', sub: 'Katedral Lincoln', at: t3800 + 10, side: 'bottom'},
+						{year: -2560, label: '', at: tPyr + 10, highlight: true, side: 'bottom'},
+						{year: 1311, label: '', at: t3800 + 10, side: 'bottom'},
 					]}
+					hideEventLabels
 					labelSize={26}
 				/>
 			</svg>
+			{/* years as liquid glass ovals */}
+			<div style={{position: 'absolute', left: Math.max(56, timelineX(-2560, 90, 900, [-2700, 2026]) - 50), top: 1172}}>
+				<LiquidGlassPill text="±2560 SM" sub="selesai dibangun" at={tPyr + 14} size={32} />
+			</div>
+			<div style={{position: 'absolute', right: Math.max(56, 1080 - timelineX(1311, 90, 900, [-2700, 2026]) - 110), top: 1172}}>
+				<LiquidGlassPill text="±1311 M" sub="Katedral Lincoln" at={t3800 + 14} size={32} dot={false} />
+			</div>
+			</AbsoluteFill>
 
 			<Footnote
 				text="Rekor berakhir ketika menara Katedral Lincoln (Inggris) selesai, sekitar tahun 1311 M."
 				at={t3800 + 24}
-				y={1300}
+				y={1330}
 			/>
 			<ChapterTag index={4} title={S.title} />
 			<Sfx name="whoosh" at={tIntro - 6} />
 			<Sfx name="riser" at={Math.max(0, t3800 - 120)} maxSec={4.1} volume={0.35} />
 			<Sfx name="impact" at={t3800} volume={0.9} />
-			<Sfx name="counter" at={t3800} maxSec={0.9} />
+			<Sfx name="counter" at={t3800 - 2} maxSec={1} />
+			{/* digital counting while the record bar fills the timeline */}
+			<Sfx name="counter" at={tTallest} maxSec={Math.max(1, (t3800 - tTallest) / 30)} volume={0.35} />
 			<Sfx name="pop" at={t3800 + 10} />
 			<Sfx name="pop" at={tPyr + 10} />
 		</AbsoluteFill>
