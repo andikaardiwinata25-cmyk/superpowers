@@ -22,6 +22,10 @@ export const ASSETS = {
 	historical: {
 		papyrus: staticFile('assets/historical/hieroglyph-papyrus.jpg'),
 		khufu: staticFile('assets/historical/khufu-painting.jpg'), // client-supplied painting (illustration)
+		// closing montage (client-supplied illustrations)
+		obelisk: staticFile('assets/historical/obelisk-sketch.jpg'),
+		stela: staticFile('assets/historical/stela-torchlight.jpg'),
+		scribe: staticFile('assets/historical/scribe-papyrus.jpg'),
 		patternDark: staticFile('assets/historical/hieroglyph-pattern-dark.jpg'),
 		scholar: staticFile('assets/historical/scholar-hieroglyph-wall.jpg'),
 		stone: staticFile('assets/historical/inscribed-stone.jpg'),
