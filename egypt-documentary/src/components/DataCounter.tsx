@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {COLORS, FONTS} from '../config/theme';
+import {COLORS, FONTS, TYPE_SCALE} from '../config/theme';
 import {EASE_OUT, progress} from './anim';
 
 type Props = {
@@ -49,20 +49,22 @@ export const DataCounter: React.FC<Props> = ({
 	const frame = useCurrentFrame();
 	const p = progress(frame, at, duration, EASE_OUT);
 	const value = interpolate(p, [0, 1], [from, to]);
-	const appear = progress(frame, at - 4, 8);
+	const appear = progress(frame, at - 6, 14);
 	const done = finalText && p >= 1;
 	return (
 		<div
 			style={{
 				fontFamily: FONTS.display,
 				fontWeight: weight,
-				fontSize: size,
+				fontSize: size * TYPE_SCALE,
 				lineHeight: 0.9,
-				letterSpacing: '-0.035em',
+				letterSpacing: '-0.045em',
 				color,
 				fontVariantNumeric: 'tabular-nums',
 				opacity: appear,
 				whiteSpace: 'nowrap',
+				transform: `perspective(900px) rotateX(${(1 - appear) * -70}deg) translateZ(${(1 - p) * 40}px)`,
+				transformOrigin: '50% 100%',
 				...style,
 			}}
 		>

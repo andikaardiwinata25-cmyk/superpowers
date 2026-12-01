@@ -1,6 +1,6 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {COLORS, FONTS} from '../config/theme';
+import {COLORS, FONTS, TYPE_SCALE} from '../config/theme';
 import {EASE_OUT, progress} from './anim';
 
 type Props = {
@@ -39,8 +39,8 @@ export const AnimatedTitle: React.FC<Props> = ({
 	font = FONTS.display,
 	weight = 900,
 	align = 'left',
-	lineHeight = 0.98,
-	letterSpacing = -0.02,
+	lineHeight = 0.94,
+	letterSpacing = -0.03,
 	staggerFrames = 3,
 	markerDelay = 4,
 	uppercase = true,
@@ -56,7 +56,7 @@ export const AnimatedTitle: React.FC<Props> = ({
 			style={{
 				fontFamily: font,
 				fontWeight: weight,
-				fontSize: size,
+				fontSize: size * TYPE_SCALE,
 				lineHeight,
 				letterSpacing: `${letterSpacing}em`,
 				color,
@@ -74,7 +74,8 @@ export const AnimatedTitle: React.FC<Props> = ({
 						display: 'flex',
 						flexWrap: 'wrap',
 						justifyContent: align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start',
-						columnGap: '0.24em',
+						columnGap: '0.22em',
+						perspective: 900,
 					}}
 				>
 					{line.split(/\s+/).map((raw, wi) => {
@@ -83,22 +84,26 @@ export const AnimatedTitle: React.FC<Props> = ({
 						const word = m0 ? m0[1] : raw;
 						const trail = m0 ? m0[2] : '';
 						const start = at + wordIndex++ * staggerFrames;
-						const p = progress(frame, start, 16, EASE_OUT);
+						const p = progress(frame, start, 22, EASE_OUT);
 						const m = marked ? progress(frame, start + markerDelay, 12, EASE_OUT) : 0;
 						return (
 							<span
 								key={wi}
 								style={{
 									display: 'inline-block',
-									overflow: 'hidden',
 									paddingBottom: '0.06em',
 									marginBottom: '-0.06em',
+									transformStyle: 'preserve-3d',
 								}}
 							>
 								<span
 									style={{
 										display: 'inline-block',
-										transform: `translateY(${(1 - p) * 105}%)`,
+										// 3D flip-up: each word swings in from below around its baseline
+										transform: `translateY(${(1 - p) * 45}%) translateZ(${(1 - p) * -120}px) rotateX(${(1 - p) * -88}deg)`,
+										transformOrigin: '50% 100%',
+										opacity: Math.min(1, p * 1.6),
+										filter: p < 1 ? `blur(${(1 - p) * 6}px)` : undefined,
 									}}
 								>
 									<span

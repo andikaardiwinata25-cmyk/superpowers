@@ -1,13 +1,21 @@
 /** Mix settings. All values are linear gain (1 = unchanged). */
 export const AUDIO = {
 	voiceover: 1.0,
+	/** Sound of the opening clip: full level over the opening, ducked under narration, then hands over to the music bed. */
+	opening: {
+		enabled: true,
+		bed: 0.75,
+		underVoice: 0.14,
+		fadeOutSec: 3,
+	},
 	music: {
 		enabled: true,
 		bed: 0.3, // when nobody is speaking
 		underVoice: 0.11, // ducked level under narration
 		duckAttackSec: 0.25,
 		duckReleaseSec: 0.6,
-		fadeInSec: 1.2,
+		/** Music bed fades in while the opening sound fades out. */
+		fadeInSec: 4,
 		fadeOutSec: 2.5,
 	},
 	sfx: {

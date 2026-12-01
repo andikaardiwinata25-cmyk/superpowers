@@ -41,7 +41,7 @@ export const ChapterTag: React.FC<{index: number; title: string; dark?: boolean}
 				gap: 16,
 				fontFamily: FONTS.body,
 				fontWeight: 700,
-				fontSize: 24,
+				fontSize: 20,
 				letterSpacing: '0.18em',
 				color: fg,
 				opacity: p,
@@ -71,9 +71,9 @@ export const Tag: React.FC<{kind: 'hipotesis' | 'bukti' | 'ilustrasi' | 'fakta';
 				display: 'inline-block',
 				fontFamily: FONTS.body,
 				fontWeight: 800,
-				fontSize: 22,
+				fontSize: 17,
 				letterSpacing: '0.16em',
-				padding: '6px 12px',
+				padding: '5px 10px',
 				border: `3px solid ${map.border}`,
 				background: map.bg,
 				color: map.fg,
@@ -101,7 +101,7 @@ export const Callout: React.FC<{
 }> = ({at, x, y, px, py, width = 520, tag, title, body, dark = true, exitAt}) => {
 	const frame = useCurrentFrame();
 	const line = progress(frame, at, 12, EASE_OUT);
-	const card = progress(frame, at + 6, 14, EASE_OUT);
+	const card = progress(frame, at + 6, 20, EASE_OUT);
 	const out = exitAt === undefined ? 0 : progress(frame, exitAt, 10);
 	const bg = dark ? 'rgba(17,17,17,0.92)' : COLORS.paper;
 	const fg = dark ? COLORS.paper : COLORS.black;
@@ -125,16 +125,17 @@ export const Callout: React.FC<{
 					padding: '22px 26px 24px',
 					borderLeft: `8px solid ${COLORS.yellow}`,
 					opacity: card,
-					transform: `translateY(${(1 - card) * 20}px)`,
+					transform: `perspective(1100px) translateY(${(1 - card) * 30}px) rotateY(${(1 - card) * -38}deg) rotateX(${(1 - card) * 12}deg)`,
+					transformOrigin: '0% 50%',
 					boxShadow: '0 18px 50px rgba(0,0,0,0.35)',
 				}}
 			>
 				{tag ? <Tag kind={tag} style={{marginBottom: 14}} /> : null}
-				<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 40, lineHeight: 1.05, textTransform: 'uppercase'}}>
+				<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 30, lineHeight: 1.02, letterSpacing: '-0.01em', textTransform: 'uppercase'}}>
 					{title}
 				</div>
 				{body ? (
-					<div style={{fontFamily: FONTS.body, fontWeight: 500, fontSize: 26, lineHeight: 1.3, marginTop: 10, opacity: 0.86}}>
+					<div style={{fontFamily: FONTS.body, fontWeight: 500, fontSize: 22, lineHeight: 1.28, marginTop: 8, opacity: 0.86}}>
 						{body}
 					</div>
 				) : null}

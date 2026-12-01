@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
 import {AnimatedTitle} from '../components/AnimatedTitle';
-import {pop, progress} from '../components/anim';
+import {EASE_IN_OUT, pop, progress} from '../components/anim';
 import {DataCounter} from '../components/DataCounter';
 import {ChapterTag, Footnote, Sfx} from '../components/Editorial';
 import {ImageParallax} from '../components/ImageParallax';
@@ -53,11 +53,11 @@ export const Scene05: React.FC = () => {
 					transformOrigin: 'left top',
 				}}
 			>
-				<div style={{fontFamily: FONTS.body, fontWeight: 800, fontSize: 30, letterSpacing: '0.22em', color: COLORS.paper, marginBottom: 6}}>
+				<div style={{fontFamily: FONTS.body, fontWeight: 800, fontSize: 22, letterSpacing: '0.2em', color: COLORS.paper, marginBottom: 4}}>
 					STRUKTUR TERTINGGI DI DUNIA SELAMA
 				</div>
 				<DataCounter from={0} to={3800} locale="en" at={t3800} duration={26} size={300} color={COLORS.yellow} />
-				<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 150, lineHeight: 0.85, color: COLORS.paper, letterSpacing: '-0.02em'}}>
+				<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 104, lineHeight: 0.85, color: COLORS.paper, letterSpacing: '-0.035em'}}>
 					YEARS
 				</div>
 			</div>
@@ -67,7 +67,17 @@ export const Scene05: React.FC = () => {
 				<AnimatedTitle lines={['[TERTINGGI]', 'DI DUNIA']} at={tTallest} size={120} />
 			</div>
 
-			<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+			{/* timeline lies on a 3D floor and rises as the record is revealed */}
+			<svg
+				width={1080}
+				height={1920}
+				style={{
+					position: 'absolute',
+					inset: 0,
+					transform: `perspective(1300px) rotateX(${38 - 30 * progress(frame, tPyr, 40, EASE_IN_OUT)}deg)`,
+					transformOrigin: '50% 57%',
+				}}
+			>
 				<Timeline
 					x={90}
 					y={1080}

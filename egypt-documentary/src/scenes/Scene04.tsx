@@ -71,16 +71,16 @@ export const Scene04: React.FC = () => {
 			<div style={{position: 'absolute', left: 72, top: 205, opacity: headlineA}}>
 				<div style={{display: 'flex', alignItems: 'baseline', gap: 18}}>
 					<DataCounter from={0} to={146.6} decimals={1} locale="en" at={tMeasure} duration={Math.max(24, tValue - tMeasure + 8)} size={200} />
-					<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 58, color: COLORS.black, opacity: progress(frame, tValue, 10)}}>
+					<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 42, letterSpacing: '-0.02em', color: COLORS.black, opacity: progress(frame, tValue, 10)}}>
 						METERS
 					</div>
 				</div>
-				<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 28, letterSpacing: '0.1em', color: COLORS.charcoal, marginTop: 8, opacity: progress(frame, tValue + 4, 10)}}>
+				<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 21, letterSpacing: '0.1em', color: COLORS.charcoal, marginTop: 8, opacity: progress(frame, tValue + 4, 10)}}>
 					TINGGI AWAL · KINI ±138,5 M
 				</div>
 				<div style={{marginTop: 30, display: 'flex', alignItems: 'center', gap: 18, opacity: progress(frame, tFloors, 12)}}>
-					<span style={{background: COLORS.yellow, padding: '6px 16px', fontFamily: FONTS.display, fontWeight: 900, fontSize: 60, color: COLORS.black}}>
-						≈ <DataCounter from={0} to={45} at={tCompare + 4} duration={Math.max(20, tFloors - tCompare)} size={60} style={{display: 'inline-block'}} /> LANTAI
+					<span style={{background: COLORS.yellow, padding: '4px 12px', fontFamily: FONTS.display, fontWeight: 900, fontSize: 40, letterSpacing: '-0.02em', color: COLORS.black}}>
+						≈ <DataCounter from={0} to={45} at={tCompare + 4} duration={Math.max(20, tFloors - tCompare)} size={59} style={{display: 'inline-block'}} /> LANTAI
 					</span>
 					<Tag kind="ilustrasi" />
 				</div>
@@ -89,15 +89,25 @@ export const Scene04: React.FC = () => {
 			{/* headline B: 2.3 MILLION STONE BLOCKS */}
 			<div style={{position: 'absolute', left: 72, top: 205, opacity: headlineB, transform: `translateY(${(1 - headlineB) * 30}px)`}}>
 				<DataCounter from={0} to={2300000} locale="en" at={tBlocks + 6} duration={Math.max(30, tMillion - tBlocks)} size={190} finalText="2.3 MILLION" />
-				<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 92, color: COLORS.black, lineHeight: 1, marginTop: 6}}>
+				<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 60, letterSpacing: '-0.025em', color: COLORS.black, lineHeight: 1, marginTop: 6}}>
 					<span style={{background: COLORS.yellow, padding: '0 12px'}}>STONE BLOCKS</span>
 				</div>
-				<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 28, letterSpacing: '0.08em', color: COLORS.charcoal, marginTop: 18}}>
+				<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 21, letterSpacing: '0.08em', color: COLORS.charcoal, marginTop: 14}}>
 					PERKIRAAN · ±2,3 JUTA BLOK BATU
 				</div>
 			</div>
 
-			<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+			{/* the technical drawing slowly orbits in 3D, like a model on a turntable */}
+			<svg
+				width={1080}
+				height={1920}
+				style={{
+					position: 'absolute',
+					inset: 0,
+					transform: `perspective(1600px) rotateX(${10 - 6 * progress(frame, 0, S.durationInFrames, EASE_IN_OUT)}deg) rotateY(${-14 + 26 * progress(frame, 0, S.durationInFrames, EASE_IN_OUT)}deg)`,
+					transformOrigin: '50% 62%',
+				}}
+			>
 				{/* ground */}
 				<line x1={60} x2={60 + 960 * draw} y1={GROUND} y2={GROUND} stroke={COLORS.black} strokeWidth={4} />
 				{/* blocks */}

@@ -18,7 +18,7 @@ export const SUBTITLE_THEME: Record<SceneId, SubtitleTheme> = {
 };
 
 const MAX_WORDS = 4;
-const MAX_CHARS = 24;
+const MAX_CHARS = 28;
 
 type Phrase = {words: Word[]; from: number; to: number; scene: SceneId};
 
@@ -82,8 +82,8 @@ export const Subtitle: React.FC<{darkFromFrame?: number}> = ({darkFromFrame = In
 				display: 'flex',
 				justifyContent: 'center',
 				flexWrap: 'wrap',
-				columnGap: 16,
-				rowGap: 6,
+				columnGap: 12,
+				rowGap: 4,
 				fontFamily: FONTS.body,
 				fontWeight: 800,
 				fontSize: TYPE.subtitle,
@@ -91,7 +91,8 @@ export const Subtitle: React.FC<{darkFromFrame?: number}> = ({darkFromFrame = In
 				letterSpacing: '-0.01em',
 				textAlign: 'center',
 				opacity: enter * (1 - exit),
-				transform: `translateY(${(1 - enter) * 18}px)`,
+				transform: `perspective(700px) translateY(${(1 - enter) * 16}px) rotateX(${(1 - enter) * -35}deg)`,
+				transformOrigin: '50% 100%',
 				textShadow: theme === 'light' ? '0 2px 18px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.6)' : 'none',
 			}}
 		>

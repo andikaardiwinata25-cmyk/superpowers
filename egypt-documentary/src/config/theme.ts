@@ -27,6 +27,12 @@ export const FONTS = {
 	body: 'Inter, Arial, sans-serif', // subtitles, labels
 } as const;
 
+/**
+ * Global multiplier for headline / number sizes (revision: smaller, tighter type).
+ * AnimatedTitle and DataCounter apply it automatically.
+ */
+export const TYPE_SCALE = 0.68;
+
 export const TYPE = {
 	mega: 300, // hero numbers
 	huge: 190,
@@ -35,7 +41,7 @@ export const TYPE = {
 	subhead: 52,
 	label: 34,
 	caption: 26,
-	subtitle: 58,
+	subtitle: 44,
 } as const;
 
 // 1080 x 1920 safe areas (Reels / TikTok UI overlays)

@@ -153,9 +153,10 @@ def load_pcm(path):
 def transcribe(path):
     from faster_whisper import WhisperModel
     model = WhisperModel(MODEL, device="cpu", compute_type="int8")
-    prompt = " ".join(w["text"] for w in tokenize()[1])
-    segments, _ = model.transcribe(load_pcm(path), language="id", word_timestamps=True, vad_filter=False,
-                                   initial_prompt=prompt[:800], beam_size=5)
+    # No initial_prompt and no conditioning on previous text: both made whisper
+    # hallucinate whole sentences on this calm narration.
+    segments, _ = model.transcribe(load_pcm(path), language="id", word_timestamps=True, vad_filter=True,
+                                   condition_on_previous_text=False, beam_size=5)
     out = []
     for seg in segments:
         for w in seg.words:

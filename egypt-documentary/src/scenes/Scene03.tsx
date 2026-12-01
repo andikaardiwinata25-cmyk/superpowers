@@ -38,6 +38,9 @@ export const Scene03: React.FC = () => {
 				src={ASSETS.maps.parchment}
 				style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.12, mixBlendMode: 'multiply'}}
 			/>
+			{/* map plane tilts back into 3D as we arrive in Egypt */}
+			<AbsoluteFill style={{perspective: 1500}}>
+			<AbsoluteFill style={{transform: `rotateX(${24 * progress(frame, c('sekitar'), 40, EASE_IN_OUT)}deg) rotateZ(${-4 * progress(frame, c('sekitar'), 60, EASE_IN_OUT)}deg) scale(${1 + 0.12 * progress(frame, c('sekitar'), 40, EASE_IN_OUT)})`, transformOrigin: '50% 55%'}}>
 			<MapAnimation
 				keys={mapKeys}
 				cy={820}
@@ -45,15 +48,17 @@ export const Scene03: React.FC = () => {
 				nileAt={c('sekitar')}
 				marker={{...GIZA, at: c('tahun'), label: 'GIZA', sub: 'Tepi barat Sungai Nil'}}
 			/>
+			</AbsoluteFill>
+			</AbsoluteFill>
 
 			{/* date block */}
 			<div style={{position: 'absolute', left: 72, top: 200, opacity: date, transform: `translateY(${(1 - date) * -20}px)`}}>
 				<div style={{display: 'inline-block', background: COLORS.black, padding: '14px 24px 18px'}}>
-					<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 112, lineHeight: 1, color: COLORS.yellow, letterSpacing: '-0.02em'}}>
+					<div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 78, lineHeight: 1, color: COLORS.yellow, letterSpacing: '-0.035em'}}>
 						c. 2560 BCE
 					</div>
 				</div>
-				<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 30, color: COLORS.black, marginTop: 14, letterSpacing: '0.06em'}}>
+				<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 22, color: COLORS.black, marginTop: 12, letterSpacing: '0.06em'}}>
 					± 2560 SEBELUM MASEHI · DINASTI KE-4
 				</div>
 			</div>
@@ -86,7 +91,7 @@ export const Scene03: React.FC = () => {
 			</svg>
 
 			{/* Pharaoh Khufu panel slides in */}
-			<AbsoluteFill style={{transform: `translateX(${(1 - khufuIn) * 105}%)`}}>
+			<AbsoluteFill style={{transform: `perspective(1400px) translateX(${(1 - khufuIn) * 105}%) rotateY(${(1 - khufuIn) * -55}deg)`, transformOrigin: '0% 50%'}}>
 				<div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 1350, background: COLORS.black, overflow: 'hidden'}}>
 					<Img
 						src={ASSETS.historical.papyrus}
@@ -103,7 +108,7 @@ export const Scene03: React.FC = () => {
 					/>
 					<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(17,17,17,0.2), rgba(17,17,17,0.92) 70%)'}} />
 					{/* cartouche */}
-					<svg width={240} height={520} style={{position: 'absolute', right: 110, top: 300}} viewBox="0 0 240 520">
+					<svg width={200} height={433} style={{position: 'absolute', right: 110, top: 300, transform: `perspective(900px) rotateY(${(1 - khufuIn) * 70 - 12 + 6 * Math.sin(frame / 30)}deg)`}} viewBox="0 0 240 520">
 						<rect
 							x={20}
 							y={20}
@@ -133,19 +138,19 @@ export const Scene03: React.FC = () => {
 							KHUFU
 						</text>
 					</svg>
-					<div style={{position: 'absolute', left: 72, top: 760, right: 72}}>
-						<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 30, letterSpacing: '0.24em', color: COLORS.yellow, opacity: khufuIn}}>
+					<div style={{position: 'absolute', left: 72, top: 800, right: 72}}>
+						<div style={{fontFamily: FONTS.body, fontWeight: 700, fontSize: 22, letterSpacing: '0.24em', color: COLORS.yellow, opacity: khufuIn}}>
 							FIRAUN
 						</div>
 						<AnimatedTitle lines={['KHUFU']} at={tKhufu} size={210} color={COLORS.paper} />
-						<div style={{fontFamily: FONTS.body, fontWeight: 600, fontSize: 30, lineHeight: 1.35, color: COLORS.paper, opacity: progress(frame, tKhufu + 12, 14), marginTop: 18}}>
+						<div style={{fontFamily: FONTS.body, fontWeight: 600, fontSize: 24, lineHeight: 1.32, color: COLORS.paper, opacity: progress(frame, tKhufu + 12, 14), marginTop: 14}}>
 							Raja Dinasti ke-4, Kerajaan Lama Mesir.
 							<br />
 							Orang Yunani menyebutnya <b>Cheops</b>.
 						</div>
 						<div style={{marginTop: 26, opacity: progress(frame, tKhufu + 20, 12)}}>
 							<Tag kind="fakta" style={{background: COLORS.yellow, color: COLORS.black, borderColor: COLORS.yellow}} />
-							<span style={{fontFamily: FONTS.body, fontWeight: 600, fontSize: 24, color: COLORS.paper, marginLeft: 16, opacity: 0.8}}>
+							<span style={{fontFamily: FONTS.body, fontWeight: 600, fontSize: 20, color: COLORS.paper, marginLeft: 14, opacity: 0.8}}>
 								Patung utuhnya yang dikenal hanya setinggi ±7,5 cm
 							</span>
 						</div>

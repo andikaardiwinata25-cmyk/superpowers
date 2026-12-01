@@ -20,11 +20,19 @@ export type Word = {
 };
 
 export const FPS = VIDEO.fps;
+
+/** Opening clip (public/assets/intro/opening.mp4): its picture lasts 6.25 s,
+ *  its sound (public/audio/opening-sound.mp3) keeps running under the documentary. */
+export const INTRO = {
+	videoSec: 6.25,
+	soundSec: 23.9,
+};
+
 export const VO = {
 	source: voiceover.source as 'arabella' | 'estimated',
 	durationSec: voiceover.durationSec,
-	/** Black lead-in before the narration starts. */
-	offsetSec: 0.8,
+	/** Narration starts this long after frame 0 (opening clip + short breath). */
+	offsetSec: INTRO.videoSec + 0.6,
 	/** How long the final branded frame holds after the voice ends. */
 	tailSec: 3.2,
 };
@@ -57,7 +65,7 @@ export type SceneTiming = {
 export const SCENES: SceneTiming[] = (() => {
 	const ids = script.scenes.map((s) => s.id as SceneId);
 	const starts = ids.map((id, i) => {
-		if (i === 0) return 0;
+		if (i === 0) return sec(INTRO.videoSec);
 		const first = WORDS.find((w) => w.scene === id)!;
 		return sec(first.start - SCENE_LEAD_SEC);
 	});

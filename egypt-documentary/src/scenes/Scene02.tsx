@@ -98,7 +98,7 @@ export const Scene02: React.FC = () => {
 					style={{
 						fontFamily: FONTS.body,
 						fontWeight: 700,
-						fontSize: 28,
+						fontSize: 22,
 						letterSpacing: '0.2em',
 						color: COLORS.yellow,
 						opacity: progress(frame, tTitle - 4, 10),
@@ -118,7 +118,7 @@ export const Scene02: React.FC = () => {
 					top: 1290,
 					fontFamily: FONTS.body,
 					fontWeight: 700,
-					fontSize: 24,
+					fontSize: 20,
 					letterSpacing: '0.1em',
 					color: COLORS.paper,
 					opacity: progress(frame, tMesir, 12),

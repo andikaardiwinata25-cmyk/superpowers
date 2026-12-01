@@ -7,6 +7,11 @@ import voiceover from './voiceover.json';
  * SFX are the user's own ElevenLabs generations + Drive "sfx" folder.
  */
 export const ASSETS = {
+	intro: {
+		// supplied opening clip (6.25 s picture) and its full 23.9 s soundtrack
+		video: staticFile('assets/intro/opening.mp4'),
+		sound: staticFile('audio/opening-sound.mp3'),
+	},
 	pyramid: {
 		drone: staticFile('assets/pyramid/giza-drone.mp4'), // 720x1280, 40.8s aerial footage
 		heroStill: staticFile('assets/pyramid/giza-hero-still.jpg'), // freeze frame of drone @ 19.0s
@@ -33,8 +38,8 @@ export const ASSETS = {
 		workers: staticFile('assets/infographic/hypothesis-workers.jpg'),
 	},
 	brand: {
-		// Drop the official logo at public/brand/rehlata-logo.png and set this to true.
-		hasLogo: false,
+		// Official logo (white surround removed → transparent PNG).
+		hasLogo: true,
 		logo: staticFile('brand/rehlata-logo.png'),
 	},
 	audio: {

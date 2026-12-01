@@ -7,46 +7,43 @@ Vox-inspired vertical documentary explainer (Instagram Reels / TikTok), built wi
 |---|---|
 | Resolution | 1080 × 1920 (9:16) |
 | Frame rate | 30 fps |
-| Duration | follows the voice-over (+0.8 s lead-in, +3.2 s end card) |
+| Duration | opening 6.25 s + voice-over 99.8 s + 3.2 s end card ≈ 110 s |
 | Language | Bahasa Indonesia |
 | Export | MP4, H.264 |
 
 ---
 
-## ⚠️ Status of the voice-over
+## Voice-over
 
-The Arabella recording has **not** been added yet. The Google Drive audio link
-provided (`…/1p3Mycz_2VNaAONphtgQrZsb5Ug7IIUdS`) returns *not found*, and no
-Arabella / pyramid narration exists in the parent folder, the `sfx` folder, or the
-ElevenLabs flows connected to this account.
+`public/audio/arabella-voiceover.mp3` was generated in ElevenLabs with the voice
+**Arabella – Mysterious and Emotive** (`Z3R5wn05IrDiVCyEkUrK`, model
+`eleven_multilingual_v2`, 99.8 s). Numbers were written out in words in the TTS
+text ("empat ribu lima ratus") so they are pronounced correctly; subtitles still
+show the numerals from `src/config/script.json`.
 
-Until the file is added, the project runs on an **estimated** timing
-(`src/config/voiceover.json` → `"source": "estimated"`) and renders **without a
-voice** — no placeholder or regenerated voice is used.
+`src/config/voiceover.json` holds the word timings measured from that recording
+(`"source": "arabella"`, 165/177 words matched exactly, the rest interpolated).
 
-### Adding the real recording (2 commands)
+### Replacing the voice-over
 
 ```bash
-# 1. put the original ElevenLabs file here (mp3/wav/m4a all fine)
-cp ~/Downloads/<arabella-file>.mp3 public/audio/arabella-voiceover.mp3
-
-# 2. re-time the whole video to the real narration
+cp <new-file>.mp3 public/audio/arabella-voiceover.mp3
 bash ../rehlata/setup.sh        # once per container: faster-whisper + model
-npm run sync
+npm run sync                    # re-times every scene, cue and subtitle
 ```
 
 `npm run sync` transcribes the recording with word timestamps (faster-whisper),
-aligns it to the canonical script (`src/config/script.json`) and rewrites
-`src/config/voiceover.json` with `"source": "arabella"`. Because **every scene
-boundary, animation trigger and subtitle is derived from that file**, the whole
-video re-syncs automatically: scenes cut ~0.35 s before their first word,
-numbers land on the spoken number, subtitles follow the real pacing and pauses,
-and the voice-over track is switched on. The audio itself is used untouched.
+aligns it to the canonical script and rewrites `voiceover.json`. Because **every
+scene boundary, animation trigger and subtitle is derived from that file**, the
+whole video re-syncs automatically. If the narration deviates from the script,
+edit `src/config/script.json` to match and run `npm run sync` again.
 
-> If Arabella deviates from the script (an extra or missing word), edit
-> `src/config/script.json` to match what she says and run `npm run sync` again.
+## Opening
 
----
+`public/assets/intro/opening.mp4` (6.25 s of sepia archive images, supplied by
+the client) plays first. Its soundtrack (`public/audio/opening-sound.mp3`,
+23.9 s) keeps running after the picture ends, ducked under the narration, and
+cross-fades into the music bed (`AUDIO.opening` in `src/config/audio.ts`).
 
 ## Quick start
 
@@ -68,16 +65,18 @@ For a smaller upload file use `--crf=20`.
 egypt-documentary/
 ├── public/
 │   ├── audio/
-│   │   ├── arabella-voiceover.mp3      ← ADD (original ElevenLabs Arabella)
+│   │   ├── arabella-voiceover.mp3      ElevenLabs Arabella narration
+│   │   ├── opening-sound.mp3           soundtrack of the opening clip
 │   │   ├── background-music.mp3        ElevenLabs Music, instrumental, 90 s
 │   │   └── sfx/                        whoosh, impact, riser, pop, map-scan,
 │   │                                   counter, stone-rumble, shimmer
 │   ├── assets/
+│   │   ├── intro/       opening.mp4 (client opening clip)
 │   │   ├── pyramid/     giza-drone.mp4 (+ two freeze frames), giza-dusk, giza-satellite
 │   │   ├── historical/  papyrus, hieroglyph pattern, scholar photo, inscribed stone
 │   │   ├── maps/        antique Nile map, parchment texture
 │   │   └── infographic/ blueprint, two cutaways, three construction illustrations
-│   ├── brand/           rehlata-logo.png ← ADD (optional, see Branding)
+│   ├── brand/           rehlata-logo.png (official logo, transparent)
 │   └── fonts/           Archivo + Inter (SIL OFL), self-hosted for offline renders
 ├── scripts/
 │   ├── sync_voiceover.py   audio → word timings (or estimate without audio)
@@ -155,10 +154,20 @@ the timing changes.
 
 ## Branding
 
-No Rehlata logo file was found in Drive, so the end card uses a typographic
-wordmark (pyramid mark + REHLATA / TOUR). To use the official logo, add
-`public/brand/rehlata-logo.png` (transparent PNG) and set
-`ASSETS.brand.hasLogo = true` in `src/config/assets.ts`.
+`public/brand/rehlata-logo.png` is the official Rehlata Tour logo (white surround
+removed, transparent). It swings in in 3D on the end card above the CTA
+**EXPLORE EGYPT WITH REHLATA TOUR**.
+
+## Motion style
+
+- Type: global `TYPE_SCALE` (0.68) in `src/config/theme.ts`, tight leading and
+  negative tracking.
+- 3D: headline words flip up around their baseline, numbers rise in on the X axis,
+  every scene enters with a short 3D dolly, stills drift with a subtle 3D tilt,
+  the map plane tilts back over Egypt, the technical drawing orbits, the timeline
+  rises from a 3D floor, callouts swing in, the logo spins in.
+- Landscape illustrations use `ImageParallax fit="fit"`: the whole image is shown
+  as a floating 3D card over a blurred copy of itself, so nothing is cropped.
 
 ## Audio
 
@@ -171,7 +180,7 @@ wordmark (pyramid mark + REHLATA / TOUR). To use the official logo, add
 
 ## QA checklist (before publishing)
 
-- [ ] `npm run sync` reports a high match count (e.g. 170/177 words).
+- [x] `npm run sync`: 165/177 words matched exactly.
 - [ ] Studio scrub: each number lands on the spoken number, scene cuts sit in pauses.
 - [ ] Subtitles: no line over two rows, none overlapping titles.
 - [ ] Mix: voice clearly on top on phone speakers; music audible only in pauses.

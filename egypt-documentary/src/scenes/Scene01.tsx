@@ -71,34 +71,34 @@ export const Scene01: React.FC = () => {
 				<AnimatedTitle lines={['TAHUN LALU']} at={tNumber + 10} size={124} color={COLORS.paper} style={{marginTop: 6}} />
 				<div
 					style={{
-						marginTop: 26,
-						height: 8,
-						width: 340 * progress(frame, tNumber + 18, 18, EASE_OUT),
+						marginTop: 20,
+						height: 6,
+						width: 240 * progress(frame, tNumber + 18, 18, EASE_OUT),
 						background: COLORS.yellow,
 					}}
 				/>
 			</div>
 
 			{/* "TANPA …" stack */}
-			<div style={{position: 'absolute', left: 72, right: 100, top: 820, display: 'flex', flexDirection: 'column', gap: 30}}>
+			<div style={{position: 'absolute', left: 72, right: 100, top: 860, display: 'flex', flexDirection: 'column', gap: 22}}>
 				{['TANPA [CRANE]', 'TANPA [ALAT] [BERAT]', 'TANPA [TEKNOLOGI] [MODERN]'].map((line, i) => {
 					const p = progress(frame, tTanpa[i] - 2, 12, EASE_OUT);
 					const strike = progress(frame, tTanpa[i] + 10, 10, EASE_OUT);
 					return (
-						<div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, opacity: p}}>
+						<div key={i} style={{display: 'flex', alignItems: 'center', gap: 20, opacity: p}}>
 							<div
 								style={{
-									width: 76,
-									height: 76,
+									width: 56,
+									height: 56,
 									flexShrink: 0,
-									border: `5px solid ${COLORS.yellow}`,
+									border: `4px solid ${COLORS.yellow}`,
 									display: 'flex',
 									alignItems: 'center',
 									justifyContent: 'center',
-									transform: `scale(${0.6 + 0.4 * p})`,
+									transform: `perspective(600px) rotateY(${(1 - p) * 180}deg) scale(${0.6 + 0.4 * p})`,
 								}}
 							>
-								<svg width={44} height={44} viewBox="0 0 44 44">
+								<svg width={32} height={32} viewBox="0 0 44 44">
 									<path d="M6 6 L38 38" stroke={COLORS.yellow} strokeWidth={7} strokeLinecap="square" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - strike} />
 									<path d="M38 6 L6 38" stroke={COLORS.yellow} strokeWidth={7} strokeLinecap="square" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - progress(frame, tTanpa[i] + 14, 10)} />
 								</svg>
@@ -113,10 +113,10 @@ export const Scene01: React.FC = () => {
 				style={{
 					position: 'absolute',
 					left: 72,
-					top: 1318,
+					top: 1250,
 					fontFamily: FONTS.body,
 					fontWeight: 600,
-					fontSize: 26,
+					fontSize: 21,
 					letterSpacing: '0.14em',
 					color: COLORS.grey,
 					opacity: progress(frame, tTanpa[2] + 20, 14),
