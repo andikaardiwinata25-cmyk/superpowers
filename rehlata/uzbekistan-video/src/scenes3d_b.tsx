@@ -175,7 +175,7 @@ const Landscape: React.FC = () => {
     const m = new THREE.Matrix4();
     for (let i = 0; i < 420; i++) {
       const x = -20 + random('tx' + i) * 120;
-      const z = -6 - random('tz' + i) * 70;
+      const z = -16 - random('tz' + i) * 70;
       const sc = 0.7 + random('ts' + i) * 0.9;
       m.compose(new THREE.Vector3(x, 1.6 * sc + 0.5, z), new THREE.Quaternion(), new THREE.Vector3(sc, sc, sc));
       trees.setMatrixAt(i, m);

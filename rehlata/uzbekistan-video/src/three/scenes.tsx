@@ -142,7 +142,7 @@ export const MinorAzan: React.FC = () => {
 };
 
 /* 15.60–17.84  Imam Bukhari mausoleum orbit */
-const camG: CamFn = orbit(67, [0, 9, 0], [54, 40], [15, 8], [22, 58], 45, [10, 11]);
+const camG: CamFn = orbit(67, [0, 10, 0], [78, 62], [20, 13], [22, 58], 45, [12, 13]);
 export const BukhariOrbit: React.FC = () => (
   <Stage
     cam={camG}
