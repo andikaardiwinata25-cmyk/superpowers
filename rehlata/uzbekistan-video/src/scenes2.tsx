@@ -148,7 +148,7 @@ export const CalendarScene: React.FC = () => {
   const ring = usePop(18, 8);
   const plane = prog(frame, s(1.0), s(2.1));
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, #1f3d5c 0%, #0b1824 75%)'}}>
+    <AbsoluteFill style={{background: 'transparent'}}>
       <div
         style={{
           position: 'absolute',
@@ -191,7 +191,7 @@ export const SeatScene: React.FC = () => {
   const cols = 4;
   const mine = 9;
   return (
-    <AbsoluteFill style={{background: '#0e2030'}}>
+    <AbsoluteFill style={{background: 'transparent'}}>
       <svg width={1080} height={1920}>
         {new Array(rows * cols).fill(0).map((_, i) => {
           const r = Math.floor(i / cols);
@@ -225,7 +225,7 @@ export const DiscountScene: React.FC = () => {
   const tag = usePop(s(1.2), 7);
   const swing = Math.sin(frame / 6) * 10 * Math.max(0, 1 - (frame - s(1.2)) / 40);
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, #2a1f3d 0%, #0b1824 75%)'}}>
+    <AbsoluteFill style={{background: 'transparent'}}>
       <div
         style={{
           position: 'absolute',
@@ -286,7 +286,7 @@ export const ChatScene: React.FC = () => {
   const end = prog(frame, 52, 64);
   const btn = 1 + 0.05 * Math.sin(frame / 4);
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, #1f3d5c 0%, #0b1824 75%)'}}>
+    <AbsoluteFill style={{background: 'transparent'}}>
       <div
         style={{
           position: 'absolute',

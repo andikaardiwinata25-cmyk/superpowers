@@ -2,26 +2,28 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig, spring} from 'remotion';
 import words from './words.json';
 import {FONT, FontFaces, GREEN, Vignette, Watermark} from './ui';
-import {AzanScene, BookScene, BukhariScene, CityScene, MosqueScene} from './scenes1';
+import {BukhariOrbit, KalyanTilt, MinorAzan, MinorCrane, RegistanNightWithStars, RegistanWinter, TowerCalendar, TowerTitle} from './three/scenes';
 import {NotEuropeScene, RouteScene} from './map';
-import {CalendarScene, ChatScene, DiscountScene, SeatScene, TitleScene, TrainWindowScene} from './scenes2';
+import {Book3D, Chat3D, Discount3D, Seat3D, Train3D} from './scenes3d_b';
 
 export const DURATION = 1080; // 36 s
 
 const SCENES: [number, number, React.FC][] = [
-  [0, 213, CityScene],
-  [213, 334, MosqueScene],
+  [0, 112, RegistanNightWithStars],
+  [112, 213, RegistanWinter],
+  [213, 260, MinorCrane],
+  [260, 334, KalyanTilt],
   [334, 405, NotEuropeScene],
-  [405, 468, AzanScene],
-  [468, 535, BukhariScene],
-  [535, 620, BookScene],
+  [405, 468, MinorAzan],
+  [468, 535, BukhariOrbit],
+  [535, 620, Book3D],
   [620, 704, RouteScene],
-  [704, 800, TrainWindowScene],
-  [800, 831, TitleScene],
-  [831, 893, CalendarScene],
-  [893, 929, SeatScene],
-  [929, 993, DiscountScene],
-  [993, DURATION, ChatScene],
+  [704, 800, Train3D],
+  [800, 831, TowerTitle],
+  [831, 893, TowerCalendar],
+  [893, 929, Seat3D],
+  [929, 993, Discount3D],
+  [993, DURATION, Chat3D],
 ];
 
 /* ---------- captions ---------- */
