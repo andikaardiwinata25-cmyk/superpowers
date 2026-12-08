@@ -1,0 +1,478 @@
+[
+ {
+  "start": 0.0,
+  "end": 3.74,
+  "text": " Ada negara muslim yang kotanya kayak di film Aladin",
+  "words": [
+   {
+    "w": " Ada",
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "w": " negara",
+    "s": 0.18,
+    "e": 0.62
+   },
+   {
+    "w": " muslim",
+    "s": 0.62,
+    "e": 1.32
+   },
+   {
+    "w": " yang",
+    "s": 1.32,
+    "e": 1.9
+   },
+   {
+    "w": " kotanya",
+    "s": 1.9,
+    "e": 2.56
+   },
+   {
+    "w": " kayak",
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "w": " di",
+    "s": 2.8,
+    "e": 2.96
+   },
+   {
+    "w": " film",
+    "s": 2.96,
+    "e": 3.14
+   },
+   {
+    "w": " Aladin",
+    "s": 3.14,
+    "e": 3.74
+   }
+  ]
+ },
+ {
+  "start": 3.74,
+  "end": 7.1,
+  "text": " Dan pas musim dingin, enaknya main salju",
+  "words": [
+   {
+    "w": " Dan",
+    "s": 3.74,
+    "e": 4.22
+   },
+   {
+    "w": " pas",
+    "s": 4.22,
+    "e": 4.6
+   },
+   {
+    "w": " musim",
+    "s": 4.6,
+    "e": 4.98
+   },
+   {
+    "w": " dingin,",
+    "s": 4.98,
+    "e": 5.5
+   },
+   {
+    "w": " enaknya",
+    "s": 5.5,
+    "e": 6.22
+   },
+   {
+    "w": " main",
+    "s": 6.22,
+    "e": 6.46
+   },
+   {
+    "w": " salju",
+    "s": 6.46,
+    "e": 7.1
+   }
+  ]
+ },
+ {
+  "start": 7.1,
+  "end": 11.14,
+  "text": " Masjid biru, menara kuno, salju turun pelan",
+  "words": [
+   {
+    "w": " Masjid",
+    "s": 7.1,
+    "e": 8.02
+   },
+   {
+    "w": " biru,",
+    "s": 8.02,
+    "e": 8.64
+   },
+   {
+    "w": " menara",
+    "s": 8.66,
+    "e": 9.14
+   },
+   {
+    "w": " kuno,",
+    "s": 9.14,
+    "e": 9.84
+   },
+   {
+    "w": " salju",
+    "s": 9.86,
+    "e": 10.52
+   },
+   {
+    "w": " turun",
+    "s": 10.52,
+    "e": 10.84
+   },
+   {
+    "w": " pelan",
+    "s": 10.84,
+    "e": 11.14
+   }
+  ]
+ },
+ {
+  "start": 11.14,
+  "end": 15.6,
+  "text": " Ini bukan Eropa, dan di sini azan tetap berkumandang",
+  "words": [
+   {
+    "w": " Ini",
+    "s": 11.14,
+    "e": 11.68
+   },
+   {
+    "w": " bukan",
+    "s": 11.68,
+    "e": 11.94
+   },
+   {
+    "w": " Eropa,",
+    "s": 11.94,
+    "e": 12.66
+   },
+   {
+    "w": " dan",
+    "s": 12.66,
+    "e": 13.08
+   },
+   {
+    "w": " di",
+    "s": 13.08,
+    "e": 13.22
+   },
+   {
+    "w": " sini",
+    "s": 13.22,
+    "e": 13.58
+   },
+   {
+    "w": " azan",
+    "s": 13.58,
+    "e": 14.36
+   },
+   {
+    "w": " tetap",
+    "s": 14.36,
+    "e": 14.96
+   },
+   {
+    "w": " berkumandang",
+    "s": 14.96,
+    "e": 15.6
+   }
+  ]
+ },
+ {
+  "start": 15.6,
+  "end": 17.84,
+  "text": " Di sini juga ada makam Imam Bukhari",
+  "words": [
+   {
+    "w": " Di",
+    "s": 15.6,
+    "e": 16.1
+   },
+   {
+    "w": " sini",
+    "s": 16.1,
+    "e": 16.34
+   },
+   {
+    "w": " juga",
+    "s": 16.34,
+    "e": 16.56
+   },
+   {
+    "w": " ada",
+    "s": 16.56,
+    "e": 16.86
+   },
+   {
+    "w": " makam",
+    "s": 16.86,
+    "e": 17.2
+   },
+   {
+    "w": " Imam",
+    "s": 17.2,
+    "e": 17.36
+   },
+   {
+    "w": " Bukhari",
+    "s": 17.36,
+    "e": 17.84
+   }
+  ]
+ },
+ {
+  "start": 17.84,
+  "end": 20.68,
+  "text": " Ulama yang hadisnya kita baca dari kecil",
+  "words": [
+   {
+    "w": " Ulama",
+    "s": 17.84,
+    "e": 18.66
+   },
+   {
+    "w": " yang",
+    "s": 18.66,
+    "e": 18.94
+   },
+   {
+    "w": " hadisnya",
+    "s": 18.94,
+    "e": 19.38
+   },
+   {
+    "w": " kita",
+    "s": 19.38,
+    "e": 19.58
+   },
+   {
+    "w": " baca",
+    "s": 19.58,
+    "e": 20.04
+   },
+   {
+    "w": " dari",
+    "s": 20.04,
+    "e": 20.22
+   },
+   {
+    "w": " kecil",
+    "s": 20.22,
+    "e": 20.68
+   }
+  ]
+ },
+ {
+  "start": 20.68,
+  "end": 23.48,
+  "text": " Pindah kota, naik kereta cepat Afrosiob",
+  "words": [
+   {
+    "w": " Pindah",
+    "s": 20.68,
+    "e": 21.26
+   },
+   {
+    "w": " kota,",
+    "s": 21.26,
+    "e": 21.64
+   },
+   {
+    "w": " naik",
+    "s": 21.7,
+    "e": 22.2
+   },
+   {
+    "w": " kereta",
+    "s": 22.2,
+    "e": 22.52
+   },
+   {
+    "w": " cepat",
+    "s": 22.52,
+    "e": 22.84
+   },
+   {
+    "w": " Afrosiob",
+    "s": 22.84,
+    "e": 23.48
+   }
+  ]
+ },
+ {
+  "start": 23.48,
+  "end": 26.66,
+  "text": " Duduk santai sambil lihat salju dari jendela",
+  "words": [
+   {
+    "w": " Duduk",
+    "s": 23.48,
+    "e": 24.14
+   },
+   {
+    "w": " santai",
+    "s": 24.14,
+    "e": 24.78
+   },
+   {
+    "w": " sambil",
+    "s": 24.78,
+    "e": 25.3
+   },
+   {
+    "w": " lihat",
+    "s": 25.3,
+    "e": 25.5
+   },
+   {
+    "w": " salju",
+    "s": 25.5,
+    "e": 26.0
+   },
+   {
+    "w": " dari",
+    "s": 26.0,
+    "e": 26.16
+   },
+   {
+    "w": " jendela",
+    "s": 26.16,
+    "e": 26.66
+   }
+  ]
+ },
+ {
+  "start": 26.66,
+  "end": 27.7,
+  "text": " Uzbekistan",
+  "words": [
+   {
+    "w": " Uzbekistan",
+    "s": 26.66,
+    "e": 27.7
+   }
+  ]
+ },
+ {
+  "start": 27.7,
+  "end": 29.76,
+  "text": " 13 Januari kita berangkat",
+  "words": [
+   {
+    "w": " 13",
+    "s": 27.7,
+    "e": 28.3
+   },
+   {
+    "w": " Januari",
+    "s": 28.3,
+    "e": 29.0
+   },
+   {
+    "w": " kita",
+    "s": 29.0,
+    "e": 29.24
+   },
+   {
+    "w": " berangkat",
+    "s": 29.24,
+    "e": 29.76
+   }
+  ]
+ },
+ {
+  "start": 29.76,
+  "end": 30.98,
+  "text": " Aman kan sitmu sekarang",
+  "words": [
+   {
+    "w": " Aman",
+    "s": 29.76,
+    "e": 30.2
+   },
+   {
+    "w": " kan",
+    "s": 30.2,
+    "e": 30.4
+   },
+   {
+    "w": " sitmu",
+    "s": 30.4,
+    "e": 30.74
+   },
+   {
+    "w": " sekarang",
+    "s": 30.74,
+    "e": 30.98
+   }
+  ]
+ },
+ {
+  "start": 30.98,
+  "end": 33.1,
+  "text": " Psst, ada diskon khusus loh",
+  "words": [
+   {
+    "w": " Psst,",
+    "s": 30.98,
+    "e": 31.76
+   },
+   {
+    "w": " ada",
+    "s": 31.8,
+    "e": 32.2
+   },
+   {
+    "w": " diskon",
+    "s": 32.2,
+    "e": 32.58
+   },
+   {
+    "w": " khusus",
+    "s": 32.58,
+    "e": 32.96
+   },
+   {
+    "w": " loh",
+    "s": 32.96,
+    "e": 33.1
+   }
+  ]
+ },
+ {
+  "start": 33.1,
+  "end": 34.46,
+  "text": " Yuk, chat admin sekarang",
+  "words": [
+   {
+    "w": " Yuk,",
+    "s": 33.1,
+    "e": 33.54
+   },
+   {
+    "w": " chat",
+    "s": 33.64,
+    "e": 33.92
+   },
+   {
+    "w": " admin",
+    "s": 33.92,
+    "e": 34.18
+   },
+   {
+    "w": " sekarang",
+    "s": 34.18,
+    "e": 34.46
+   }
+  ]
+ }
+]

@@ -1,0 +1,458 @@
+[
+{
+"text": "Ada",
+"start": 0.0,
+"end": 0.18,
+"sentenceStart": true
+},
+{
+"text": "negara",
+"start": 0.18,
+"end": 0.62,
+"sentenceStart": false
+},
+{
+"text": "muslim",
+"start": 0.62,
+"end": 1.32,
+"sentenceStart": false
+},
+{
+"text": "yang",
+"start": 1.32,
+"end": 1.9,
+"sentenceStart": false
+},
+{
+"text": "kotanya",
+"start": 1.9,
+"end": 2.56,
+"sentenceStart": false
+},
+{
+"text": "kayak",
+"start": 2.56,
+"end": 2.8,
+"sentenceStart": false
+},
+{
+"text": "di",
+"start": 2.8,
+"end": 2.96,
+"sentenceStart": false
+},
+{
+"text": "film",
+"start": 2.96,
+"end": 3.14,
+"sentenceStart": false
+},
+{
+"text": "Aladin",
+"start": 3.14,
+"end": 3.74,
+"sentenceStart": false
+},
+{
+"text": "Dan",
+"start": 3.74,
+"end": 4.22,
+"sentenceStart": true
+},
+{
+"text": "pas",
+"start": 4.22,
+"end": 4.6,
+"sentenceStart": false
+},
+{
+"text": "musim",
+"start": 4.6,
+"end": 4.98,
+"sentenceStart": false
+},
+{
+"text": "dingin,",
+"start": 4.98,
+"end": 5.5,
+"sentenceStart": false
+},
+{
+"text": "enaknya",
+"start": 5.5,
+"end": 6.22,
+"sentenceStart": false
+},
+{
+"text": "main",
+"start": 6.22,
+"end": 6.46,
+"sentenceStart": false
+},
+{
+"text": "salju",
+"start": 6.46,
+"end": 7.1,
+"sentenceStart": false
+},
+{
+"text": "Masjid",
+"start": 7.1,
+"end": 8.02,
+"sentenceStart": true
+},
+{
+"text": "biru,",
+"start": 8.02,
+"end": 8.64,
+"sentenceStart": false
+},
+{
+"text": "menara",
+"start": 8.66,
+"end": 9.14,
+"sentenceStart": false
+},
+{
+"text": "kuno,",
+"start": 9.14,
+"end": 9.84,
+"sentenceStart": false
+},
+{
+"text": "salju",
+"start": 9.86,
+"end": 10.52,
+"sentenceStart": false
+},
+{
+"text": "turun",
+"start": 10.52,
+"end": 10.84,
+"sentenceStart": false
+},
+{
+"text": "pelan",
+"start": 10.84,
+"end": 11.14,
+"sentenceStart": false
+},
+{
+"text": "Ini",
+"start": 11.14,
+"end": 11.68,
+"sentenceStart": true
+},
+{
+"text": "bukan",
+"start": 11.68,
+"end": 11.94,
+"sentenceStart": false
+},
+{
+"text": "Eropa,",
+"start": 11.94,
+"end": 12.66,
+"sentenceStart": false
+},
+{
+"text": "dan",
+"start": 12.66,
+"end": 13.08,
+"sentenceStart": false
+},
+{
+"text": "di",
+"start": 13.08,
+"end": 13.22,
+"sentenceStart": false
+},
+{
+"text": "sini",
+"start": 13.22,
+"end": 13.58,
+"sentenceStart": false
+},
+{
+"text": "azan",
+"start": 13.58,
+"end": 14.36,
+"sentenceStart": false
+},
+{
+"text": "tetap",
+"start": 14.36,
+"end": 14.96,
+"sentenceStart": false
+},
+{
+"text": "berkumandang",
+"start": 14.96,
+"end": 15.6,
+"sentenceStart": false
+},
+{
+"text": "Di",
+"start": 15.6,
+"end": 16.1,
+"sentenceStart": true
+},
+{
+"text": "sini",
+"start": 16.1,
+"end": 16.34,
+"sentenceStart": false
+},
+{
+"text": "juga",
+"start": 16.34,
+"end": 16.56,
+"sentenceStart": false
+},
+{
+"text": "ada",
+"start": 16.56,
+"end": 16.86,
+"sentenceStart": false
+},
+{
+"text": "makam",
+"start": 16.86,
+"end": 17.2,
+"sentenceStart": false
+},
+{
+"text": "Imam",
+"start": 17.2,
+"end": 17.36,
+"sentenceStart": false
+},
+{
+"text": "Bukhari",
+"start": 17.36,
+"end": 17.84,
+"sentenceStart": false
+},
+{
+"text": "Ulama",
+"start": 17.84,
+"end": 18.66,
+"sentenceStart": true
+},
+{
+"text": "yang",
+"start": 18.66,
+"end": 18.94,
+"sentenceStart": false
+},
+{
+"text": "hadisnya",
+"start": 18.94,
+"end": 19.38,
+"sentenceStart": false
+},
+{
+"text": "kita",
+"start": 19.38,
+"end": 19.58,
+"sentenceStart": false
+},
+{
+"text": "baca",
+"start": 19.58,
+"end": 20.04,
+"sentenceStart": false
+},
+{
+"text": "dari",
+"start": 20.04,
+"end": 20.22,
+"sentenceStart": false
+},
+{
+"text": "kecil",
+"start": 20.22,
+"end": 20.68,
+"sentenceStart": false
+},
+{
+"text": "Pindah",
+"start": 20.68,
+"end": 21.26,
+"sentenceStart": true
+},
+{
+"text": "kota,",
+"start": 21.26,
+"end": 21.64,
+"sentenceStart": false
+},
+{
+"text": "naik",
+"start": 21.7,
+"end": 22.2,
+"sentenceStart": false
+},
+{
+"text": "kereta",
+"start": 22.2,
+"end": 22.52,
+"sentenceStart": false
+},
+{
+"text": "cepat",
+"start": 22.52,
+"end": 22.84,
+"sentenceStart": false
+},
+{
+"text": "Afrosiyob",
+"start": 22.84,
+"end": 23.48,
+"sentenceStart": false
+},
+{
+"text": "Duduk",
+"start": 23.48,
+"end": 24.14,
+"sentenceStart": true
+},
+{
+"text": "santai",
+"start": 24.14,
+"end": 24.78,
+"sentenceStart": false
+},
+{
+"text": "sambil",
+"start": 24.78,
+"end": 25.3,
+"sentenceStart": false
+},
+{
+"text": "lihat",
+"start": 25.3,
+"end": 25.5,
+"sentenceStart": false
+},
+{
+"text": "salju",
+"start": 25.5,
+"end": 26.0,
+"sentenceStart": false
+},
+{
+"text": "dari",
+"start": 26.0,
+"end": 26.16,
+"sentenceStart": false
+},
+{
+"text": "jendela",
+"start": 26.16,
+"end": 26.66,
+"sentenceStart": false
+},
+{
+"text": "Uzbekistan",
+"start": 26.66,
+"end": 27.7,
+"sentenceStart": true
+},
+{
+"text": "13",
+"start": 27.7,
+"end": 28.3,
+"sentenceStart": true
+},
+{
+"text": "Januari",
+"start": 28.3,
+"end": 29.0,
+"sentenceStart": false
+},
+{
+"text": "kita",
+"start": 29.0,
+"end": 29.24,
+"sentenceStart": false
+},
+{
+"text": "berangkat",
+"start": 29.24,
+"end": 29.76,
+"sentenceStart": false
+},
+{
+"text": "Amankan",
+"start": 29.76,
+"end": 30.4,
+"sentenceStart": true
+},
+{
+"text": "seatmu",
+"start": 30.4,
+"end": 30.74,
+"sentenceStart": false
+},
+{
+"text": "sekarang",
+"start": 30.74,
+"end": 30.98,
+"sentenceStart": false
+},
+{
+"text": "Psst,",
+"start": 30.98,
+"end": 31.76,
+"sentenceStart": true
+},
+{
+"text": "ada",
+"start": 31.8,
+"end": 32.2,
+"sentenceStart": false
+},
+{
+"text": "diskon",
+"start": 32.2,
+"end": 32.58,
+"sentenceStart": false
+},
+{
+"text": "khusus",
+"start": 32.58,
+"end": 32.96,
+"sentenceStart": false
+},
+{
+"text": "loh",
+"start": 32.96,
+"end": 33.1,
+"sentenceStart": false
+},
+{
+"text": "Yuk,",
+"start": 33.1,
+"end": 33.54,
+"sentenceStart": true
+},
+{
+"text": "chat",
+"start": 33.64,
+"end": 33.92,
+"sentenceStart": false
+},
+{
+"text": "admin",
+"start": 33.92,
+"end": 34.18,
+"sentenceStart": false
+},
+{
+"text": "sekarang",
+"start": 34.18,
+"end": 34.46,
+"sentenceStart": false
+}
+]
