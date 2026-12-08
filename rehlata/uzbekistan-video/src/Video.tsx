@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig, spring} from 'remotion';
 import words from './words.json';
-import {FONT, FontFaces, GREEN, Vignette, Watermark} from './ui';
+import {FONT, FontFaces, GREEN, Vignette} from './ui';
 import {BukhariOrbit, KalyanTilt, MinorAzan, MinorCrane, RegistanNightWithStars, RegistanWinter, TowerCalendar, TowerTitle} from './three/scenes';
 import {NotEuropeScene, RouteScene} from './map';
 import {Book3D, Chat3D, Discount3D, Seat3D, Train3D} from './scenes3d_b';
@@ -28,7 +28,7 @@ const SCENES: [number, number, React.FC][] = [
 
 /* ---------- captions ---------- */
 const KEYWORDS = new Set(
-  ['muslim', 'Aladin', 'salju', 'Masjid', 'biru', 'Eropa', 'azan', 'Imam', 'Bukhari', 'hadisnya', 'Afrosiyob', 'jendela', '13', 'Januari', 'seatmu', 'diskon', 'khusus', 'admin'],
+  ['muslim', 'Aladin', 'salju', 'Masjid', 'biru', 'Eropa', 'adzan', 'Imam', 'Bukhari', 'hadisnya', 'Afrosiyob', 'jendela', '13', 'Januari', 'seat mu', 'diskon', 'khusus', 'admin'],
 );
 type W = {text: string; start: number; end: number; sentenceStart?: boolean};
 const phrases: W[][] = (() => {
@@ -143,7 +143,6 @@ export const Video: React.FC = () => (
       </Sequence>
     ))}
     <Vignette />
-    <Watermark />
     <Captions />
 
     <Audio src={staticFile('vo.mp3')} volume={1} />

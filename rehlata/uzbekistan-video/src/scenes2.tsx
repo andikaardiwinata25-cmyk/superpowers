@@ -213,7 +213,7 @@ export const SeatScene: React.FC = () => {
         })}
       </svg>
       <Pin x={540} y={360} at={2} label="Kursi terbatas" dot={ORANGE} size={34} />
-      <Pin x={540} y={1440} tx={450} ty={920} at={14} label="Seatmu" dot={GREEN} />
+      <Pin x={540} y={1440} tx={450} ty={920} at={14} label="Seat mu" dot={GREEN} />
     </AbsoluteFill>
   );
 };
@@ -298,8 +298,8 @@ export const ChatScene: React.FC = () => {
           background: '#111',
           padding: 18,
           boxSizing: 'border-box',
-          transform: `translateY(${(1 - phone) * 900}px) scale(${1 - end * 0.15})`,
-          opacity: 1 - end,
+          transform: `translateY(${(1 - phone) * 900}px) scale(${1 + end * 0.06})`,
+          filter: `blur(${end * 22}px) brightness(${1 - end * 0.35})`,
           boxShadow: '0 40px 100px rgba(0,0,0,0.6)',
         }}
       >
@@ -346,10 +346,9 @@ export const ChatScene: React.FC = () => {
       </div>
       {/* end card */}
       <AbsoluteFill style={{opacity: end, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 40}}>
-        <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 120, color: 'white', letterSpacing: 2}}>
-          Rehlata<span style={{color: GREEN}}>.</span>
+        <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 84, color: 'white', textShadow: '0 6px 30px rgba(0,0,0,0.6)', transform: `translateY(${(1 - end) * 30}px)`}}>
+          Amankan <span style={{color: GREEN}}>seat mu</span>
         </div>
-        <div style={{fontFamily: FONT, fontWeight: 600, fontSize: 40, color: 'rgba(255,255,255,0.85)'}}>Trip Uzbekistan · 13 Januari</div>
         <div
           style={{
             marginTop: 30,

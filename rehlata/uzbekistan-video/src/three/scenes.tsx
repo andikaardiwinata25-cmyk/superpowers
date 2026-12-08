@@ -130,7 +130,7 @@ export const MinorAzan: React.FC = () => {
               return <circle key={i} cx={cx} cy={cy} r={40 + t * 520} fill="none" stroke="#fff2d6" strokeWidth={7 * (1 - t)} opacity={(1 - t) * prog(frame, 3, 10)} />;
             })}
           </svg>
-          <Pin3 cam={camF} at={8} label="Azan tetap berkumandang" target={[-21, 36.8, 11]} offset={[250, -280]} dot={ORANGE} />
+          <Pin3 cam={camF} at={8} label="Adzan tetap berkumandang" target={[-21, 36.8, 11]} offset={[250, -280]} dot={ORANGE} />
         </>
       }
     >
@@ -192,13 +192,6 @@ export const TowerTitle: React.FC = () => {
             }}
           >
             UZBEKISTAN
-          </div>
-          <div style={{position: 'absolute', top: 470, left: 540 - 300 * p, width: 600 * p, height: 54, display: 'flex', flexDirection: 'column', borderRadius: 6, overflow: 'hidden'}}>
-            <div style={{flex: 1, background: '#0099B5'}} />
-            <div style={{height: 3, background: '#CE1126'}} />
-            <div style={{flex: 1, background: '#ffffff'}} />
-            <div style={{height: 3, background: '#CE1126'}} />
-            <div style={{flex: 1, background: '#1EB53A'}} />
           </div>
         </AbsoluteFill>
       }
