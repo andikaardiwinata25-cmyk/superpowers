@@ -153,6 +153,8 @@ def bezier(p, p0, p1, p2, p3):
 def bounce_height(t, h0, bounces=3, decay=0.5):
     """Bouncing ball height (0 = floor) for t in 0..1; each bounce `decay` x lower.
     Returns (height, impact) where impact ~1 right at a floor contact."""
+    if t >= 1:
+        return 0.0, 0.0  # at rest: no squash
     durs = [math.sqrt(decay ** i) for i in range(bounces + 1)]
     total = sum(durs)
     acc = 0.0
