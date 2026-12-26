@@ -36,4 +36,10 @@ if [ ! -f "$M/model.bin" ]; then
   echo "$EXPECT  $M/model.bin" | sha256sum -c --quiet
 fi
 
-echo "Rehlata toolkit ready: ffmpeg $(ffmpeg -version | head -1 | cut -d' ' -f3), Montserrat, faster-whisper, $M"
+# 4. Remotion + Three.js project for 3D / motion-graphic videos
+V3D="$(cd "$(dirname "$0")" && pwd)/video3d"
+if [ ! -d "$V3D/node_modules/three" ] || [ ! -d "$V3D/node_modules/remotion" ]; then
+  (cd "$V3D" && npm ci --no-audit --no-fund --silent)
+fi
+
+echo "Rehlata toolkit ready: ffmpeg $(ffmpeg -version | head -1 | cut -d' ' -f3), Montserrat, faster-whisper, $M, Three.js ($V3D)"

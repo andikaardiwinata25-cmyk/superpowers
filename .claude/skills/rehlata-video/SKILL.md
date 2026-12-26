@@ -75,3 +75,15 @@ Rehlata style still wins over Remotion defaults:
 - Voice-over from `voice.sh` as the audio track; time scenes to it.
 - Deliver a rendered MP4 (`remotion-render`), not only a Studio preview — the
   user wants the finished file.
+
+### 3D videos (Three.js)
+
+For STYLE.md visual style A (3D dioramas, cutaways), use the ready-made project
+`rehlata/video3d` (Remotion + three + @react-three/fiber + drei). `setup.sh`
+installs its dependencies; do not scaffold a new project.
+
+- Read `remotion-markup/3d.md` first. `src/Demo3D.tsx` is a working example.
+- Add each video as its own component and register it in `src/Root.tsx`.
+- Drive all motion from `useCurrentFrame()`, never `useFrame()` or a clock.
+- Render: `cd rehlata/video3d && npx remotion render <Id> out/<name>.mp4`.
+  Rendering uses software WebGL (no GPU), so check stills before full renders.
