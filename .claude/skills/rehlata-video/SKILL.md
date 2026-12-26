@@ -1,6 +1,6 @@
 ---
 name: rehlata-video
-description: Use for ANY work on Rehlata videos — editing, subtitling, reviewing, planning scripts/storyboards, or exporting short vertical videos (Reels/TikTok/Shorts) for the Rehlata channel. Applies the user's house editing style (Montserrat small subtitles, word-by-word reveal, light-green (#9CF27A) keywords, fast cuts, 9:16).
+description: Use whenever the user asks for ANY video — "buat video", 3D video/animation, map or route animation (peta, maps), infographic, motion graphics, subtitles, editing, scripts/storyboards, or export of short vertical videos (Reels/TikTok/Shorts), whether or not Rehlata is named. Starts the ready-made toolkit (Three.js, MapLibre, Remotion, Whisper) and applies the user's house style (Montserrat small subtitles, word-by-word reveal, light-green (#9CF27A) keywords, fast cuts, 9:16).
 ---
 
 # Rehlata Video
@@ -76,10 +76,11 @@ Rehlata style still wins over Remotion defaults:
 - Deliver a rendered MP4 (`remotion-render`), not only a Studio preview — the
   user wants the finished file.
 
-### 3D videos (Three.js)
+### 3D and map videos (Three.js, MapLibre)
 
 For STYLE.md visual style A (3D dioramas, cutaways), use the ready-made project
-`rehlata/video3d` (Remotion + three + @react-three/fiber + drei). `setup.sh`
+`rehlata/video3d` (Remotion + three + @react-three/fiber + drei, plus
+MapLibre + Turf for maps). `setup.sh`
 installs its dependencies; do not scaffold a new project.
 
 - Read `remotion-markup/3d.md` first. `src/Demo3D.tsx` is a working example.
@@ -87,3 +88,7 @@ installs its dependencies; do not scaffold a new project.
 - Drive all motion from `useCurrentFrame()`, never `useFrame()` or a clock.
 - Render: `cd rehlata/video3d && npx remotion render <Id> out/<name>.mp4`.
   Rendering uses software WebGL (no GPU), so check stills before full renders.
+- Maps: read `remotion-maps/techniques/maplibre/TECHNIQUE.md` first and start
+  from `src/DemoMap.tsx`. No API key needed (OpenFreeMap tiles). Keep the
+  attribution visible, load the worker via `staticFile` as the demo does, and
+  render with `--concurrency=1`.
