@@ -23,7 +23,7 @@ const OUT = {...CL, easing: Easing.bezier(0.16, 1, 0.3, 1)};
 const X = 7;
 const A = (n: string) => staticFile(`v1/w/${n}`);
 
-type Scene = {t: number; k: string; z?: number; x?: string[]; at?: number[] | number; src?: string | string[]; trim?: number; pan?: number; pos?: string[]; role?: string; label?: string; n?: string | string[]; m?: string; tag?: [string, number][]; sub?: string; subAt?: number; head?: string; title?: string; rows?: string[]; from?: string; to?: string; ok?: boolean; y?: number; dok?: Dok};
+type Scene = {t: number; k: string; z?: number; x?: string[]; at?: number[] | number; src?: string | string[]; trim?: number; pan?: number; pos?: string[]; role?: string; label?: string; n?: string | string[]; m?: string; tag?: [string, number][]; sub?: string; subAt?: number; head?: string; title?: string; rows?: string[]; from?: string; to?: string; ok?: boolean; geser?: number[]; y?: number; dok?: Dok};
 // L(detik absolut) -> frame lokal adegan
 type P = {s: Scene; v: number; L: (sec: number) => number; start: number; len: number};
 const arr = (a: Scene['at']) => (Array.isArray(a) ? a : [a ?? 0]);
@@ -228,13 +228,13 @@ const MapScene: React.FC<P> = (p) => {
 
 /* ---------- Gambar ilustrasi ---------- */
 const ImgScene: React.FC<P> = (p) => {
-  const n = useCurrentFrame(); const x = p.s.x; const at = arr(p.s.at);
+  const n = useCurrentFrame(); const x = p.s.x; const at = arr(p.s.at); const g = p.s.geser;
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      <Img src={A(p.s.src as string)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.s.pos?.[0] ?? '50% 50%', filter: 'saturate(.88) contrast(1.04)', transform: `scale(${1.05 + n * 0.0014}) translateY(${(p.s.pan ?? 0) * n * 0.25}px)`}} />
+      <Img src={A(p.s.src as string)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: g ? `50% ${interpolate(n, [0, p.len], g, {...CL, easing: Easing.inOut(Easing.sin)})}%` : p.s.pos?.[0] ?? '50% 50%', filter: 'saturate(.88) contrast(1.04)', transform: `scale(${1.05 + n * 0.0014}) translateY(${(p.s.pan ?? 0) * n * 0.25}px)`}} />
       {Array.from({length: 46}, (_, i) => {const u = (n / 80 + random(`e${i}`)) % 1; return <div key={i} style={{position: 'absolute', left: `${random(`x${i}`) * 100 + u * 5}%`, top: `${104 - u * 96}%`, width: 3 + random(`w${i}`) * 5, height: 3 + random(`w${i}`) * 5, borderRadius: 9, background: '#ffb26b', boxShadow: '0 0 12px 3px rgba(255,120,40,.6)', opacity: Math.sin(Math.PI * u) * 0.75}} />;})}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(4,8,6,.6) 100%), linear-gradient(0deg, rgba(4,8,6,.92), transparent 46%)'}} />{x ? <Redup a={p.L(at[0])} o={0.55} /> : null}
-      {x ? <div style={{position: 'absolute', left: 0, width: '100%', top: 450, textAlign: 'center'}}>{x.map((q, i) => <Rise key={q} at={p.L(at[i])}><div style={{...bigText, fontSize: JUDUL, lineHeight: 0.93, textShadow: '0 4px 50px rgba(0,0,0,.7)'}}>{q}</div></Rise>)}</div> : null}
+      <Head p={p} />
     </AbsoluteFill>
   );
 };

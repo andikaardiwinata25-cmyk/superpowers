@@ -8,7 +8,7 @@
 {"t": 17.2, "k": "clip", "src": "b4199.mp4", "x": ["Umroh Plus Mesir"], "at": [17.35]},
 {"t": 18.55, "k": "cal", "at": 19.84},
 {"t": 21.5, "k": "face", "z": 1.13},
-{"t": 24.3, "k": "ridge", "x": ["Tantangan", "silih berganti"], "at": [25.2, 25.95]}]},
+{"t": 24.3, "k": "img", "src": "tantangan.jpg", "geser": [18, 66], "x": ["Tantangan", "silih berganti"], "at": [25.2, 25.95]}]},
 "3":{"end":89.95,"s":[
 {"t": 0, "k": "face", "z": 1.0},
 {"t": 2.1, "k": "face", "z": 1.16},
