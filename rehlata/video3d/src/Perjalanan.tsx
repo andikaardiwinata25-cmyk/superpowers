@@ -6,6 +6,7 @@ import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
 import {Asap, CamSync, Gunung, Kawasan, LatarMedan, ll, Pt, Rute, useAset} from './Medan';
 import {Kalender} from './Kalender';
+import {Dunia} from './dunia';
 import {Uang} from './Uang';
 import {ANGKA, JUDUL, KECIL, PETA, RAPAT, RAPAT_KECIL, SAMPING, TAHUN} from './huruf';
 import data from './scenes.json';
@@ -191,6 +192,12 @@ const LogoScene: React.FC<P> = ({s, L, len}) => {
       <Foot />
     </AbsoluteFill>
   );
+};
+
+/* ---------- Dunia 3D: drone ---------- */
+const DuniaScene: React.FC<P> = (p) => {
+  const {s, L} = p; const n = useCurrentFrame(); const at = arr(s.at); const buruk = s.ok === false;
+  return <AbsoluteFill style={{background: '#0b1512'}}><Dunia m={s.m!} t={(n - L(0)) / 30} />{s.x ? <Redup a={L(at[0])} o={0.4} /> : null}<div style={{position: 'absolute', inset: 0, opacity: s.x ? interpolate(n, [L(at[0]) - 22, L(at[0]) + 10], [0, 1], CL) : 0}}><Lantai o={0.62} from={48} /></div><Foot />{s.x ? <Head p={p} y={BAWAH} accent={buruk ? COPPER : GOLD} /> : null}</AbsoluteFill>;
 };
 
 /* ---------- Kartu tanggal ---------- */
@@ -483,7 +490,7 @@ const Subs: React.FC<{v: number}> = ({v}) => {
 };
 
 /* ---------- Rangkai ---------- */
-const K: Record<string, React.FC<P>> = {face: FaceScene, behind: BehindScene, clip: ClipScene, photo: PhotoScene, who: WhoScene, ridge: RidgeScene, date: DateScene, map: MapScene, letter: LetterScene, img: ImgScene, logo: LogoScene, doc: DocScene, graph: GraphScene, num: NumScene, volcano: VolcanoScene, board: BoardScene, span: SpanScene, cal: CalScene, dots: DotsScene};
+const K: Record<string, React.FC<P>> = {face: FaceScene, behind: BehindScene, clip: ClipScene, photo: PhotoScene, who: WhoScene, ridge: RidgeScene, date: DateScene, map: MapScene, letter: LetterScene, img: ImgScene, logo: LogoScene, dunia: DuniaScene, doc: DocScene, graph: GraphScene, num: NumScene, volcano: VolcanoScene, board: BoardScene, span: SpanScene, cal: CalScene, dots: DotsScene};
 const all = data as unknown as Record<string, {end: number; s: Scene[]}>;
 export const durasi = (v: number) => f(all[v].end);
 const Fade: React.FC<{on: boolean; children: React.ReactNode}> = ({on, children}) => <AbsoluteFill style={{opacity: on ? interpolate(useCurrentFrame(), [0, X], [0, 1], CL) : 1}}>{children}</AbsoluteFill>;

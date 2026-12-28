@@ -7,8 +7,8 @@ const o = {browserExecutable: '/opt/pw-browsers/chromium', chromeMode: 'chrome-f
 const br = await openBrowser('chrome', o);
 const composition = await selectComposition({serveUrl: b, id, puppeteerInstance: br, ...o});
 const q = ts.split(',');
-await Promise.all([0, 1, 2, 3].map(async () => {
+await Promise.all([0, 1, 2].map(async () => {
   while (q.length) {const t = q.shift(); const frame = Math.min(composition.durationInFrames - 1, Math.round(t * 30));
-    try {await renderStill({serveUrl: b, composition, frame, output: `${out}/${id}_${String(frame).padStart(5, '0')}.jpeg`, imageFormat: 'jpeg', scale: 0.4, puppeteerInstance: br, ...o});} catch (e) {console.log(t, e.message.slice(0, 300));}}
+    try {await renderStill({serveUrl: b, composition, frame, output: `${out}/${id}_${String(frame).padStart(5, '0')}.jpeg`, imageFormat: 'jpeg', scale: 0.4, timeoutInMilliseconds: 100000, puppeteerInstance: br, ...o});} catch (e) {console.log(t, e.message.slice(0, 300));}}
 }));
 await br.close({silent: true});
