@@ -106,8 +106,8 @@ const PhotoScene: React.FC<P> = (p) => {
   const n = useCurrentFrame(); const d = p.s.pan ?? 1;
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      <Img src={A(p.s.src as string)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 55%', filter: 'saturate(.9)', transform: `scale(${1.07 + n * 0.0006}) translateX(${d * (22 - n * 0.42)}px)`}} />
-      <Grade />
+      <Img src={A(p.s.src as string)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.s.pos?.[0] ?? '50% 55%', filter: 'saturate(.9)', transform: `scale(${1.07 + n * 0.0006}) translateX(${d * (22 - n * 0.42)}px)`}} />
+      <Grade /><AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(4,10,8,.82), rgba(4,10,8,.42) 14%, transparent 32%)'}} /><Lower p={p} />
     </AbsoluteFill>
   );
 };
