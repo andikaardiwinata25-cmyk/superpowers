@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import {Asap, CamSync, Gunung, Kawasan, LatarMedan, ll, Pt, Rute, useAset} from './Medan';
 import {Kalender} from './Kalender';
 import {Uang} from './Uang';
+import {ANGKA, JUDUL, KECIL, PETA, RAPAT, RAPAT_KECIL, SAMPING, TAHUN} from './huruf';
 import data from './scenes.json';
 import w2 from './words2.json';
 import w3 from './words3.json';
@@ -15,7 +16,7 @@ import w4 from './words4.json';
 [500, 600].forEach((w) => ['Inter', 'Montserrat'].forEach((n) => loadFont({family: n, url: staticFile(`v1/font/${n}-${w}.ttf`), weight: String(w)})));
 
 const IVORY = '#F6F1E6', GOLD = '#DDBF83', COPPER = '#C9765A', DEEP = '#08130f';
-const TITLE = 'Inter, sans-serif', SANS = 'Montserrat, sans-serif', TIGHT = '-0.078em';
+const TITLE = 'Inter, sans-serif', SANS = 'Montserrat, sans-serif', TIGHT = RAPAT;
 const f = (s: number) => Math.round(s * 30);
 const CL = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const OUT = {...CL, easing: Easing.bezier(0.16, 1, 0.3, 1)};
@@ -35,27 +36,27 @@ const Rise: React.FC<{at: number; dur?: number; children: React.ReactNode; style
 };
 const Grade: React.FC = () => <AbsoluteFill style={{background: 'radial-gradient(ellipse at 52% 45%, transparent 45%, rgba(4,10,8,.5) 100%), linear-gradient(0deg, rgba(4,10,8,.6), transparent 30%)'}} />;
 const Foot: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(8,19,15,.9), transparent 26%)'}} />;
+const BAWAH = 712; // letak judul saat isi adegan ada di separuh atas
 const bigText: React.CSSProperties = {fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, color: IVORY, whiteSpace: 'nowrap'};
-const fit = (x: string[], w: number, max: number) => Math.min(max, w / (Math.max(...x.map((q) => (q[0] === '@' ? 1 : q.length))) * 0.5));
 
 /* judul di kiri, khusus saat orang bicara: baris terakhir emas */
-const HeadKiri: React.FC<{p: P; w?: number; max?: number; top?: number; left?: number; accent?: string}> = ({p: {s, L}, w = 820, max = 150, top, left = 150, accent = GOLD}) => {
-  const x = s.x ?? []; const at = arr(s.at); const size = fit(x, w, max);
+const HeadKiri: React.FC<{p: P; top?: number; left?: number; accent?: string}> = ({p: {s, L}, top, left = 120, accent = GOLD}) => {
+  const x = s.x ?? []; const at = arr(s.at); const size = SAMPING;
   return (
     <div style={{position: 'absolute', left, ...(top === undefined ? {top: 0, height: 1000, display: 'flex', flexDirection: 'column', justifyContent: 'center'} : {top})}}>
-      {x.map((q, i) => q === '@egyptair' ? <Rise key={i} at={L(at[i] ?? at[0])}><Img src={A('egyptair.png')} style={{width: Math.min(620, w * 0.84), display: 'block', margin: i ? '30px 0 10px' : '0 0 26px'}} /></Rise> : <Rise key={i} at={L(at[i] ?? at[0])}><div style={{...bigText, fontSize: size, lineHeight: 0.93, color: x.length > 1 && i === x.length - 1 ? accent : x.length === 1 && accent !== GOLD ? accent : IVORY}}>{q}</div></Rise>)}
-      {s.sub ? <Rise at={L(s.subAt ?? at[0] + 0.3)} style={{marginTop: 20}}><div style={{...bigText, fontWeight: 500, letterSpacing: '-0.068em', fontSize: 46, lineHeight: 1, paddingLeft: 4, whiteSpace: 'normal', maxWidth: 720}}>{s.sub}</div></Rise> : null}
+      {x.map((q, i) => q === '@egyptair' ? <Rise key={i} at={L(at[i] ?? at[0])}><Img src={A('egyptair.png')} style={{width: 620, display: 'block', margin: i ? '30px 0 10px' : '0 0 26px'}} /></Rise> : <Rise key={i} at={L(at[i] ?? at[0])}><div style={{...bigText, fontSize: size, lineHeight: 0.93, color: x.length > 1 && i === x.length - 1 ? accent : x.length === 1 && accent !== GOLD ? accent : IVORY}}>{q}</div></Rise>)}
+      {s.sub ? <Rise at={L(s.subAt ?? at[0] + 0.3)} style={{marginTop: 20}}><div style={{...bigText, fontWeight: 500, letterSpacing: RAPAT_KECIL, fontSize: KECIL, lineHeight: 1, paddingLeft: 4, whiteSpace: 'normal', maxWidth: 720}}>{s.sub}</div></Rise> : null}
     </div>
   );
 };
 
 /* judul di tengah (semua adegan selain orang bicara): baris terakhir emas */
-const Head: React.FC<{p: P; w?: number; max?: number; y?: number; accent?: string}> = ({p: {s, L}, w = 1500, max = 168, y = 520, accent = GOLD}) => {
-  const x = s.x ?? []; const at = arr(s.at); const size = fit(x, w, max);
+const Head: React.FC<{p: P; y?: number; accent?: string}> = ({p: {s, L}, y = 520, accent = GOLD}) => {
+  const x = s.x ?? []; const at = arr(s.at); const size = JUDUL;
   return (
     <div style={{position: 'absolute', left: 0, width: '100%', top: (s.y ?? y) - 400, height: 800, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'}}>
       {x.map((q, i) => q === '@egyptair' ? <Rise key={i} at={L(at[i] ?? at[0])}><Img src={A('egyptair.png')} style={{width: 760, display: 'block', margin: i ? '34px 0 10px' : '0 0 30px'}} /></Rise> : <Rise key={i} at={L(at[i] ?? at[0])}><div style={{...bigText, fontSize: size, lineHeight: 0.93, textShadow: '0 4px 40px rgba(0,0,0,.45)', color: x.length > 1 && i === x.length - 1 ? accent : x.length === 1 && accent !== GOLD ? accent : IVORY}}>{q}</div></Rise>)}
-      {s.sub ? <Rise at={L(s.subAt ?? at[0] + 0.3)} style={{marginTop: 22}}><div style={{...bigText, fontWeight: 500, letterSpacing: '-0.068em', fontSize: 50, lineHeight: 1, textShadow: '0 2px 20px rgba(0,0,0,.6)'}}>{s.sub}</div></Rise> : null}
+      {s.sub ? <Rise at={L(s.subAt ?? at[0] + 0.3)} style={{marginTop: 22}}><div style={{...bigText, fontWeight: 500, letterSpacing: RAPAT_KECIL, fontSize: KECIL, lineHeight: 1, textShadow: '0 2px 20px rgba(0,0,0,.6)'}}>{s.sub}</div></Rise> : null}
     </div>
   );
 };
@@ -73,7 +74,7 @@ const FaceScene: React.FC<P> = (p) => {
       <OffthreadVideo muted src={A(`face${v}.mp4`)} trimBefore={start} style={{width: 1920, height: 1080, transform: `scale(${z})`, transformOrigin: '53% 40%'}} />
       {s.x ? <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(7,17,13,.92), rgba(7,17,13,.68) 32%, transparent 58%)', opacity: interpolate(n, [t0 - 14, t0 + 4], [0, 1], CL)}} /> : null}
       <Grade />
-      {s.x ? <HeadKiri p={p} left={120} w={s.x[0].length > 9 ? 580 : 540} max={134} /> : null}
+      {s.x ? <HeadKiri p={p} /> : null}
     </AbsoluteFill>
   );
 };
@@ -84,8 +85,8 @@ const BehindScene: React.FC<P> = ({s, v, start, L}) => {
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <OffthreadVideo muted src={A(`face${v}.mp4`)} trimBefore={start} style={st} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,20,16,.88), rgba(8,20,16,.64) 60%, rgba(8,20,16,.3))', opacity: interpolate(n, [at - 26, at], [0, 1], CL)}} />
-      <div style={{position: 'absolute', top: 40, left: 50, width: '100%', display: 'flex', justifyContent: 'center'}}><Rise at={at - 14}><div style={{...bigText, fontSize: 58, letterSpacing: '-0.068em', color: GOLD, lineHeight: 0.94}}>{s.label}</div></Rise></div>
-      <div style={{position: 'absolute', top: 92, left: 40, width: '100%', display: 'flex', justifyContent: 'center', ...bigText, fontSize: 560, lineHeight: 1}}>
+      <div style={{position: 'absolute', top: 40, left: 50, width: '100%', display: 'flex', justifyContent: 'center'}}><Rise at={at - 14}><div style={{...bigText, fontWeight: 500, fontSize: KECIL, letterSpacing: RAPAT_KECIL, color: GOLD, lineHeight: 0.94}}>{s.label}</div></Rise></div>
+      <div style={{position: 'absolute', top: 92, left: 40, width: '100%', display: 'flex', justifyContent: 'center', ...bigText, fontSize: TAHUN, lineHeight: 1}}>
         {(s.n as string[]).map((d, i) => <Rise key={i} at={at + i * 5} dur={28}>{d}</Rise>)}
       </div>
       <div style={st}><Img src={A(`s${v}_${String(start + n).padStart(5, '0')}.webp`)} style={{position: 'absolute', left: 640, top: 0, width: 720, height: 1080}} /></div>
@@ -125,11 +126,11 @@ const WhoScene: React.FC<P> = ({s, L, len}) => {
   return (
     <AbsoluteFill style={{background: '#08130f', overflow: 'hidden'}}>
       {lapis(0, 0)}{src.length > 1 ? lapis(1, half) : null}
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 42%, rgba(6,16,12,.72) 66%, rgba(6,16,12,.95) 88%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 38%, rgba(6,16,12,.74) 62%, rgba(6,16,12,.95) 88%)'}} />
       <div style={{position: 'absolute', left: 0, width: '100%', bottom: 158, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
-        <Rise at={L(s.subAt ?? at[0]) - 6}><div style={{...bigText, fontWeight: 500, letterSpacing: '-0.068em', fontSize: 46, color: GOLD, lineHeight: 1.05}}>{s.role}</div></Rise>
+        <Rise at={L(s.subAt ?? at[0]) - 6}><div style={{...bigText, fontWeight: 500, letterSpacing: RAPAT_KECIL, fontSize: KECIL, color: GOLD, lineHeight: 1.05}}>{s.role}</div></Rise>
         <div style={{height: 10}} />
-        {x.map((q, i) => <Rise key={i} at={L(at[i])}><div style={{...bigText, fontSize: 122, lineHeight: 0.93, textShadow: '0 4px 40px rgba(0,0,0,.5)'}}>{q}</div></Rise>)}
+        {x.map((q, i) => <Rise key={i} at={L(at[i])}><div style={{...bigText, fontSize: JUDUL, lineHeight: 0.93, color: s.subAt && i ? GOLD : IVORY, textShadow: '0 4px 40px rgba(0,0,0,.5)'}}>{q}</div></Rise>)}
       </div>
     </AbsoluteFill>
   );
@@ -158,7 +159,7 @@ const BG = 'radial-gradient(ellipse at 62% 48%, #17362c, #08130f 72%)';
 const RidgeScene: React.FC<P> = (p) => {
   const t = useCurrentFrame() / 30;
   const h = (x: number, z: number) => (0.35 + 0.95 * Math.exp(-((x - 2.2) ** 2) / 16)) * (Math.sin(x * 0.9 + z * 0.55 + t * 1.5) * 0.62 + Math.sin(x * 2.1 - z * 0.8 + t * 2.1) * 0.3 + Math.sin(x * 4.3 + z * 1.7) * 0.1);
-  return <AbsoluteFill style={{background: BG}}><Ridge h={h} gold={1.2} rot={-0.14 + t * 0.05} /><Redup a={p.L(arr(p.s.at)[0])} o={0.8} /><Foot /><Head p={p} max={190} /></AbsoluteFill>;
+  return <AbsoluteFill style={{background: BG}}><Ridge h={h} gold={1.2} rot={-0.14 + t * 0.05} /><Redup a={p.L(arr(p.s.at)[0])} o={0.8} /><Foot /><Head p={p} /></AbsoluteFill>;
 };
 
 /* ---------- Latar medan gelap ---------- */
@@ -172,10 +173,10 @@ const DateScene: React.FC<P> = ({s, L}) => {
       <Latar pilih={x[0].length} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,19,15,.55), rgba(8,19,15,.35) 60%, rgba(8,19,15,.75))'}} />
       <div style={{position: 'absolute', top: 0, width: '100%', height: 960, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 40, ...bigText}}>
-        {s.n ? <><Rise at={L(at[0])} dur={26}><div style={{letterSpacing: '-0.068em', fontSize: 470, lineHeight: 0.96}}>{s.n}</div></Rise></> : null}
-        <div>
-          <Rise at={L(at[1])}><div style={{letterSpacing: TIGHT, fontSize: s.n ? 150 : 250, lineHeight: 0.94}}>{x[0]}</div></Rise>
-          <Rise at={L(at[2])}><div style={{letterSpacing: TIGHT, fontSize: s.n ? 150 : 250, lineHeight: 0.94, color: GOLD}}>{x[1]}</div></Rise>
+        {s.n ? <><Rise at={L(at[0])} dur={26}><div style={{letterSpacing: '-0.068em', fontSize: ANGKA, lineHeight: 0.96}}>{s.n}</div></Rise></> : null}
+        <div style={{textAlign: s.n ? 'left' : 'center'}}>
+          <Rise at={L(at[1])}><div style={{letterSpacing: TIGHT, fontSize: JUDUL, lineHeight: 0.93}}>{x[0]}</div></Rise>
+          <Rise at={L(at[2])}><div style={{letterSpacing: TIGHT, fontSize: JUDUL, lineHeight: 0.93, color: GOLD}}>{x[1]}</div></Rise>
         </div>
       </div>
     </AbsoluteFill>
@@ -194,11 +195,11 @@ const MapScene: React.FC<P> = (p) => {
   const camera = new THREE.PerspectiveCamera(40, 1920 / 1080, 0.1, 100); camera.position.set(0, 0, dist); camera.updateMatrixWorld(); camera.updateProjectionMatrix();
   const proj = (c: Pt, z = 0.09) => {const q = new THREE.Vector3(...ll(c[0], c[1]), z).applyMatrix4(group).project(camera); return [(q.x + 1) * 960, (1 - q.y) * 540];};
   const pr = (a: number, d = 34) => interpolate(n, [a, a + d], [0, 1], {...CL, easing: Easing.inOut(Easing.cubic)});
-  const x2 = m === 'egypt'; const pulse = 0.8 + 0.2 * Math.sin(n / 9); const stopT = L(at[at.length - 1]);
+  const pulse = 0.8 + 0.2 * Math.sin(n / 9); const stopT = L(at[at.length - 1]);
   const closed = m === 'closed' ? interpolate(n, [L(at[0]) - 4, L(at[0]) + 14], [0, 1], CL) : 0; const henti = m === 'stop' ? interpolate(n, [stopT - 4, stopT + 20], [0, 1], CL) : 0;
   const w = {iran: m === 'egypt' || m === 'closed' ? pulse : 0, israel: m === 'egypt' || m === 'closed' ? pulse : 0, saudi: closed, mesir: m === 'egypt' ? 0.75 : m === 'stop' ? 0.75 * (1 - henti) : 0, uea: m === 'transit' ? 0.9 : 0, batas: 0.34, terang: 0.86 - 0.28 * henti};
-  const Tag: React.FC<{c: Pt; t: string; a?: number; col?: string; dy?: number; dx?: number; big?: boolean}> = ({c, t, a = 4, col = IVORY, dy = -26, dx = 0, big}) => {
-    const [x, y] = proj(c); return <div style={{position: 'absolute', left: x + dx, top: y + dy, transform: 'translate(-50%,-50%)', ...bigText, letterSpacing: '-0.06em', fontSize: big ? 52 : 38, color: col, opacity: interpolate(n, [a, a + 12], [0, 1], CL), textShadow: '0 2px 5px rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.8)'}}>{t}</div>;
+  const Tag: React.FC<{c: Pt; t: string; a?: number; col?: string; dy?: number; dx?: number}> = ({c, t, a = 4, col = IVORY, dy = -26, dx = 0}) => {
+    const [x, y] = proj(c); return <div style={{position: 'absolute', left: x + dx, top: y + dy, transform: 'translate(-50%,-50%)', ...bigText, letterSpacing: RAPAT_KECIL, fontSize: PETA, color: col, opacity: interpolate(n, [a, a + 12], [0, 1], CL), textShadow: '0 2px 5px rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.8)'}}>{t}</div>;
   };
   const from: Pt[] = [[29, 41], [55.4, 25.2], [51.5, 25.3], [70, 19], [68, 30], [33, 12]];
   return (
@@ -215,12 +216,12 @@ const MapScene: React.FC<P> = (p) => {
         </group>
       </ThreeCanvas>
       <Lantai o={0.9} from={42} />
-      {m === 'closed' ? <Tag c={C.Saudi} t="Arab Saudi" big dy={10} dx={60} /> : null}
-      {m === 'egypt' || m === 'stop' ? <><Tag c={[32.4, 26.2]} t="Mesir" big dy={0} /><Tag c={[43.5, 24.8]} t="Arab Saudi" big dy={0} /><Tag c={C.Kairo} t="Kairo" a={12} dy={-34} dx={-20} /></> : null}
+      {m === 'closed' ? <Tag c={C.Saudi} t="Arab Saudi" dy={10} dx={60} /> : null}
+      {m === 'egypt' || m === 'stop' ? <><Tag c={[32.4, 26.2]} t="Mesir" dy={0} /><Tag c={[43.5, 24.8]} t="Arab Saudi" dy={0} /><Tag c={C.Kairo} t="Kairo" a={12} dy={-34} dx={-20} /></> : null}
       {m === 'egypt' ? <Tag c={[48.2, 33.2]} t="Zona konflik" a={L(s.subAt!)} col="#ffc2ab" dy={0} /> : null}
       {['egypt', 'stop', 'transit'].includes(m) ? <Tag c={C.Jeddah} t="Jeddah" a={24} dy={m === 'egypt' ? -14 : 40} dx={m === 'egypt' ? 92 : 0} /> : null}
       {m === 'transit' ? <><Tag c={C.Dubai} t="Emirates · Dubai" a={L(s.tag![0][1])} col="#f0d49a" dx={60} dy={-66} /><Tag c={C['Abu Dhabi']} t="Etihad · Abu Dhabi" a={L(s.tag![1][1])} col="#f0d49a" dx={30} dy={70} /></> : null}
-      <Head p={p} y={x2 ? 728 : 700} max={160} accent={m === 'closed' || m === 'stop' ? COPPER : GOLD} />
+      <Head p={p} y={BAWAH} accent={m === 'closed' || m === 'stop' ? COPPER : GOLD} />
     </AbsoluteFill>
   );
 };
@@ -233,7 +234,7 @@ const ImgScene: React.FC<P> = (p) => {
       <Img src={A(p.s.src as string)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.s.pos?.[0] ?? '50% 50%', filter: 'saturate(.88) contrast(1.04)', transform: `scale(${1.05 + n * 0.0014}) translateY(${(p.s.pan ?? 0) * n * 0.25}px)`}} />
       {Array.from({length: 46}, (_, i) => {const u = (n / 80 + random(`e${i}`)) % 1; return <div key={i} style={{position: 'absolute', left: `${random(`x${i}`) * 100 + u * 5}%`, top: `${104 - u * 96}%`, width: 3 + random(`w${i}`) * 5, height: 3 + random(`w${i}`) * 5, borderRadius: 9, background: '#ffb26b', boxShadow: '0 0 12px 3px rgba(255,120,40,.6)', opacity: Math.sin(Math.PI * u) * 0.75}} />;})}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(4,8,6,.6) 100%), linear-gradient(0deg, rgba(4,8,6,.92), transparent 46%)'}} />{x ? <Redup a={p.L(at[0])} o={0.55} /> : null}
-      {x ? <div style={{position: 'absolute', left: 0, width: '100%', top: 430, textAlign: 'center'}}>{x.map((q, i) => <Rise key={q} at={p.L(at[i])}><div style={{...bigText, fontSize: 190, lineHeight: 0.93, textShadow: '0 4px 50px rgba(0,0,0,.7)'}}>{q}</div></Rise>)}</div> : null}
+      {x ? <div style={{position: 'absolute', left: 0, width: '100%', top: 450, textAlign: 'center'}}>{x.map((q, i) => <Rise key={q} at={p.L(at[i])}><div style={{...bigText, fontSize: JUDUL, lineHeight: 0.93, textShadow: '0 4px 50px rgba(0,0,0,.7)'}}>{q}</div></Rise>)}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -264,7 +265,7 @@ const DocScene: React.FC<P> = (p) => {
           </group>
         </group>
       </ThreeCanvas>
-      <Lantai from={36} o={0.98} /><Head p={p} y={690} max={160} accent={s.ok === false ? COPPER : GOLD} />
+      <Lantai from={36} o={0.98} /><Head p={p} y={BAWAH} accent={s.ok === false ? COPPER : GOLD} />
     </AbsoluteFill>
   );
 };
@@ -292,7 +293,7 @@ const LetterScene: React.FC<P> = (p) => {
           <mesh geometry={sheet} castShadow><meshStandardMaterial map={tex} side={THREE.DoubleSide} roughness={0.9} /></mesh>
           <mesh position={[0.12, -0.1, -0.35]} rotation={[0, 0, 0.05]}><planeGeometry args={[3, 4.08]} /><meshStandardMaterial color="#c9c0ab" roughness={1} /></mesh>
         </group>
-      </ThreeCanvas><Lantai from={36} o={0.96} /><Head p={p} y={690} max={160} />
+      </ThreeCanvas><Lantai from={36} o={0.96} /><Head p={p} y={BAWAH} />
     </AbsoluteFill>
   );
 };
@@ -311,7 +312,7 @@ const GraphScene: React.FC<P> = (p) => {
           <mesh geometry={new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.035, 10)}><meshBasicMaterial color={GOLD} /></mesh>
           <mesh position={e}><sphereGeometry args={[0.09, 24, 24]} /><meshBasicMaterial color="#fff3d6" /></mesh><mesh position={e}><sphereGeometry args={[0.22, 24, 24]} /><meshBasicMaterial color={GOLD} transparent opacity={0.22} /></mesh>
         </group>
-      </ThreeCanvas><Foot /><Redup a={p.L(arr(p.s.at)[0])} o={0.62} /><Head p={p} max={190} />
+      </ThreeCanvas><Foot /><Redup a={p.L(arr(p.s.at)[0])} o={0.62} /><Head p={p} />
     </AbsoluteFill>
   );
 };
@@ -323,8 +324,8 @@ const NumScene: React.FC<P> = ({s, L}) => {
   return (
     <AbsoluteFill style={{background: BG}}><Uang hit={a} /><AbsoluteFill style={{background: 'rgba(8,24,18,.1)'}} /><AbsoluteFill style={{background: 'radial-gradient(ellipse 62% 56% at 50% 45%, rgba(6,18,13,.8), rgba(6,18,13,.6) 50%, transparent 100%), linear-gradient(0deg, rgba(6,14,11,.94), transparent 32%)', opacity: interpolate(n, [6, 34], [0.25, 1], CL)}} />
       <div style={{position: 'absolute', top: 0, width: '100%', height: 960, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', ...bigText}}>
-        <Rise at={8}><div style={{fontSize: 48, fontWeight: 500, letterSpacing: '-0.068em', color: GOLD, lineHeight: 1.05}}>Kenaikan mencapai</div></Rise>
-        <div style={{display: 'flex', alignItems: 'baseline', gap: 34, opacity: interpolate(n, [a - 42, a - 30], [0, 1], CL)}}><div style={{letterSpacing: '-0.068em', fontSize: 430, lineHeight: 0.95, textShadow: '0 6px 50px rgba(0,0,0,.65)'}}>{v}</div><div style={{letterSpacing: TIGHT, fontSize: 130, color: GOLD}}>dolar</div></div>
+        <Rise at={8}><div style={{fontSize: KECIL, fontWeight: 500, letterSpacing: RAPAT_KECIL, color: GOLD, lineHeight: 1.05}}>Kenaikan mencapai</div></Rise>
+        <div style={{display: 'flex', alignItems: 'baseline', gap: 34, opacity: interpolate(n, [a - 42, a - 30], [0, 1], CL)}}><div style={{letterSpacing: '-0.068em', fontSize: ANGKA, lineHeight: 0.95, textShadow: '0 6px 50px rgba(0,0,0,.65)'}}>{v}</div><div style={{letterSpacing: TIGHT, fontSize: JUDUL, color: GOLD}}>dolar</div></div>
       </div>
     </AbsoluteFill>
   );
@@ -340,7 +341,7 @@ const VolcanoScene: React.FC<P> = (p) => {
 <group position={[0, 0.1, 0]} rotation={[-1.3, 0, 0]}><group rotation={[0, 0, Math.PI - 0.12 + n * 0.0011]} scale={2.5}><Gunung a={a} t={t} glow={go * (0.85 + 0.15 * Math.sin(n / 4))} near={9} far={18} /></group><Asap t={t} go={go} z={1.3} /></group>
       </ThreeCanvas>
       <Lantai from={48} o={0.8} />
-      <Head p={p} y={725} max={200} accent="#e08a68" />
+      <Head p={p} y={BAWAH} accent="#e08a68" />
     </AbsoluteFill>
   );
 };
@@ -352,13 +353,13 @@ const BoardScene: React.FC<P> = ({s, L}) => {
   return (
     <AbsoluteFill style={{background: BG, perspective: 2200}}>
       <div style={{position: 'absolute', left: 250, top: [380, 300, 240][s.rows!.length - 1], width: 1420, transform: `rotateX(6deg) rotateY(${-7 + n * 0.035}deg) scale(${0.98 + n * 0.0003})`, background: 'linear-gradient(180deg,#0e1b16,#0a1411)', borderRadius: 20, padding: '44px 60px 30px', boxShadow: '0 50px 120px rgba(0,0,0,.55)', ...bigText}}>
-        <Rise at={4}><div style={{letterSpacing: TIGHT, fontSize: 66, lineHeight: 1, marginBottom: 26}}>{s.title}</div></Rise>
+        <Rise at={4}><div style={{letterSpacing: TIGHT, fontSize: 80, lineHeight: 1, marginBottom: 26}}>{s.title}</div></Rise>
         {s.rows!.map((r, i) => {
           const a = L(at[i]); const k = interpolate(n, [a, a + 5, a + 10], [0, 1, 0], CL); const on = n >= a + 5;
           return (
-            <div key={r} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 104, opacity: interpolate(n, [8 + i * 4, 20 + i * 4], [0, 1], CL), letterSpacing: '-0.068em'}}>
-              <div style={{letterSpacing: TIGHT, fontSize: 52, fontWeight: 500}}>{r}</div>
-              <div style={{letterSpacing: TIGHT, fontSize: 48, display: 'flex', alignItems: 'center', gap: 22, color: on ? col : 'rgba(246,241,230,.6)', transform: `scaleY(${1 - k})`}}><span style={{width: 14, height: 14, borderRadius: 9, background: on ? col : 'rgba(246,241,230,.4)'}} />{on ? s.to : s.from}</div>
+            <div key={r} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 104, opacity: interpolate(n, [8 + i * 4, 20 + i * 4], [0, 1], CL), letterSpacing: RAPAT_KECIL}}>
+              <div style={{letterSpacing: RAPAT_KECIL, fontSize: KECIL, fontWeight: 500}}>{r}</div>
+              <div style={{letterSpacing: RAPAT_KECIL, fontSize: KECIL, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 22, color: on ? col : 'rgba(246,241,230,.6)', transform: `scaleY(${1 - k})`}}><span style={{width: 14, height: 14, borderRadius: 9, background: on ? col : 'rgba(246,241,230,.4)'}} />{on ? s.to : s.from}</div>
             </div>
           );
         })}
@@ -372,15 +373,15 @@ const SpanScene: React.FC<P> = ({s, L}) => {
   const n = useCurrentFrame(); const at = arr(s.at).map(L); const p = interpolate(n, [at[1], at[2] + 14], [0, 1], {...CL, easing: Easing.inOut(Easing.cubic)});
   const Day: React.FC<{d: string; a: number; b: number; t: string; c: string; x: number}> = ({d, a, b, t, c, x}) => (
     <div style={{position: 'absolute', left: x, top: 190, width: 500, marginLeft: -250, display: 'flex', flexDirection: 'column', alignItems: 'center', ...bigText}}>
-      <Rise at={a}><div style={{letterSpacing: TIGHT, fontSize: 330, lineHeight: 0.96}}>{d}</div></Rise>
-      <div style={{height: 128}} /><Rise at={b}><div style={{letterSpacing: TIGHT, fontSize: 66, color: c, lineHeight: 0.98}}>{t}</div></Rise>
+      <Rise at={a}><div style={{letterSpacing: TIGHT, fontSize: ANGKA, lineHeight: 0.96}}>{d}</div></Rise>
+      <div style={{height: 128}} /><Rise at={b}><div style={{letterSpacing: RAPAT_KECIL, fontWeight: 500, fontSize: KECIL, color: c, lineHeight: 0.98}}>{t}</div></Rise>
     </div>
   );
   return (
     <AbsoluteFill style={{background: BG}}>
       {[0, 1, 2, 3, 4].map((i) => <div key={i} style={{position: 'absolute', left: 480 + i * 240 - 11, top: 600, width: 22, height: 22, borderRadius: 11, background: i === 0 ? COPPER : p >= i / 4 - 0.02 ? GOLD : '#33473e'}} />)}
       <Day d="5" a={at[0]} b={at[1]} t="Ditutup" c={COPPER} x={480} /><Day d="9" a={at[2]} b={at[3]} t="Keberangkatan" c={GOLD} x={1440} />
-      <div style={{position: 'absolute', top: 90, width: '100%', display: 'flex', justifyContent: 'center'}}><Rise at={2}><div style={{...bigText, fontSize: 50, fontWeight: 500, letterSpacing: '-0.068em', color: GOLD, lineHeight: 1.05}}>September 2026</div></Rise></div>
+      <div style={{position: 'absolute', top: 90, width: '100%', display: 'flex', justifyContent: 'center'}}><Rise at={2}><div style={{...bigText, fontSize: KECIL, fontWeight: 500, letterSpacing: RAPAT_KECIL, color: GOLD, lineHeight: 1.05}}>September 2026</div></Rise></div>
     </AbsoluteFill>
   );
 };
@@ -391,9 +392,8 @@ const CalScene: React.FC<P> = ({s, L}) => {
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 55%, #1b3d32, #08130f 70%)'}}>
       <Kalender lingkar={a} /><Foot />
-      <div style={{position: 'absolute', left: 0, width: '100%', top: 48, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34, ...bigText}}>
-        <Rise at={a} dur={26}><div style={{letterSpacing: TIGHT, fontSize: 250, lineHeight: 0.92}}>4<span style={{color: GOLD}}>×</span></div></Rise>
-        <div><Rise at={a + 12}><div style={{letterSpacing: TIGHT, fontSize: 98, lineHeight: 0.94}}>keberangkatan</div></Rise><Rise at={a + 20}><div style={{letterSpacing: TIGHT, fontSize: 98, lineHeight: 0.94, color: GOLD}}>dalam sebulan</div></Rise></div>
+      <div style={{position: 'absolute', left: 0, width: '100%', top: 40, display: 'flex', flexDirection: 'column', alignItems: 'center', ...bigText, fontSize: JUDUL, lineHeight: 0.93}}>
+        <Rise at={a}>4<span style={{color: GOLD}}>×</span> keberangkatan</Rise><Rise at={a + 14}><span style={{color: GOLD}}>dalam sebulan</span></Rise>
       </div>
     </AbsoluteFill>
   );
@@ -417,8 +417,8 @@ const DotsScene: React.FC<P> = ({s, L}) => {
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, #17362c, #08130f 72%)'}}>
       <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, 11], fov: 34}}><fog attach="fog" args={['#0a1813', 9, 17]} /><group position={[0, -0.6, 0]} rotation={[0.55, -0.12 + n * 0.0011, 0]}><Dots n={n} one={one} /></group></ThreeCanvas>
-      <Redup a={at[0]} o={0.9} /><Foot />
-      <div style={{position: 'absolute', left: 0, width: '100%', top: 330, textAlign: 'center', ...bigText}}><Rise at={at[0] - 12}><div style={{letterSpacing: TIGHT, fontSize: 330, lineHeight: 0.95}}>{v}</div></Rise><Rise at={at[0] + 18}><div style={{letterSpacing: TIGHT, fontSize: 84, lineHeight: 0.98, color: GOLD}}>travel umroh berizin</div></Rise></div>
+      <Redup a={at[0]} o={0.9} /><Lantai from={62} o={0.97} />
+      <div style={{position: 'absolute', left: 0, width: '100%', top: 300, textAlign: 'center', ...bigText}}><Rise at={at[0] - 12}><div style={{letterSpacing: '-0.068em', fontSize: ANGKA, lineHeight: 0.95}}>{v}</div></Rise><Rise at={at[0] + 18}><div style={{letterSpacing: RAPAT_KECIL, fontWeight: 500, fontSize: KECIL, lineHeight: 0.98}}>travel umroh berizin</div></Rise></div>
     </AbsoluteFill>
   );
 };

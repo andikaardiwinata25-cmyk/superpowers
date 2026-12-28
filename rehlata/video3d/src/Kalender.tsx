@@ -42,7 +42,7 @@ export const Kalender: React.FC<{lingkar: number; bulan?: number; tanggal?: numb
   return (
     <ThreeCanvas width={1920} height={1080} shadows camera={{position: [0, 0, 11], fov: 34}}>
       <ambientLight intensity={1.35} /><directionalLight position={[-3.5, 6, 7]} intensity={2.3} color="#fff3de" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-0.0006} shadow-radius={5} />
-      <group position={[x, 1.14 - (1 - masuk) * 0.9, 0]} rotation={[0.1, -0.3 + masuk * 0.14 + n * 0.0017, 0]} scale={0.88 + n * 0.0006}>
+      <group position={[x, 0.97 - (1 - masuk) * 0.9, 0]} rotation={[0.1, -0.3 + masuk * 0.14 + n * 0.0017, 0]} scale={0.83 + n * 0.0006}>
         <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.72, 0]}><planeGeometry args={[40, 22]} /><shadowMaterial transparent opacity={0.5} /></mesh>
         <group rotation={[-0.17, 0, 0]}>
           <RoundedBox args={[W + 0.16, H + 0.26, 0.07]} radius={0.03} position={[0, -H / 2 - 0.03, -0.075]} castShadow receiveShadow><meshStandardMaterial color="#1d4738" roughness={0.8} /></RoundedBox>
