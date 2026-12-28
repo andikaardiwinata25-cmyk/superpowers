@@ -2,6 +2,7 @@ import {Composition} from 'remotion';
 import {Demo3D} from './Demo3D';
 import {DemoMap} from './DemoMap';
 import {Video1, VIDEO1_FRAMES} from './Video1';
+import {Video1Wide} from './Video1Wide';
 
 export const Root: React.FC = () => (
   <>
@@ -26,6 +27,14 @@ export const Root: React.FC = () => (
       component={Video1}
       width={1080}
       height={1920}
+      fps={30}
+      durationInFrames={VIDEO1_FRAMES}
+    />
+    <Composition
+      id="Video1Wide"
+      component={Video1Wide}
+      width={1920}
+      height={1080}
       fps={30}
       durationInFrames={VIDEO1_FRAMES}
     />
