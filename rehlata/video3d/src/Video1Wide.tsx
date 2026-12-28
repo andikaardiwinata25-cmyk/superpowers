@@ -1,4 +1,4 @@
-// Versi elegan 16:9: serif klasik, aksen emas, gerak lambat, tanpa efek kartun.
+// Versi elegan 16:9: Inter rapat, aksen emas, gerak lambat, tanpa efek kartun.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, random} from 'remotion';
 import {loadFont} from '@remotion/fonts';
@@ -9,13 +9,14 @@ import words from './words1.json';
 
 [500, 600].forEach((w) => {
   loadFont({family: 'Montserrat', url: staticFile(`v1/font/Montserrat-${w}.ttf`), weight: String(w)});
-  [0, 1].forEach((i) => loadFont({family: 'Cormorant', url: staticFile(`v1/font/Cormorant-${w}-${i}.ttf`), weight: String(w), style: i ? 'italic' : 'normal'}));
+  loadFont({family: 'Inter', url: staticFile(`v1/font/Inter-${w}.ttf`), weight: String(w)});
 });
 
 const IVORY = '#F6F1E6';
 const GOLD = '#DDBf83';
 const SANS = 'Montserrat, sans-serif';
-const SERIF = 'Cormorant, serif';
+const TITLE = 'Inter, sans-serif';
+const TIGHT = '-0.06em';
 const f = (s: number) => Math.round(s * 30);
 const CL = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const OUT = {...CL, easing: Easing.bezier(0.16, 1, 0.3, 1)};
@@ -76,13 +77,12 @@ const Face: React.FC<{from: number; zoom: (n: number) => number; seg?: string; s
 
 /* A: 2026 di belakang pembicara */
 const SceneA: React.FC = () => {
-  const n = useCurrentFrame();
   return (
     <Face from={0} seg="a" segCount={64} zoom={(k) => 1 + k * 0.0007} shade="linear-gradient(180deg, rgba(8,20,16,.86), rgba(8,20,16,.62) 60%, rgba(8,20,16,.3))" dim={(k) => interpolate(k, [0, 24], [0.35, 1], CL)}>
-      <div style={{position: 'absolute', top: 78, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Rise at={0}><div style={{fontFamily: SANS, fontWeight: 600, fontSize: 38, color: GOLD, letterSpacing: interpolate(n, [0, 62], [13, 19], CL), paddingLeft: 16}}>TRAVEL UMROH</div></Rise>
+      <div style={{position: 'absolute', top: 52, left: 70, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <Rise at={0}><div style={{fontFamily: TITLE, fontWeight: 600, fontSize: 62, lineHeight: 1.1, color: GOLD, letterSpacing: '-0.045em'}}>Travel Umroh</div></Rise>
       </div>
-      <div style={{position: 'absolute', top: 92, width: '100%', display: 'flex', justifyContent: 'center', gap: 84, fontFamily: SERIF, fontWeight: 600, fontSize: 640, lineHeight: 1, color: IVORY, fontVariantNumeric: 'lining-nums'}}>
+      <div style={{position: 'absolute', top: 118, left: 55, width: '100%', display: 'flex', justifyContent: 'center', gap: 0, fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 560, lineHeight: 1, color: IVORY, fontVariantNumeric: 'lining-nums'}}>
         {['20', '26'].map((d, i) => <Rise key={d} at={f(0.98) + i * 5} dur={28}>{d}</Rise>)}
       </div>
     </Face>
@@ -123,9 +123,9 @@ const SceneB: React.FC = () => {
       </ThreeCanvas>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,19,15,.75), transparent 48%, rgba(8,19,15,.55))'}} />
       <div style={{position: 'absolute', left: 150, top: 150}}>
-        <Rise at={f(2.6 - T.b)} dur={26}><div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 210, lineHeight: 1, color: IVORY}}>Dinamika</div></Rise>
+        <Rise at={f(2.6 - T.b)} dur={26}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 178, lineHeight: 1.05, color: IVORY}}>Dinamika</div></Rise>
         <Rule at={f(3.2 - T.b)} w={440} style={{margin: '26px 0 22px 10px'}} />
-        <Rise at={f(3.35 - T.b)} dur={22}><div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: 74, lineHeight: 1.1, color: GOLD, paddingLeft: 8}}>yang tidak biasa</div></Rise>
+        <Rise at={f(3.35 - T.b)} dur={22}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 500, fontSize: 60, lineHeight: 1.1, color: GOLD, paddingLeft: 8}}>yang tidak biasa</div></Rise>
       </div>
     </AbsoluteFill>
   );
@@ -137,7 +137,7 @@ const SceneC: React.FC = () => {
   const n = useCurrentFrame();
   return (
     <Face from={f(T.c) - X} zoom={(k) => 1.05 + k * 0.0005 + hits.reduce((a, h) => a + interpolate(k, [h, h + 9], [0, 0.028], OUT), 0)} shade="linear-gradient(90deg, rgba(7,17,13,.88), rgba(7,17,13,.62) 32%, transparent 56%)" dim={(k) => interpolate(k, [hits[0] - 14, hits[0]], [0.25, 1], CL)}>
-      <div style={{position: 'absolute', left: 150, top: 215, fontFamily: SERIF, fontWeight: 600, fontSize: 200, lineHeight: 0.98}}>
+      <div style={{position: 'absolute', left: 150, top: 215, fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 172, lineHeight: 1.06}}>
         {['Dar.', 'Der.', 'Dor.'].map((w, i) => <Rise key={w} at={hits[i] - 1} dur={12}><div style={{color: i === 2 ? GOLD : IVORY}}>{w}</div></Rise>)}
       </div>
       <Rule at={hits[0]} w={2} style={{position: 'absolute', left: 116, top: 240, height: interpolate(n, [hits[0], hits[0] + 24], [0, 560], OUT)}} />
@@ -150,9 +150,10 @@ const makeScreen = () => {
   const c = document.createElement('canvas'); c.width = 900; c.height = 1880;
   const g = c.getContext('2d')!;
   const rr = (x: number, y: number, w: number, h: number, r: number, col: string | CanvasGradient) => {g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();};
+  g.letterSpacing = '-4px';
   g.fillStyle = '#0f1614'; g.fillRect(0, 0, 900, 1880);
   rr(320, 36, 260, 62, 31, '#000');
-  g.fillStyle = IVORY; g.font = '600 62px Cormorant'; g.fillText('Linimasa', 64, 214);
+  g.fillStyle = IVORY; g.font = '600 54px Inter'; g.fillText('Linimasa', 64, 214);
   g.fillStyle = 'rgba(246,241,230,.12)'; g.fillRect(0, 258, 900, 2);
   const post = (y: number, lines: number[], gold: boolean) => {
     g.fillStyle = gold ? GOLD : '#4d6a5d'; g.beginPath(); g.arc(112, y + 52, 46, 0, 7); g.fill();
@@ -162,8 +163,8 @@ const makeScreen = () => {
   post(300, [760, 620], true);
   const gr = g.createLinearGradient(0, 560, 900, 1040); gr.addColorStop(0, '#1d4738'); gr.addColorStop(1, '#0d241c');
   rr(64, 560, 772, 470, 26, gr);
-  g.textAlign = 'center'; g.fillStyle = IVORY; g.font = '600 104px Cormorant'; g.fillText('Travel Umroh', 450, 790);
-  g.fillStyle = GOLD; g.font = '600 104px Cormorant'; g.fillText('2026', 450, 900); g.textAlign = 'left';
+  g.textAlign = 'center'; g.fillStyle = IVORY; g.font = '600 92px Inter'; g.fillText('Travel Umroh', 450, 790);
+  g.fillStyle = GOLD; g.font = '600 92px Inter'; g.fillText('2026', 450, 900); g.textAlign = 'left';
   [64, 214, 364].forEach((x) => rr(x, 1066, 120, 16, 8, 'rgba(246,241,230,.3)'));
   g.fillStyle = 'rgba(246,241,230,.12)'; g.fillRect(0, 1130, 900, 2);
   post(1170, [740, 780, 420], false);
@@ -194,7 +195,7 @@ const SceneD: React.FC = () => {
         ))}
       </ThreeCanvas>
       <div style={{position: 'absolute', left: 150, top: 330}}>
-        <Rise at={f(6.68 - T.d) + X} dur={24}><div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 170, lineHeight: 0.98, color: IVORY}}>Di media<br />sosial</div></Rise>
+        <Rise at={f(6.68 - T.d) + X} dur={24}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 144, lineHeight: 1.03, color: IVORY}}>Di media<br />sosial</div></Rise>
         <Rule at={f(7.1 - T.d) + X} w={360} style={{margin: '30px 0 0 8px'}} />
       </div>
       <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(8,19,15,.85), transparent 26%)'}} />
@@ -216,9 +217,9 @@ const SceneE: React.FC = () => {
 /* F: Masih kuatkah? */
 const SceneF: React.FC = () => (
   <Face from={f(T.end) - X} seg="f" segCount={45} segStart={324} zoom={(k) => 1.06 + k * 0.0011} shade="linear-gradient(90deg, rgba(7,17,13,.94), rgba(7,17,13,.8) 45%, rgba(7,17,13,.62))" dim={(k) => interpolate(k, [0, 22], [0.4, 1], CL)}>
-    <div style={{position: 'absolute', left: 130, top: 300, fontFamily: SERIF, fontWeight: 600, lineHeight: 1}}>
-      <Rise at={f(10.96 - T.end) + X} dur={18}><div style={{fontSize: 160, color: IVORY}}>Masih</div></Rise>
-      <Rise at={f(11.4 - T.end) + X} dur={18}><div style={{fontSize: 160, fontStyle: 'italic', color: GOLD}}>kuatkah?</div></Rise>
+    <div style={{position: 'absolute', left: 130, top: 300, fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, lineHeight: 1}}>
+      <Rise at={f(10.96 - T.end) + X} dur={18}><div style={{fontSize: 140, letterSpacing: TIGHT, color: IVORY}}>Masih</div></Rise>
+      <Rise at={f(11.4 - T.end) + X} dur={18}><div style={{fontSize: 140, letterSpacing: TIGHT, color: GOLD}}>kuatkah?</div></Rise>
       <Rule at={f(11.6 - T.end) + X} w={300} style={{margin: '26px 0 0 8px'}} />
     </div>
   </Face>
