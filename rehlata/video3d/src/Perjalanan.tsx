@@ -3,9 +3,10 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, cancelRender, continueRender, delayRender, Easing, Img, interpolate, interpolateColors, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 import {ThreeCanvas} from '@remotion/three';
-import {RoundedBox} from '@react-three/drei';
 import * as THREE from 'three';
 import {Asap, CamSync, Gunung, Kawasan, LatarMedan, ll, Pt, Rute, useAset} from './Medan';
+import {Kalender} from './Kalender';
+import {Uang} from './Uang';
 import data from './scenes.json';
 import w2 from './words2.json';
 import w3 from './words3.json';
@@ -314,10 +315,10 @@ const NumScene: React.FC<P> = ({s, L}) => {
   const n = useCurrentFrame(); const a = L(arr(s.at)[0]);
   const v = Math.round(interpolate(n, [a - 40, a + 8], [0, 180], {...CL, easing: Easing.out(Easing.cubic)}));
   return (
-    <AbsoluteFill style={{background: BG}}><Latar pilih={1} /><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,19,15,.72), rgba(8,19,15,.3) 60%, rgba(8,19,15,.7))'}} />
+    <AbsoluteFill style={{background: BG}}><Uang hit={a} /><AbsoluteFill style={{background: 'rgba(8,24,18,.1)'}} /><AbsoluteFill style={{background: 'radial-gradient(ellipse 62% 56% at 50% 45%, rgba(6,18,13,.8), rgba(6,18,13,.6) 50%, transparent 100%), linear-gradient(0deg, rgba(6,14,11,.94), transparent 32%)', opacity: interpolate(n, [6, 34], [0.25, 1], CL)}} />
       <div style={{position: 'absolute', top: 0, width: '100%', height: 960, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', ...bigText}}>
         <Rise at={8}><div style={{fontSize: 48, fontWeight: 500, letterSpacing: '-0.068em', color: GOLD, lineHeight: 1.05}}>Kenaikan mencapai</div></Rise>
-        <div style={{display: 'flex', alignItems: 'baseline', gap: 34, opacity: interpolate(n, [a - 42, a - 30], [0, 1], CL)}}><div style={{fontSize: 430, lineHeight: 0.95, fontVariantNumeric: 'tabular-nums'}}>{v}</div><div style={{fontSize: 130, color: GOLD}}>dolar</div></div>
+        <div style={{display: 'flex', alignItems: 'baseline', gap: 34, opacity: interpolate(n, [a - 42, a - 30], [0, 1], CL)}}><div style={{fontSize: 430, lineHeight: 0.95, textShadow: '0 6px 50px rgba(0,0,0,.65)', fontVariantNumeric: 'tabular-nums'}}>{v}</div><div style={{fontSize: 130, color: GOLD}}>dolar</div></div>
       </div>
     </AbsoluteFill>
   );
@@ -380,18 +381,10 @@ const SpanScene: React.FC<P> = ({s, L}) => {
 
 /* ---------- 3D: kalender 4x ---------- */
 const CalScene: React.FC<P> = ({s, L}) => {
-  const n = useCurrentFrame(); const a = L(arr(s.at)[0]); const picks = [3, 10, 17, 24];
+  const n = useCurrentFrame(); const a = L(arr(s.at)[0]);
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 68% 48%, #1b3d32, #08130f 70%)'}}>
-      <ThreeCanvas width={1920} height={1080} shadows camera={{position: [0, 0, 10], fov: 34}}>
-        <ambientLight intensity={1} /><directionalLight position={[3, 6, 7]} intensity={2.1} color="#fff2d8" castShadow />
-        <group position={[2.0, 0.25, 0]} rotation={[-0.62, 0.0, 0.3 + n * 0.0012]}>
-          {Array.from({length: 35}, (_, i) => {
-            const k = picks.indexOf(i); const up = k < 0 ? 0 : interpolate(n, [a - 14 + k * 9, a + 10 + k * 9], [0, 1], OUT); const ap = interpolate(n, [i * 0.5, 20 + i * 0.5], [0, 1], OUT);
-            return <RoundedBox key={i} args={[0.66, 0.66, 0.12]} radius={0.05} position={[(i % 7 - 3) * 0.76, (2 - Math.floor(i / 7)) * 0.76, up * 0.42 - (1 - ap) * 1.2]} castShadow receiveShadow><meshStandardMaterial color={interpolateColors(up, [0, 1], ['#28493d', GOLD])} roughness={0.55} metalness={0.15} transparent opacity={ap} /></RoundedBox>;
-          })}
-        </group>
-      </ThreeCanvas><Foot />
+      <Kalender lingkar={a} /><Foot />
       <div style={{position: 'absolute', left: 120, top: 210, ...bigText}}>
         <Rise at={a} dur={26}><div style={{fontSize: 330, lineHeight: 0.96}}>4<span style={{color: GOLD}}>×</span></div></Rise>
         <Rise at={a + 12}><div style={{fontSize: 70, lineHeight: 0.95}}>keberangkatan</div></Rise><Rise at={a + 20}><div style={{fontSize: 70, lineHeight: 0.95, color: GOLD}}>dalam sebulan</div></Rise>

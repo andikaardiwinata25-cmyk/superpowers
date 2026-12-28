@@ -37,9 +37,11 @@ for q in S:
   if k=="photo":hit(t+.05,.1)
   if k in("letter","doc"):put("paper",t+.55,.24,2.5,(1.2,4.6),.8);hit(a[-1],.16)
   if k=="graph":hit(a[0],.18)
+  if k=="num":[put("paper",t+.17+i*.2,.13+.03*(i%3),*[(2.9,(2.7,3.35)),(2.3,(1.95,2.6)),(4.7,(4.45,5.1))][i%3],.3) for i in range(7)];put("air",a[0]-.1,.16,1.4,(.5,2.6),.8)
   if k=="num":hit(a[0]+.2,.42)
   if k=="volcano":put("rumble",a[0],.36,1.3,(.3,6.5),2.5);hit(a[0],.3)
   if k in("board","span"):[hit(x,.17) for x in a]
+  if k=="cal":put("paper",t+.33,.24,2.9,(2.6,3.5),.4);put("paper",t+.66,.2,2.3,(1.9,2.65),.35);put("air",t+.6,.12,1.5,(.5,3.0),1.0)
   if k=="cal":[hit(a[0]+i*.3,.2) for i in range(4)]
   if k=="dots":hit(a[0]+.5,.22);[hit(z,.2) for z in a[1:]]
   for z in q.get("dok",{}).get("hlAt",[]):hit(z,.13)
