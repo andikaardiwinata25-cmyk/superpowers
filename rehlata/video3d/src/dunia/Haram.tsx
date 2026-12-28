@@ -37,8 +37,8 @@ export const HaramShot: React.FC<{t: number}> = ({t}) => {
   const K = [[152.4, 58, 66, 70, 0, 1, 0, 40, 0], [153.7, 24, 44, 64, 0, 3, 0, 40, 0], [155.3, -14, 27, 54, 0, 5, 0, 40, 0]];
   return (
     <>
-      <Kamera t={t} k={K} near={1} far={5000} /><Suasana hdr={hdr} exp={0.78} env={0.07} bg={0.09} fog={['#1b1c26', 130, 900]} /><Matahari dir={SOROT} warna="#fff0d6" kuat={2.5} luas={98} peta={4096} />
-      <hemisphereLight args={['#fff6e6', '#6b6258', 0.75]} />
+      <Kamera t={t} k={K} near={1} far={5000} /><Suasana hdr={hdr} exp={1.22} env={0.05} bg={0.09} fog={['#1b1c26', 130, 900]} /><Matahari dir={SOROT} warna="#fffaf0" kuat={2.7} luas={98} peta={4096} />
+      <hemisphereLight args={['#ffffff', '#8a857c', 0.95]} />
       {d && m.kota ? <>
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><circleGeometry args={[RL + 34, 96]} /><meshStandardMaterial map={d.lt} roughness={0.28} metalness={0.02} /></mesh><mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.6, 0]}><circleGeometry args={[4000, 48]} /><meshStandardMaterial color="#0f0e0c" roughness={1} /></mesh>
         <group rotation={[0, 0.5, 0]}>
@@ -50,7 +50,7 @@ export const HaramShot: React.FC<{t: number}> = ({t}) => {
         </group>
         <Banyak geo={d.orang} mat={m.baju} n={N} ubah={t} atur={(i, o, c) => {const q = d.org[i]; const a = q.a - q.v * (t - 150) * 1.5; const x = Math.cos(a) * q.R, z = Math.sin(a) * q.R; o.position.set(x, Math.abs(Math.sin(t * 7 + i)) * 0.03, z); o.rotation.y = -a; o.scale.set(q.s, q.s * (0.94 + (i % 7) * 0.02), q.s); c.set(q.w);}} />
         <Banyak geo={d.kepala} mat={m.baju} n={N} ubah={t} atur={(i, o, c) => {const q = d.org[i]; const a = q.a - q.v * (t - 150) * 1.5; o.position.set(Math.cos(a) * q.R, Math.abs(Math.sin(t * 7 + i)) * 0.03, Math.sin(a) * q.R); o.scale.set(q.s, q.s * (0.94 + (i % 7) * 0.02), q.s); c.set(q.k);}} />
-        {[0, 1, 2].map((l) => <mesh key={l} position={[0, 3.8 + l * 7.8, 0]}><cylinderGeometry args={[RL + 4 + l * 2, RL + 4 + l * 2, 7.7, 128, 1, true]} /><meshStandardMaterial map={d.gl} side={THREE.BackSide} emissive="#ffffff" emissiveMap={d.gl} emissiveIntensity={0.62} roughness={0.7} /></mesh>)}
+        {[0, 1, 2].map((l) => <mesh key={l} position={[0, 3.8 + l * 7.8, 0]}><cylinderGeometry args={[RL + 4 + l * 2, RL + 4 + l * 2, 7.7, 128, 1, true]} /><meshStandardMaterial map={d.gl} side={THREE.BackSide} emissive="#ffffff" emissiveMap={d.gl} emissiveIntensity={0.4} roughness={0.7} /></mesh>)}
         <mesh geometry={g.atap} castShadow receiveShadow><meshStandardMaterial color="#b3aa99" roughness={0.6} /></mesh>
         {[0.35, 0.95, 2.1, 2.75, 3.9, 4.6, 5.55].map((a) => <mesh key={a} geometry={g.menara} position={[Math.cos(a) * (RL + 48), 20, Math.sin(a) * (RL + 48)]} castShadow><meshStandardMaterial color="#eee6d4" roughness={0.5} emissive="#ffd9a0" emissiveIntensity={0.34} /></mesh>)}
         <Banyak geo={g.kotak} mat={m.kota} n={d.jauh.length} bayang={false} atur={(i, o, c) => {const q = d.jauh[i]; o.position.set(q[0], -1, q[1]); o.rotation.y = q[5] * 3; o.scale.set(q[2], q[4], q[3]); c.setScalar(0.6 + q[5] * 0.5);}} />
