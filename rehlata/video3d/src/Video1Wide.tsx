@@ -119,9 +119,10 @@ const SceneB: React.FC = () => {
         </group>
       </ThreeCanvas>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,19,15,.75), transparent 48%, rgba(8,19,15,.55))'}} />
-      <div style={{position: 'absolute', left: 150, top: 150}}>
-        <Rise at={f(2.6 - T.b)} dur={26}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 178, lineHeight: 0.95, color: IVORY}}>Dinamika</div></Rise>
-        <Rise at={f(3.35 - T.b)} dur={22}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 500, fontSize: 60, lineHeight: 0.95, color: GOLD, paddingLeft: 8}}>yang tidak biasa</div></Rise>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 58% 50% at 50% 46%, rgba(6,16,12,.8), rgba(6,16,12,.5) 55%, transparent)'}} />
+      <div style={{position: 'absolute', left: 0, width: '100%', top: 350, textAlign: 'center'}}>
+        <Rise at={f(2.6 - T.b)} dur={26}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 230, lineHeight: 0.93, color: IVORY}}>Dinamika</div></Rise>
+        <Rise at={f(3.35 - T.b)} dur={22}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 500, fontSize: 78, lineHeight: 0.95, color: GOLD}}>yang tidak biasa</div></Rise>
       </div>
     </AbsoluteFill>
   );
@@ -172,13 +173,13 @@ const SceneD: React.FC = () => {
   const tex = useMemo(makeScreen, []);
   const p = interpolate(n, [0, 40], [0, 1], OUT);
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 74% 50%, #1b3d32, #08130f 68%)'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #1b3d32, #08130f 68%)'}}>
       <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, 10], fov: 34}}>
         <ambientLight intensity={0.7} />
         <directionalLight position={[5, 5, 6]} intensity={2.2} color="#fff2d8" />
         <pointLight position={[0.5, 2.5, -1.5]} intensity={70} color={GOLD} />
         <pointLight position={[6, -2, 2]} intensity={30} color="#bfe0d0" />
-        <group position={[2.95, -0.25 - (1 - p) * 1.1, 0.6 + n * 0.006]} rotation={[-0.1, -0.62 + p * 0.2 + n * 0.0022, 0.05]}>
+        <group position={[0, 1.0 - (1 - p) * 1.4, 0.9 + n * 0.006]} rotation={[-0.12, -0.42 + p * 0.24 + n * 0.0022, 0.03]}>
           <RoundedBox args={[2.62, 5.4, 0.2]} radius={0.095} smoothness={8}><meshStandardMaterial color="#8d8168" metalness={0.85} roughness={0.3} /></RoundedBox>
           <mesh position={[0, 0, 0.102]}><planeGeometry args={[2.53, 5.31]} /><meshBasicMaterial color="#030504" /></mesh>
           <mesh position={[0, 0, 0.105]}><planeGeometry args={[2.42, 5.06]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
@@ -189,8 +190,9 @@ const SceneD: React.FC = () => {
           </mesh>
         ))}
       </ThreeCanvas>
-      <div style={{position: 'absolute', left: 150, top: 330}}>
-        <Rise at={f(6.68 - T.d) + X} dur={24}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 144, lineHeight: 0.92, color: IVORY}}>Di media<br />sosial</div></Rise>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 36%, rgba(6,16,12,.8) 50%, rgba(6,16,12,.95) 62%)'}} />
+      <div style={{position: 'absolute', left: 0, width: '100%', top: 540, textAlign: 'center'}}>
+        <Rise at={f(6.68 - T.d) + X} dur={24}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 170, lineHeight: 0.92, color: IVORY}}>Di media<br />sosial</div></Rise>
       </div>
       <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(8,19,15,.85), transparent 26%)'}} />
     </AbsoluteFill>
@@ -202,8 +204,8 @@ const SceneE: React.FC = () => {
   const n = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      <OffthreadVideo muted src={staticFile('v1/w/b4301.mp4')} trimBefore={6} style={{width: 1920, height: 1080, transform: `scale(${1.02 + n * 0.0007})`}} />
-      <Grade />
+      <OffthreadVideo muted src={staticFile('v1/w/u_kabah1.mp4')} style={{width: 1920, height: 1080, transform: `scale(${1.02 + n * 0.0007})`}} />
+      <Grade /><AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(4,10,8,.86), rgba(4,10,8,.5) 14%, transparent 34%)'}} />
     </AbsoluteFill>
   );
 };

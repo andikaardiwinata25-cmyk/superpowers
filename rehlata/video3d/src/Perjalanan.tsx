@@ -22,7 +22,7 @@ const OUT = {...CL, easing: Easing.bezier(0.16, 1, 0.3, 1)};
 const X = 7;
 const A = (n: string) => staticFile(`v1/w/${n}`);
 
-type Scene = {t: number; k: string; z?: number; x?: string[]; at?: number[] | number; src?: string | string[]; trim?: number; pan?: number; pos?: string[]; role?: string; label?: string; n?: string | string[]; m?: string; tag?: [string, number][]; sub?: string; subAt?: number; head?: string; title?: string; rows?: string[]; from?: string; to?: string; ok?: boolean; dok?: Dok};
+type Scene = {t: number; k: string; z?: number; x?: string[]; at?: number[] | number; src?: string | string[]; trim?: number; pan?: number; pos?: string[]; role?: string; label?: string; n?: string | string[]; m?: string; tag?: [string, number][]; sub?: string; subAt?: number; head?: string; title?: string; rows?: string[]; from?: string; to?: string; ok?: boolean; y?: number; dok?: Dok};
 // L(detik absolut) -> frame lokal adegan
 type P = {s: Scene; v: number; L: (sec: number) => number; start: number; len: number};
 const arr = (a: Scene['at']) => (Array.isArray(a) ? a : [a ?? 0]);
@@ -38,8 +38,8 @@ const Foot: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(
 const bigText: React.CSSProperties = {fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, color: IVORY, whiteSpace: 'nowrap'};
 const fit = (x: string[], w: number, max: number) => Math.min(max, w / (Math.max(...x.map((q) => (q[0] === '@' ? 1 : q.length))) * 0.5));
 
-/* judul di kiri: baris terakhir emas */
-const Head: React.FC<{p: P; w?: number; max?: number; top?: number; left?: number; accent?: string}> = ({p: {s, L}, w = 820, max = 150, top, left = 150, accent = GOLD}) => {
+/* judul di kiri, khusus saat orang bicara: baris terakhir emas */
+const HeadKiri: React.FC<{p: P; w?: number; max?: number; top?: number; left?: number; accent?: string}> = ({p: {s, L}, w = 820, max = 150, top, left = 150, accent = GOLD}) => {
   const x = s.x ?? []; const at = arr(s.at); const size = fit(x, w, max);
   return (
     <div style={{position: 'absolute', left, ...(top === undefined ? {top: 0, height: 1000, display: 'flex', flexDirection: 'column', justifyContent: 'center'} : {top})}}>
@@ -48,6 +48,21 @@ const Head: React.FC<{p: P; w?: number; max?: number; top?: number; left?: numbe
     </div>
   );
 };
+
+/* judul di tengah (semua adegan selain orang bicara): baris terakhir emas */
+const Head: React.FC<{p: P; w?: number; max?: number; y?: number; accent?: string}> = ({p: {s, L}, w = 1500, max = 168, y = 520, accent = GOLD}) => {
+  const x = s.x ?? []; const at = arr(s.at); const size = fit(x, w, max);
+  return (
+    <div style={{position: 'absolute', left: 0, width: '100%', top: (s.y ?? y) - 400, height: 800, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center'}}>
+      {x.map((q, i) => q === '@egyptair' ? <Rise key={i} at={L(at[i] ?? at[0])}><Img src={A('egyptair.png')} style={{width: 760, display: 'block', margin: i ? '34px 0 10px' : '0 0 30px'}} /></Rise> : <Rise key={i} at={L(at[i] ?? at[0])}><div style={{...bigText, fontSize: size, lineHeight: 0.93, textShadow: '0 4px 40px rgba(0,0,0,.45)', color: x.length > 1 && i === x.length - 1 ? accent : x.length === 1 && accent !== GOLD ? accent : IVORY}}>{q}</div></Rise>)}
+      {s.sub ? <Rise at={L(s.subAt ?? at[0] + 0.3)} style={{marginTop: 22}}><div style={{...bigText, fontWeight: 500, letterSpacing: '-0.068em', fontSize: 50, lineHeight: 1, textShadow: '0 2px 20px rgba(0,0,0,.6)'}}>{s.sub}</div></Rise> : null}
+    </div>
+  );
+};
+// peredup di belakang judul tengah
+const Redup: React.FC<{a: number; o?: number}> = ({a, o = 0.72}) => <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 52% at 50% 49%, rgba(6,16,12,${o}), rgba(6,16,12,${o * 0.62}) 55%, transparent 100%)`, opacity: interpolate(useCurrentFrame(), [a - 12, a + 8], [0, 1], CL)}} />;
+// lantai gelap: isi adegan di separuh atas, judul di bawahnya tetap di tengah
+const Lantai: React.FC<{o?: number; from?: number}> = ({o = 0.95, from = 34}) => <AbsoluteFill style={{background: `linear-gradient(180deg, transparent ${from}%, rgba(6,16,12,${o * 0.82}) ${from + 14}%, rgba(6,16,12,${o}) ${from + 26}%)`}} />;
 
 /* ---------- Pembicara ---------- */
 const FaceScene: React.FC<P> = (p) => {
@@ -58,7 +73,7 @@ const FaceScene: React.FC<P> = (p) => {
       <OffthreadVideo muted src={A(`face${v}.mp4`)} trimBefore={start} style={{width: 1920, height: 1080, transform: `scale(${z})`, transformOrigin: '53% 40%'}} />
       {s.x ? <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(7,17,13,.92), rgba(7,17,13,.68) 32%, transparent 58%)', opacity: interpolate(n, [t0 - 14, t0 + 4], [0, 1], CL)}} /> : null}
       <Grade />
-      {s.x ? <Head p={p} left={120} w={s.x[0].length > 9 ? 580 : 540} max={134} /> : null}
+      {s.x ? <HeadKiri p={p} left={120} w={s.x[0].length > 9 ? 580 : 540} max={134} /> : null}
     </AbsoluteFill>
   );
 };
@@ -80,18 +95,11 @@ const BehindScene: React.FC<P> = ({s, v, start, L}) => {
 };
 
 /* ---------- B-roll ---------- */
-const Lower: React.FC<{p: P}> = ({p: {s, L}}) => s.x ? (
-  <>
-    <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(7,17,13,.78), transparent 62%)', opacity: interpolate(useCurrentFrame(), [L(arr(s.at)[0]) - 10, L(arr(s.at)[0]) + 6], [0, 1], CL)}} />
-    <div style={{position: 'absolute', left: 120, top: 0, height: 1000, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
-      {s.x.map((q, i) => <Rise key={q} at={L(arr(s.at)[i])}><div style={{...bigText, fontSize: fit(s.x!, s.x!.length > 1 ? 450 : 1150, 124), lineHeight: 0.94, color: i ? GOLD : IVORY}}>{q}</div></Rise>)}
-    </div>
-  </>
-) : null;
+const Lower: React.FC<{p: P}> = ({p}) => p.s.x ? <><Redup a={p.L(arr(p.s.at)[0])} o={0.66} /><Head p={p} /></> : null;
 const ClipScene: React.FC<P> = (p) => (
   <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <OffthreadVideo muted src={A(p.s.src as string)} trimBefore={f(p.s.trim ?? 0)} style={{width: 1920, height: 1080, transform: `scale(${1.02 + useCurrentFrame() * 0.0005})`}} />
-    <Grade /><Lower p={p} />
+    <Grade /><AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(4,10,8,.86), rgba(4,10,8,.5) 14%, transparent 34%)'}} /><Lower p={p} />
   </AbsoluteFill>
 );
 const PhotoScene: React.FC<P> = (p) => {
@@ -108,22 +116,20 @@ const PhotoScene: React.FC<P> = (p) => {
 const WhoScene: React.FC<P> = ({s, L, len}) => {
   const n = useCurrentFrame(); const at = arr(s.at); const src = s.src as string[]; const x = s.x!;
   const half = src.length > 1 ? Math.round(len * 0.52) : len + 9;
-  const p = interpolate(n, [0, 30], [0, 1], OUT);
-  const media = (i: number, from: number) => {
-    const st: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos?.[i], filter: 'saturate(.92)', transform: `scale(${1.05 + (n - from) * 0.0008})`};
+  const media = (i: number, from: number, latar: boolean) => {
+    const st: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos?.[i], filter: latar ? 'blur(38px) brightness(.42) saturate(.8)' : 'saturate(.92)', transform: `scale(${(latar ? 1.2 : 1.03) + (n - from) * 0.0007})`};
     return src[i].endsWith('.mp4') ? <Sequence from={from} layout="none"><OffthreadVideo muted src={A(src[i])} style={st} /></Sequence> : <Img src={A(src[i])} style={st} />;
   };
+  const tepi = 'linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent)';
+  const lapis = (i: number, from: number) => <div style={{position: 'absolute', inset: 0, opacity: from ? interpolate(n, [from, from + X], [0, 1], CL) : 1}}>{media(i, from, true)}<div style={{position: 'absolute', left: 410, top: 0, width: 1100, height: 1080, overflow: 'hidden', maskImage: tepi, WebkitMaskImage: tepi}}>{media(i, from, false)}</div></div>;
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 30% 45%, #17362c, #08130f 75%)'}}>
-      <div style={{position: 'absolute', right: 0, top: 0, width: 930, height: 1080, overflow: 'hidden', clipPath: `inset(0 0 0 ${(1 - p) * 100}%)`}}>
-        <div style={{position: 'absolute', inset: 0}}>{media(0, 0)}</div>
-        {src.length > 1 ? <div style={{position: 'absolute', inset: 0, opacity: interpolate(n, [half, half + X], [0, 1], CL)}}>{media(1, half)}</div> : null}
-        <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(8,19,15,.72), transparent 24%), linear-gradient(90deg, rgba(8,19,15,.35), transparent 22%)'}} />
-      </div>
-      <div style={{position: 'absolute', left: 120, top: 0, height: 960, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
-        <Rise at={L(s.subAt ?? at[0]) - 6}><div style={{...bigText, fontWeight: 500, letterSpacing: '-0.068em', fontSize: 44, color: GOLD, lineHeight: 1.05}}>{s.role}</div></Rise>
-        <div style={{height: 14}} />
-        {x.map((q, i) => <Rise key={i} at={L(at[i])}><div style={{...bigText, fontSize: fit(x, 780, 128), lineHeight: 0.93}}>{q}</div></Rise>)}
+    <AbsoluteFill style={{background: '#08130f', overflow: 'hidden'}}>
+      {lapis(0, 0)}{src.length > 1 ? lapis(1, half) : null}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 42%, rgba(6,16,12,.72) 66%, rgba(6,16,12,.95) 88%)'}} />
+      <div style={{position: 'absolute', left: 0, width: '100%', bottom: 158, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
+        <Rise at={L(s.subAt ?? at[0]) - 6}><div style={{...bigText, fontWeight: 500, letterSpacing: '-0.068em', fontSize: 46, color: GOLD, lineHeight: 1.05}}>{s.role}</div></Rise>
+        <div style={{height: 10}} />
+        {x.map((q, i) => <Rise key={i} at={L(at[i])}><div style={{...bigText, fontSize: 122, lineHeight: 0.93, textShadow: '0 4px 40px rgba(0,0,0,.5)'}}>{q}</div></Rise>)}
       </div>
     </AbsoluteFill>
   );
@@ -152,7 +158,7 @@ const BG = 'radial-gradient(ellipse at 62% 48%, #17362c, #08130f 72%)';
 const RidgeScene: React.FC<P> = (p) => {
   const t = useCurrentFrame() / 30;
   const h = (x: number, z: number) => (0.35 + 0.95 * Math.exp(-((x - 2.2) ** 2) / 16)) * (Math.sin(x * 0.9 + z * 0.55 + t * 1.5) * 0.62 + Math.sin(x * 2.1 - z * 0.8 + t * 2.1) * 0.3 + Math.sin(x * 4.3 + z * 1.7) * 0.1);
-  return <AbsoluteFill style={{background: BG}}><Ridge h={h} gold={1.2} rot={-0.14 + t * 0.05} /><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,19,15,.75), transparent 48%, rgba(8,19,15,.55))'}} /><Head p={p} top={130} max={150} /></AbsoluteFill>;
+  return <AbsoluteFill style={{background: BG}}><Ridge h={h} gold={1.2} rot={-0.14 + t * 0.05} /><Redup a={p.L(arr(p.s.at)[0])} o={0.8} /><Foot /><Head p={p} max={190} /></AbsoluteFill>;
 };
 
 /* ---------- Latar medan gelap ---------- */
@@ -184,11 +190,11 @@ const MapScene: React.FC<P> = (p) => {
   const {s, L, len} = p; const n = useCurrentFrame(); const m = s.m!; const at = arr(s.at); const aset = useAset('medan', ['medan.jpg', 'topeng1.png', 'topeng2.png']);
   const e = Easing.bezier(0.3, 0, 0.25, 1)(Math.min(1, n / Math.max(70, len * 0.8))); const [v0, v1] = PANDANG[m]; const v = v0.map((q, i) => q + (v1[i] - q) * e); const dist = v[2] - n * 0.0014;
   const [cx, cy] = ll(v[0], v[1]);
-  const group = new THREE.Matrix4().makeTranslation(0.95, 0.12, 0).multiply(new THREE.Matrix4().makeRotationX(-0.86)).multiply(new THREE.Matrix4().makeRotationZ(v[3])).multiply(new THREE.Matrix4().makeTranslation(-cx, -cy, 0));
+  const group = new THREE.Matrix4().makeTranslation(0, 0.62, 0).multiply(new THREE.Matrix4().makeRotationX(-0.86)).multiply(new THREE.Matrix4().makeRotationZ(v[3])).multiply(new THREE.Matrix4().makeTranslation(-cx, -cy, 0));
   const camera = new THREE.PerspectiveCamera(40, 1920 / 1080, 0.1, 100); camera.position.set(0, 0, dist); camera.updateMatrixWorld(); camera.updateProjectionMatrix();
   const proj = (c: Pt, z = 0.09) => {const q = new THREE.Vector3(...ll(c[0], c[1]), z).applyMatrix4(group).project(camera); return [(q.x + 1) * 960, (1 - q.y) * 540];};
   const pr = (a: number, d = 34) => interpolate(n, [a, a + d], [0, 1], {...CL, easing: Easing.inOut(Easing.cubic)});
-  const pulse = 0.8 + 0.2 * Math.sin(n / 9); const stopT = L(at[at.length - 1]);
+  const x2 = m === 'egypt'; const pulse = 0.8 + 0.2 * Math.sin(n / 9); const stopT = L(at[at.length - 1]);
   const closed = m === 'closed' ? interpolate(n, [L(at[0]) - 4, L(at[0]) + 14], [0, 1], CL) : 0; const henti = m === 'stop' ? interpolate(n, [stopT - 4, stopT + 20], [0, 1], CL) : 0;
   const w = {iran: m === 'egypt' || m === 'closed' ? pulse : 0, israel: m === 'egypt' || m === 'closed' ? pulse : 0, saudi: closed, mesir: m === 'egypt' ? 0.75 : m === 'stop' ? 0.75 * (1 - henti) : 0, uea: m === 'transit' ? 0.9 : 0, batas: 0.34, terang: 0.86 - 0.28 * henti};
   const Tag: React.FC<{c: Pt; t: string; a?: number; col?: string; dy?: number; dx?: number; big?: boolean}> = ({c, t, a = 4, col = IVORY, dy = -26, dx = 0, big}) => {
@@ -208,13 +214,13 @@ const MapScene: React.FC<P> = (p) => {
           {m === 'transit' ? ([[C.Dubai, s.tag![0][1]], [C['Abu Dhabi'], s.tag![1][1]]] as [Pt, number][]).map(([c, a], i) => <React.Fragment key={i}><Rute a={[72, 9 + i * 3]} b={c} p={pr(8 + i * 8, 44)} up={0.4} color="#f3ead6" w={0.009} plane={0.2} ekor="#77808a" /><Rute a={c} b={C.Jeddah} p={pr(L(a) - 30, 46)} up={0.45 + i * 0.25} w={0.012} plane={0.25} ekor={i ? '#a88647' : '#a3322c'} /></React.Fragment>) : null}
         </group>
       </ThreeCanvas>
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(7,15,12,.93), rgba(7,15,12,.6) 28%, transparent 50%)'}} /><Foot />
+      <Lantai o={0.9} from={42} />
       {m === 'closed' ? <Tag c={C.Saudi} t="Arab Saudi" big dy={10} dx={60} /> : null}
       {m === 'egypt' || m === 'stop' ? <><Tag c={[32.4, 26.2]} t="Mesir" big dy={0} /><Tag c={[43.5, 24.8]} t="Arab Saudi" big dy={0} /><Tag c={C.Kairo} t="Kairo" a={12} dy={-34} dx={-20} /></> : null}
       {m === 'egypt' ? <Tag c={[48.2, 33.2]} t="Zona konflik" a={L(s.subAt!)} col="#ffc2ab" dy={0} /> : null}
-      {['egypt', 'stop', 'transit'].includes(m) ? <Tag c={C.Jeddah} t="Jeddah" a={24} dy={40} /> : null}
+      {['egypt', 'stop', 'transit'].includes(m) ? <Tag c={C.Jeddah} t="Jeddah" a={24} dy={m === 'egypt' ? -14 : 40} dx={m === 'egypt' ? 92 : 0} /> : null}
       {m === 'transit' ? <><Tag c={C.Dubai} t="Emirates · Dubai" a={L(s.tag![0][1])} col="#f0d49a" dx={60} dy={-66} /><Tag c={C['Abu Dhabi']} t="Etihad · Abu Dhabi" a={L(s.tag![1][1])} col="#f0d49a" dx={30} dy={70} /></> : null}
-      <Head p={p} left={120} w={700} max={134} accent={m === 'closed' || m === 'stop' ? COPPER : GOLD} />
+      <Head p={p} y={x2 ? 728 : 700} max={160} accent={m === 'closed' || m === 'stop' ? COPPER : GOLD} />
     </AbsoluteFill>
   );
 };
@@ -226,8 +232,8 @@ const ImgScene: React.FC<P> = (p) => {
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <Img src={A(p.s.src as string)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.s.pos?.[0] ?? '50% 50%', filter: 'saturate(.88) contrast(1.04)', transform: `scale(${1.05 + n * 0.0014}) translateY(${(p.s.pan ?? 0) * n * 0.25}px)`}} />
       {Array.from({length: 46}, (_, i) => {const u = (n / 80 + random(`e${i}`)) % 1; return <div key={i} style={{position: 'absolute', left: `${random(`x${i}`) * 100 + u * 5}%`, top: `${104 - u * 96}%`, width: 3 + random(`w${i}`) * 5, height: 3 + random(`w${i}`) * 5, borderRadius: 9, background: '#ffb26b', boxShadow: '0 0 12px 3px rgba(255,120,40,.6)', opacity: Math.sin(Math.PI * u) * 0.75}} />;})}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(4,8,6,.6) 100%), linear-gradient(0deg, rgba(4,8,6,.92), transparent 46%)'}} />
-      {x ? <div style={{position: 'absolute', left: 0, width: '100%', bottom: 158, textAlign: 'center'}}>{x.map((q, i) => <Rise key={q} at={p.L(at[i])}><div style={{...bigText, fontSize: 168, lineHeight: 0.93}}>{q}</div></Rise>)}</div> : null}
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(4,8,6,.6) 100%), linear-gradient(0deg, rgba(4,8,6,.92), transparent 46%)'}} />{x ? <Redup a={p.L(at[0])} o={0.55} /> : null}
+      {x ? <div style={{position: 'absolute', left: 0, width: '100%', top: 430, textAlign: 'center'}}>{x.map((q, i) => <Rise key={q} at={p.L(at[i])}><div style={{...bigText, fontSize: 190, lineHeight: 0.93, textShadow: '0 4px 50px rgba(0,0,0,.7)'}}>{q}</div></Rise>)}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -246,10 +252,10 @@ const DocScene: React.FC<P> = (p) => {
   const zat = (x: number, y: number) => 0.05 * Math.sin(x * 1.1 + 0.5) + 0.04 * Math.cos(y * 1.3);
   const Kotak: React.FC<{r: number[]; k: number; c: string; o: number; mul?: boolean}> = ({r, k, c, o, mul}) => {const w = (r[2] - r[0]) * W * k, h = (r[3] - r[1]) * H; const x = (r[0] - 0.5) * W + w / 2, y = (0.5 - (r[1] + r[3]) / 2) * H; if (w < 0.001) return null; return <mesh position={[x, y, zat(x, y) + 0.022]}><planeGeometry args={[w, h]} /><meshBasicMaterial color={c} transparent opacity={o} blending={mul ? THREE.MultiplyBlending : THREE.NormalBlending} premultipliedAlpha={mul} depthTest={false} /></mesh>;};
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 70% 48%, #1b3d32, #08130f 68%)'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, #1b3d32, #08130f 68%)'}}>
       <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, 10], fov: 34}}>
         <ambientLight intensity={1.75} /><directionalLight position={[3, 4, 8]} intensity={1.35} color="#fff6e6" />
-        <group position={[2.35, 0.15 - (1 - q) * 5, 0]} rotation={[-0.1 - (1 - q) * 0.6, -0.27 + e * 0.1, 0.03 + (1 - q) * 0.16]} scale={v[2]}>
+        <group position={[0, 1.45 - (1 - q) * 6, 0]} rotation={[-0.12 - (1 - q) * 0.6, -0.1 + e * 0.14, 0.015 + (1 - q) * 0.14]} scale={v[2]}>
           <group position={[-(v[0] - 0.5) * W, (v[1] - 0.5) * H, 0]}>
             <mesh position={[0.05, -0.05, -0.16]}><planeGeometry args={[W, H]} /><meshBasicMaterial color="#04100b" transparent opacity={0.5} /></mesh>
             {tex ? <mesh geometry={geo}><meshStandardMaterial map={tex} side={THREE.DoubleSide} roughness={0.95} /></mesh> : null}
@@ -258,7 +264,7 @@ const DocScene: React.FC<P> = (p) => {
           </group>
         </group>
       </ThreeCanvas>
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(8,19,15,1) 34%, rgba(8,19,15,.8) 41%, transparent 54%)'}} /><Foot /><Head p={p} left={120} w={660} max={140} accent={s.ok === false ? COPPER : GOLD} />
+      <Lantai from={36} o={0.98} /><Head p={p} y={690} max={160} accent={s.ok === false ? COPPER : GOLD} />
     </AbsoluteFill>
   );
 };
@@ -279,14 +285,14 @@ const LetterScene: React.FC<P> = (p) => {
   const n = useCurrentFrame(); const tex = useMemo(() => paperTex(p.s.head!), [p.s.head]); const q = interpolate(n, [0, 46], [0, 1], OUT);
   const sheet = (() => {const g = new THREE.PlaneGeometry(3, 4.08, 30, 40); const a = g.attributes.position; for (let i = 0; i < a.count; i++) {const x = a.getX(i), y = a.getY(i); a.setZ(i, 0.13 * Math.sin(x * 0.9 + 0.6) + 0.1 * (1 - q) * Math.sin(y * 2.4 + n * 0.1) + 0.05 * Math.cos(y * 0.9));} g.computeVertexNormals(); return g;})();
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 70% 48%, #1b3d32, #08130f 68%)'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, #1b3d32, #08130f 68%)'}}>
       <ThreeCanvas width={1920} height={1080} shadows camera={{position: [0, 0, 10], fov: 34}}>
         <ambientLight intensity={0.95} /><directionalLight position={[4, 5, 7]} intensity={1.9} color="#fff2d8" castShadow />
-        <group position={[2.45, 0.1 - (1 - q) * 4.6, 0]} rotation={[-0.16 - (1 - q) * 0.7, -0.4 + n * 0.0024, 0.045 + (1 - q) * 0.2]} scale={1.14}>
+        <group position={[0, -0.75 - (1 - q) * 4.6, 0]} rotation={[-0.16 - (1 - q) * 0.7, -0.16 + n * 0.0024, 0.03 + (1 - q) * 0.2]} scale={1.5}>
           <mesh geometry={sheet} castShadow><meshStandardMaterial map={tex} side={THREE.DoubleSide} roughness={0.9} /></mesh>
           <mesh position={[0.12, -0.1, -0.35]} rotation={[0, 0, 0.05]}><planeGeometry args={[3, 4.08]} /><meshStandardMaterial color="#c9c0ab" roughness={1} /></mesh>
         </group>
-      </ThreeCanvas><Foot /><Head p={p} left={120} w={820} max={134} />
+      </ThreeCanvas><Lantai from={36} o={0.96} /><Head p={p} y={690} max={160} />
     </AbsoluteFill>
   );
 };
@@ -298,14 +304,14 @@ const GraphScene: React.FC<P> = (p) => {
   const pts = Array.from({length: 80}, (_, i) => {const u = (i / 79) * pr; return new THREE.Vector3(-2.6 + u * 5.2, y(u), 0);}); const e = pts[79];
   const area = new THREE.Shape([new THREE.Vector2(-2.6, 0), ...pts.map((q) => new THREE.Vector2(q.x, q.y)), new THREE.Vector2(e.x, 0)]);
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 70% 48%, #1b3d32, #08130f 70%)'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, #1b3d32, #08130f 70%)'}}>
       <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, 10], fov: 34}}>
-        <group position={[2.0, -1.75, 0]} rotation={[0.1, -0.42 + n * 0.0014, 0]}>
+        <group position={[0, -2.3, 0]} rotation={[0.08, -0.16 + n * 0.0014, 0]} scale={[1.75, 1.42, 1]}>
           <mesh><shapeGeometry args={[area]} /><meshBasicMaterial color={GOLD} transparent opacity={0.13} side={THREE.DoubleSide} /></mesh>
           <mesh geometry={new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.035, 10)}><meshBasicMaterial color={GOLD} /></mesh>
           <mesh position={e}><sphereGeometry args={[0.09, 24, 24]} /><meshBasicMaterial color="#fff3d6" /></mesh><mesh position={e}><sphereGeometry args={[0.22, 24, 24]} /><meshBasicMaterial color={GOLD} transparent opacity={0.22} /></mesh>
         </group>
-      </ThreeCanvas><Foot /><Head p={p} left={120} w={700} max={134} />
+      </ThreeCanvas><Foot /><Redup a={p.L(arr(p.s.at)[0])} o={0.62} /><Head p={p} max={190} />
     </AbsoluteFill>
   );
 };
@@ -328,13 +334,13 @@ const NumScene: React.FC<P> = ({s, L}) => {
 const VolcanoScene: React.FC<P> = (p) => {
   const n = useCurrentFrame(); const t = n / 30; const go = interpolate(n, [L0(p) - 6, L0(p) + 22], [0, 1], CL); const a = useAset('gunung', ['gunung.jpg']); const z = 8.6 - n * 0.008;
   return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at 66% 30%, ${interpolateColors(go, [0, 1], ['#2b4a40', '#6a4231'])}, #0a1512 66%)`}}>
+    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 24%, ${interpolateColors(go, [0, 1], ['#2b4a40', '#6a4231'])}, #0a1512 66%)`}}>
       <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, z], fov: 38}} gl={{alpha: true}}>
         <CamSync z={z} />
-<group position={[1.75, -1.0, 0]} rotation={[-1.3, 0, 0]}><group rotation={[0, 0, Math.PI - 0.12 + n * 0.0011]} scale={2.5}><Gunung a={a} t={t} glow={go * (0.85 + 0.15 * Math.sin(n / 4))} near={9} far={18} /></group><Asap t={t} go={go} z={1.3} /></group>
+<group position={[0, 0.1, 0]} rotation={[-1.3, 0, 0]}><group rotation={[0, 0, Math.PI - 0.12 + n * 0.0011]} scale={2.5}><Gunung a={a} t={t} glow={go * (0.85 + 0.15 * Math.sin(n / 4))} near={9} far={18} /></group><Asap t={t} go={go} z={1.3} /></group>
       </ThreeCanvas>
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(8,19,15,.85), transparent 48%), linear-gradient(0deg, rgba(8,19,15,.85), transparent 30%)'}} />
-      <Head p={p} left={120} w={760} max={190} accent="#e08a68" />
+      <Lantai from={48} o={0.8} />
+      <Head p={p} y={725} max={200} accent="#e08a68" />
     </AbsoluteFill>
   );
 };
@@ -383,11 +389,11 @@ const SpanScene: React.FC<P> = ({s, L}) => {
 const CalScene: React.FC<P> = ({s, L}) => {
   const n = useCurrentFrame(); const a = L(arr(s.at)[0]);
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 68% 48%, #1b3d32, #08130f 70%)'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 55%, #1b3d32, #08130f 70%)'}}>
       <Kalender lingkar={a} /><Foot />
-      <div style={{position: 'absolute', left: 120, top: 210, ...bigText}}>
-        <Rise at={a} dur={26}><div style={{letterSpacing: TIGHT, fontSize: 330, lineHeight: 0.96}}>4<span style={{color: GOLD}}>×</span></div></Rise>
-        <Rise at={a + 12}><div style={{letterSpacing: TIGHT, fontSize: 70, lineHeight: 0.95}}>keberangkatan</div></Rise><Rise at={a + 20}><div style={{letterSpacing: TIGHT, fontSize: 70, lineHeight: 0.95, color: GOLD}}>dalam sebulan</div></Rise>
+      <div style={{position: 'absolute', left: 0, width: '100%', top: 48, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34, ...bigText}}>
+        <Rise at={a} dur={26}><div style={{letterSpacing: TIGHT, fontSize: 250, lineHeight: 0.92}}>4<span style={{color: GOLD}}>×</span></div></Rise>
+        <div><Rise at={a + 12}><div style={{letterSpacing: TIGHT, fontSize: 98, lineHeight: 0.94}}>keberangkatan</div></Rise><Rise at={a + 20}><div style={{letterSpacing: TIGHT, fontSize: 98, lineHeight: 0.94, color: GOLD}}>dalam sebulan</div></Rise></div>
       </div>
     </AbsoluteFill>
   );
@@ -409,10 +415,10 @@ const DotsScene: React.FC<P> = ({s, L}) => {
   const n = useCurrentFrame(); const at = arr(s.at).map(L); const one = 0;
   const v = Math.round(interpolate(n, [at[0] - 12, at[0] + 24], [0, 2135], {...CL, easing: Easing.out(Easing.cubic)})).toLocaleString('id-ID');
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 66% 50%, #17362c, #08130f 72%)'}}>
-      <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, 11], fov: 34}}><fog attach="fog" args={['#0a1813', 9, 17]} /><group position={[2.6, -0.9, 0]} rotation={[0.52, -0.42 + n * 0.0011, 0]}><Dots n={n} one={one} /></group></ThreeCanvas>
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(8,19,15,.94), rgba(8,19,15,.6) 34%, transparent 56%)'}} /><Foot />
-      <div style={{position: 'absolute', left: 120, top: 330, ...bigText}}><Rise at={at[0] - 12}><div style={{letterSpacing: TIGHT, fontSize: 230, lineHeight: 0.95}}>{v}</div></Rise><Rise at={at[0] + 18}><div style={{letterSpacing: TIGHT, fontSize: 66, lineHeight: 0.98, color: GOLD}}>travel umroh berizin</div></Rise></div>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, #17362c, #08130f 72%)'}}>
+      <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, 11], fov: 34}}><fog attach="fog" args={['#0a1813', 9, 17]} /><group position={[0, -0.6, 0]} rotation={[0.55, -0.12 + n * 0.0011, 0]}><Dots n={n} one={one} /></group></ThreeCanvas>
+      <Redup a={at[0]} o={0.9} /><Foot />
+      <div style={{position: 'absolute', left: 0, width: '100%', top: 330, textAlign: 'center', ...bigText}}><Rise at={at[0] - 12}><div style={{letterSpacing: TIGHT, fontSize: 330, lineHeight: 0.95}}>{v}</div></Rise><Rise at={at[0] + 18}><div style={{letterSpacing: TIGHT, fontSize: 84, lineHeight: 0.98, color: GOLD}}>travel umroh berizin</div></Rise></div>
     </AbsoluteFill>
   );
 };
