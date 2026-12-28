@@ -1,4 +1,4 @@
-"""Tata suara lengkap (suara, musik, efek) tiap bagian. python3 suara.py <1|2|3|4> scenes.json
+"""Tata suara (suara asli + efek animasi, tanpa musik dan tanpa whoosh pergantian adegan) tiap bagian. python3 suara.py <1|2|3|4> scenes.json
 Efek ditempel ke waktu gerakan yang sama dengan animasinya; angka berjalan berbunyi tepat saat angkanya berganti."""
 import subprocess,numpy as np,json,sys
 SR=48000;X=7/30;v=sys.argv[1];END=12.3 if v=="1" else round(json.load(open(sys.argv[2]))[v]["end"]*30)/30
@@ -6,14 +6,14 @@ N=int(round(END*SR));rg=np.random.default_rng(int(v))
 def ld(p,af=None):
   c=["ffmpeg","-v","error","-i",p]+(["-af",af] if af else [])+["-vn","-ac","2","-ar",str(SR),"-f","f32le","-"]
   return np.frombuffer(subprocess.run(c,capture_output=True).stdout,np.float32).reshape(-1,2).copy()
-vo=ld(f"dl/{v}.mov","highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5")
+vo=ld(f"dl/{v}.mov","highpass=f=75,afftdn=nr=7:nf=-46,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5")
 vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N];vo*=.8/(abs(vo).max() if v=="1" else np.percentile(abs(vo),99.995))
-FN=dict(thud="a1",air="a2",boom="a3",paper="a4",rumble="a5",bed="a6",bed2="a7",bed3="a8")
-F={k:ld(f"sfx5/{FN.get(k,k)}.mp3") for k in [*FN,*"woosh swish deep riser digi tik pop cap jepret uang stabilo jet ketik ramai".split()]}
+FN=dict(thud="a1",boom="a3",paper="a4",rumble="a5")
+F={k:ld(f"sfx6/{FN.get(k,k)}.mp3") for k in [*FN,*"swish deep riser digi tik pop cap jepret uang stabilo jet ketik ramai".split()]}
 # lembutkan suara yang terlalu tajam supaya tetap elegan
 def lp(a,fc):
   f=np.fft.rfft(a,axis=0);q=np.fft.rfftfreq(len(a),1/SR);return np.fft.irfft(f/np.sqrt(1+(q/fc)**4)[:,None],n=len(a),axis=0).astype(np.float32)
-for k,fc in dict(digi=6500,ketik=5200,tik=6000,pop=6500,riser=6000,woosh=7000,stabilo=6000,jepret=6500,cap=5000).items():F[k]=lp(F[k],fc)
+for k,fc in dict(digi=6500,ketik=5200,tik=6000,pop=6500,riser=6000,stabilo=6000,jepret=6500,cap=5000).items():F[k]=lp(F[k],fc)
 fx=np.zeros((N,2),np.float32);LOG=[]
 def put(name,t,peak,ref=0,cut=(0,None),fo=.05,fi=.004,laju=1.,pan=0.):
   a=F[name];s=int(cut[0]*SR);e=len(a) if cut[1] is None else int(cut[1]*SR);a=a[s:e];ref=(ref-cut[0])/laju
@@ -25,15 +25,6 @@ def put(name,t,peak,ref=0,cut=(0,None),fo=.05,fi=.004,laju=1.,pan=0.):
   a=a[:max(0,N-i)];fx[i:i+len(a)]+=a
 hit=lambda t,g=.26:put("thud",t,g,.03,(0,2.2),1.2)
 pop=lambda t,g=.12,l=1.:put("pop",t,g,.02,(0,.6),.3,laju=l)
-last={}
-def lewat(jenis,t,g,jarak=.7,**k):
-  """whoosh/transisi: puncaknya jatuh di t, tidak bertumpuk"""
-  if t-last.get("w",-9)<jarak:return
-  last["w"]=t
-  if jenis=="woosh":put("woosh",t,g,.88,(.35,1.6),.5,.05,**k)
-  if jenis=="deep":put("deep",t,g,.93,(.3,2.2),.8,.08,**k)
-  if jenis=="swish":put("swish",t,g,.4,(.15,.85),.25,.02,**k)
-  if jenis=="air":put("air",t,g,1.5,(.5,3.0),1.0,.1,**k)
 def tulis(t,g=.10):put("swish",t+.1,g,.4,(.15,.85),.25,.02,laju=1.12+.1*rg.random())
 def hitung(t0,t1,n,g=.13,akhir=True,mulai=0,ease=3):
   """hitungan digital: n langkah mengikuti easing-out angka, makin lambat menjelang akhir"""
@@ -47,32 +38,21 @@ naik=lambda t,g=.11,d=1.8:put("riser",t,g,4.13,(4.13-d,4.3),.12,d*.6)
 def garis(t,i,g=.17):put("stabilo",t,g,[1.0,1.95,2.75][i%3],[(1.,1.4),(1.95,2.3),(2.75,3.2)][i%3],.1)
 def gema(name,t0,t1,s,g,fi=.8,fo=.8):put(name,t0,g,s,(s,s+t1-t0),fo,fi)
 if v=="1":
-  lewat("air",.95,.10);naik(.98,.09,.95);hitung(.98,1.95,12,.13);hit(1.05,.24)
-  lewat("woosh",2.07,.24);put("air",2.3,.10,1.5,(.5,3.0),1.0);tulis(2.6);hit(2.62,.26);tulis(3.35,.07)
-  lewat("woosh",4.37,.2)
+  naik(.98,.09,.95);hitung(.98,1.95,12,.13);hit(1.05,.24)
+  tulis(2.6);hit(2.62,.26);tulis(3.35,.07)
   for i,(t,g) in enumerate(((5.46,.32),(5.65,.34),(5.82,.46))):hit(t,g);put("deep",t,.10+.03*i,.93,(.75,1.5),.4,.03)
   put("boom",5.82,.22,.03,fo=.8)
-  lewat("woosh",6.47,.24);tulis(6.7);pop(6.95,.13);pop(7.15,.09,1.1)
-  lewat("deep",8.24,.22);gema("ramai",8.1,10.95,60,.05)
-  lewat("air",10.87,.11);naik(11.42,.09,1.2);put("boom",11.42,.5,.03,fo=.8);tulis(10.96,.07)
+  tulis(6.7);pop(6.95,.13);pop(7.15,.09,1.1)
+  naik(11.42,.09,1.2);put("boom",11.42,.5,.03,fo=.8);tulis(10.96,.07)
 else:
-  sc=json.load(open(sys.argv[2]))[v];S=sc["s"];prev=None;ke=0
+  sc=json.load(open(sys.argv[2]))[v];S=sc["s"]
   for q in S:
     k,t=q["k"],q["t"];a=q.get("at",[]);a=a if isinstance(a,list) else [a];m=q.get("m")
-    T=t-X/2  # tengah peralihan
-    besar=k not in("face","clip","photo");akhir=S[S.index(q)+1]["t"] if q is not S[-1] else END
-    # ---- transisi antar adegan
-    if t>0:
-      if k=="face" and prev=="face":lewat("swish",T,.055)
-      elif k=="face":lewat("swish",T,.11)
-      elif k in("clip","photo"):lewat("woosh" if ke%2 else "deep",T,.15 if prev!=k else .11);ke+=1
-      elif k!="dunia":lewat("woosh" if ke%2==0 else "deep",T,.23);ke+=1
-      else:lewat("deep" if ke%2 else "woosh",T,.13 if m=="haram" else .22);ke+=1
-    if besar:put("air",t+.5,.085,1.5,(.5,3.0),1.0)
+    akhir=S[S.index(q)+1]["t"] if q is not S[-1] else END
     # ---- teks masuk
-    if k not in("num","dots","date","behind","cal","span","board","logo"):
-      for i,x in enumerate(a[:len(q.get("x",[]))]):tulis(x,.075 if k=="face" else .10)
-    if q.get("subAt"):tulis(q["subAt"],.06)
+    if k not in("num","dots","date","behind","cal","span","board","logo","face","clip","photo","who","img"):
+      for i,x in enumerate(a[:len(q.get("x",[]))]):x-t>.7 and tulis(x,.10)
+    if q.get("subAt") and k!="who":tulis(q["subAt"],.06)
     # ---- khusus tiap animasi
     if k=="face" and a:hit(a[-1],.18)
     if k=="behind":naik(a[0],.11,1.6);hitung(a[0]-.05,a[0]+1.05,14,.13);hit(a[0]+.05,.38)
@@ -89,7 +69,7 @@ else:
       elif m=="egypt":
         gema("jet",t+.4,t+5.5,12,.10,1.2,2.0);[pop(t+2.0+i*.53,.11,1+.08*i) for i in range(2)];hit(a[-1],.2)
       else:
-        hit(a[0],.2);[(put("woosh",x-.25,.12,.88,(.35,1.6),.5,.05),pop(x,.15,1+.1*i),hit(x,.16)) for i,(_,x) in enumerate(q.get("tag",[]))]
+        hit(a[0],.2);[(put("swish",x-.2,.10,.4,(.15,.85),.25,.05,laju=.8),pop(x,.15,1+.1*i),hit(x,.16)) for i,(_,x) in enumerate(q.get("tag",[]))]
     if k=="img":(put("boom",a[0],.42,.03,fo=.8) if a else hit(t+.1,.28));put("rumble",t+.3,.10,1.3,(.3,4.0),1.8)
     if k in("letter","doc"):
       put("paper",t+.55,.26,2.5,(1.2,4.6),.8);hit(a[-1],.16)
@@ -114,7 +94,7 @@ else:
     if k=="dunia":
       [hit(x,.36 if m=="giza" and x==a[-1] else .18) for x in a]
       if m=="giza":put("jet",t+.5,.24,14.4,(13.2,18.5),2.6,.5);put("boom",a[-1],.26,.03,fo=.8)
-      if m=="kabin":gema("jet",t,akhir,0,.05,.6,.6);lewat("deep",138.2,.2);put("air",138.6,.12,1.5,(.5,3.0),1.0);[put("tik",138.95+i*.062+.02*rg.random(),.045+.02*rg.random(),.005,(0,.12),.05,laju=.55+.25*rg.random(),pan=rg.uniform(-.5,.5)) for i in range(38)];gema("ramai",139.0,akhir+.2,30,.06)
+      if m=="kabin":gema("jet",t,akhir,0,.05,.6,.6);put("deep",138.4,.16,.93,(.3,2.2),.8,.08);[put("tik",138.95+i*.062+.02*rg.random(),.045+.02*rg.random(),.005,(0,.12),.05,laju=.55+.25*rg.random(),pan=rg.uniform(-.5,.5)) for i in range(38)];gema("ramai",139.0,akhir+.2,30,.06)
       if m=="papan":
         x=t+.1
         while x<t+2.15:u=(x-t)/2.15;put("ketik",x,(.13*(1-u*.55))*(.7+.3*rg.random()),.1,(.02,.16),.06,laju=1.05+.3*rg.random(),pan=rg.uniform(-.4,.4));x+=.038+.075*u*u
@@ -124,20 +104,10 @@ else:
       if m=="tiket":
         [put("swish",t+.25+i*.45,.08,.4,(.15,.85),.25,.02,laju=.85+.08*(i%3),pan=(-.5,.5)[i%2]) for i in range(5)];[put("paper",t+.1+i*.42,.14,*[(2.9,(2.7,3.35)),(2.3,(1.95,2.6)),(4.7,(4.45,5.1))][i%3],.3) for i in range(6)]
         put("cap",a[-1],.26,.017,fo=.1)
-    prev=k
-bed=np.zeros((N,2),np.float32)
-if v=="1":
-  s=F["bed"]/abs(F["bed"]).max();o=s[int(1.45*SR):];n=min(len(o),N);bed[:n]+=o[:n];i=int((11.42-2.42)*SR);bed[i:]+=s[:N-i]
-else:
-  p=-1.2;j=0
-  while p<END:
-    a=F[("bed","bed2","bed3")[j%3]].copy();a/=abs(a).max();n=len(a);r=SR;a[:r]*=np.linspace(0,1,r)[:,None];i=int(p*SR)
-    if i<0:a=a[-i:];i=0
-    a=a[:N-i];bed[i:i+len(a)]+=a;p+=10.6;j+=1
-env=np.convolve(abs(vo).mean(1),np.ones(9600)/9600,"same");bed*=(.17*(1-.35*np.clip(env/.06,0,1)))[:,None]
+env=np.convolve(abs(vo).mean(1),np.ones(9600)/9600,"same")
 # efek merunduk tipis (maks 38%) saat orang bicara supaya kata tetap jelas
 fx*=(1-.38*np.clip(env/.1,0,1))[:,None]
-m=vo+fx+bed;k=int((.3 if v=="1" else .45)*SR)
+m=vo+fx;k=int((.3 if v=="1" else .45)*SR)
 if v!="2":m[-k:]*=np.linspace(1,0,k)[:,None]
 db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
 W=SR//2;seg=[(db(fx[i:i+W]),db(vo[i:i+W]),i/SR) for i in range(0,N-W,W)]

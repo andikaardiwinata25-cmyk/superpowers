@@ -24,7 +24,7 @@ const OUT = {...CL, easing: Easing.bezier(0.16, 1, 0.3, 1)};
 const X = 7;
 const A = (n: string) => staticFile(`v1/w/${n}`);
 
-type Scene = {t: number; k: string; z?: number; x?: string[]; at?: number[] | number; src?: string | string[]; trim?: number; pan?: number; pos?: string[]; role?: string; label?: string; n?: string | string[]; m?: string; tag?: [string, number][]; sub?: string; subAt?: number; head?: string; title?: string; rows?: string[]; from?: string; to?: string; ok?: boolean; geser?: number[]; y?: number; dok?: Dok};
+type Scene = {penuh?: boolean; t: number; k: string; z?: number; x?: string[]; at?: number[] | number; src?: string | string[]; trim?: number; pan?: number; pos?: string[]; role?: string; label?: string; n?: string | string[]; m?: string; tag?: [string, number][]; sub?: string; subAt?: number; head?: string; title?: string; rows?: string[]; from?: string; to?: string; ok?: boolean; geser?: number[]; y?: number; dok?: Dok};
 // L(detik absolut) -> frame lokal adegan
 type P = {s: Scene; v: number; L: (sec: number) => number; start: number; len: number};
 const arr = (a: Scene['at']) => (Array.isArray(a) ? a : [a ?? 0]);
@@ -123,7 +123,7 @@ const WhoScene: React.FC<P> = ({s, L, len}) => {
     return src[i].endsWith('.mp4') ? <Sequence from={from} layout="none"><OffthreadVideo muted src={A(src[i])} style={st} /></Sequence> : <Img src={A(src[i])} style={st} />;
   };
   const tepi = 'linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent)';
-  const lapis = (i: number, from: number) => <div style={{position: 'absolute', inset: 0, opacity: from ? interpolate(n, [from, from + X], [0, 1], CL) : 1}}>{media(i, from, true)}<div style={{position: 'absolute', left: 410, top: 0, width: 1100, height: 1080, overflow: 'hidden', maskImage: tepi, WebkitMaskImage: tepi}}>{media(i, from, false)}</div></div>;
+  const lapis = (i: number, from: number) => <div style={{position: 'absolute', inset: 0, opacity: from ? interpolate(n, [from, from + X], [0, 1], CL) : 1}}>{s.penuh ? media(i, from, false) : <>{media(i, from, true)}<div style={{position: 'absolute', left: 410, top: 0, width: 1100, height: 1080, overflow: 'hidden', maskImage: tepi, WebkitMaskImage: tepi}}>{media(i, from, false)}</div></>}</div>;
   return (
     <AbsoluteFill style={{background: '#08130f', overflow: 'hidden'}}>
       {lapis(0, 0)}{src.length > 1 ? lapis(1, half) : null}
