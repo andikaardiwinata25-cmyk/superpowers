@@ -50,12 +50,20 @@ def m(names,line=False):
   return cv2.GaussianBlur(a,(0,0),.7 if line else 1.6)
 cv2.imwrite(f"{P}/topeng1.png",np.dstack([m(["Saudi Arabia"]),m(["Israel"]),m(["Iran"])]))      # R iran G israel B saudi
 cv2.imwrite(f"{P}/topeng2.png",np.dstack([m(None,True),m(["United Arab Emirates"]),m(["Egypt"])]))  # R mesir G uea B batas
-# --- gunung: DEM Merapi, warna prosedural
-d=.085;N=1600;lo,la=np.meshgrid(np.linspace(110.4457-d,110.4457+d,N,dtype=np.float64),np.linspace(-7.5407+d,-7.5407-d,N,dtype=np.float64))
-z=cv2.GaussianBlur(dem(12,lo,la),(0,0),1.5);px=2*d*111000/N;sl=np.hypot(cv2.Sobel(z,cv2.CV_32F,1,0)/8/px,cv2.Sobel(z,cv2.CV_32F,0,1)/8/px)
-rng=np.random.default_rng(2);no=sum(cv2.resize(rng.normal(size=(k,k)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC)/i for i,k in enumerate((25,80,250,800),1))*.12
-r=np.clip((z-1900)/600+no*1.2+(sl-.5)*.9,0,1)[...,None]
-c=np.array([42,66,50],np.float32)*(1-r)+np.array([82,90,102],np.float32)*r;c*=(1+no*.55)[...,None]
-c*=np.clip(shade(z,px,px,1.7,300,32),.12,1.9)[...,None];cv2.imwrite(f"{P}/gunung.jpg",np.clip(c,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,90])
-cv2.resize(z,(401,401),interpolation=cv2.INTER_AREA).astype("<i2").tofile(f"{P}/gunung.bin");print("gunung",z.min(),z.max())
-cv2.imwrite(f"{G}/cek.jpg",np.hstack([cv2.resize(col.clip(0,255).astype(np.uint8),(1200,840)),cv2.resize(c.clip(0,255).astype(np.uint8),(840,840))]))
+# --- gunung: DEM kepulauan Krakatau (Anak Krakatau di tengah), warna prosedural, 0 = laut
+d=.06;N=1600;lo,la=np.meshgrid(np.linspace(105.4236-d,105.4236+d,N,dtype=np.float64),np.linspace(-6.1016+d,-6.1016-d,N,dtype=np.float64))
+z=cv2.GaussianBlur(dem(13,lo,la),(0,0),2.2);px=2*d*111000/N;yy,xx=np.mgrid[0:N,0:N]-N/2+.5;rr=np.hypot(xx,yy)*px;th=np.arctan2(yy,xx)
+rng=np.random.default_rng(4);anak=np.clip((1900-rr)/300,0,1)
+al=sum(np.interp(th,np.linspace(-np.pi,np.pi,k+1),np.r_[v,v[0]])*w for k,w in ((22,1),(47,.7),(96,.5)) for v in [rng.normal(size=k)]).astype(np.float32) # alur lahar
+z+=cv2.GaussianBlur((al*5.5*anak*np.clip(rr/250,0,1)*np.clip(z/60,0,1)).astype(np.float32),(0,0),1.5)
+z-=(34*np.exp(-(rr/70)**2)).astype(np.float32)                          # kawah
+no=sum(cv2.resize(rng.normal(size=(k,k)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC)/i for i,k in enumerate((25,80,250,800),1))*.12
+sl=np.hypot(cv2.Sobel(z,cv2.CV_32F,1,0)/8/px,cv2.Sobel(z,cv2.CV_32F,0,1)/8/px);b=lambda *c:np.array(c,np.float32)
+batu=np.clip((sl-.75)*1.6+no,0,1)[...,None];hutan=b(38,72,48)*(1-batu)+b(78,92,104)*batu
+abu=b(62,64,72)+b(26,30,38)*np.clip(no*2,-1,1)[...,None];tepi=(np.clip(1-z/45,0,1)*np.clip(.5+no*3,0,1))[...,None];abu=abu*(1-.6*tepi)+b(40,70,52)*.6*tepi
+c=hutan*(1-anak[...,None])+abu*anak[...,None];c*=(1+no*.6)[...,None]*np.clip(shade(z,px,px,2.2,235,34),.2,1.9)[...,None]
+cv2.imwrite(f"{P}/gunung.jpg",np.clip(c,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,90])
+k=1+1.5*np.clip((2300-rr)/500,0,1)                                      # anak krakatau dilebihkan supaya terbaca
+laut=cv2.distanceTransform((z<4).astype(np.uint8),cv2.DIST_L2,5)*px   # dasar laut melandai dari pantai
+z=np.where(laut>0,-np.minimum(laut/11,60),z)
+cv2.resize((z*k).astype(np.float32),(401,401),interpolation=cv2.INTER_AREA).astype("<i2").tofile(f"{P}/gunung.bin");print("gunung",z.min(),z.max(),(z*k)[760:840,760:840].max())

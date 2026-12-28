@@ -29,20 +29,16 @@ const vert = 'varying vec2 vUv; varying float vD; void main(){vUv=uv; vec4 p=mod
 const frag = `varying vec2 vUv; varying float vD; uniform sampler2D map,m1,m2; uniform float saudi,israel,iran,mesir,uea,batas,near,far,terang,glow; uniform vec3 merah,emas,kabut;
 vec3 cat(vec3 c, float m, vec3 t, float k){float g=dot(c,vec3(.3,.59,.11)); vec3 q=mix(c,t*(.35+1.05*g),.62*k*m); float tepi=smoothstep(.1,.5,m)*(1.-smoothstep(.5,.95,m)); return q+t*tepi*.9*k;}
 void main(){float al=1.; vec3 c=texture2D(map,vUv).rgb;
-#ifdef NEGARA
  vec3 a=texture2D(m1,vUv).bgr, b=texture2D(m2,vUv).bgr;
  c=cat(c,a.r,merah,saudi); c=cat(c,a.g,merah,israel); c=cat(c,a.b,merah,iran); c=cat(c,b.b,emas,mesir); c=cat(c,b.g,emas,uea); c=mix(c,vec3(1.,.96,.88),b.r*batas);
-#else
- float r=distance(vUv,vec2(.5)); al=1.-smoothstep(.34,.485,r); c+=vec3(1.,.36,.12)*glow*(exp(-r*r*900.)*1.5+exp(-r*r*60.)*.35);
-#endif
  c*=terang; c=mix(c,kabut,smoothstep(near,far,vD)*.96); gl_FragColor=vec4(c,al);}`;
 type Warna = Partial<Record<'saudi' | 'israel' | 'iran' | 'mesir' | 'uea' | 'batas' | 'terang' | 'glow', number>>;
-const useBahan = (a: Aset | null, negara: boolean) => useMemo(() => new THREE.ShaderMaterial({vertexShader: vert, fragmentShader: frag, transparent: !negara, defines: negara ? {NEGARA: 1} : {}, uniforms: {
+const useBahan = (a: Aset | null) => useMemo(() => new THREE.ShaderMaterial({vertexShader: vert, fragmentShader: frag, uniforms: {
   map: {value: a?.tex[0]}, m1: {value: a?.tex[1]}, m2: {value: a?.tex[2]}, saudi: {value: 0}, israel: {value: 0}, iran: {value: 0}, mesir: {value: 0}, uea: {value: 0}, batas: {value: 0.3}, terang: {value: 0.82}, glow: {value: 0}, near: {value: 6}, far: {value: 12},
-  merah: {value: new THREE.Vector3(0.86, 0.27, 0.14)}, emas: {value: new THREE.Vector3(0.93, 0.74, 0.38)}, kabut: {value: new THREE.Vector3(0.035, 0.075, 0.062)}}}), [a, negara]);
+  merah: {value: new THREE.Vector3(0.86, 0.27, 0.14)}, emas: {value: new THREE.Vector3(0.93, 0.74, 0.38)}, kabut: {value: new THREE.Vector3(0.035, 0.075, 0.062)}}}), [a]);
 
 export const Kawasan: React.FC<{w: Warna; near: number; far: number; a: Aset | null}> = ({w, near, far, a}) => {
-  const mat = useBahan(a, true);
+  const mat = useBahan(a);
   const geo = useMemo(() => {
     if (!a) return null; const W = 601, H = 421; const [x0, y1] = ll(14, 48), [x1, y0] = ll(74, 6);
     const g = new THREE.PlaneGeometry(x1 - x0, y1 - y0, W - 1, H - 1); g.translate((x0 + x1) / 2, (y0 + y1) / 2, 0);
@@ -52,11 +48,21 @@ export const Kawasan: React.FC<{w: Warna; near: number; far: number; a: Aset | n
   Object.entries({...w, near, far}).forEach(([k, v]) => {mat.uniforms[k].value = v;});
   return <mesh geometry={geo} material={mat} />;
 };
-export const Gunung: React.FC<{glow: number; near: number; far: number; a: Aset | null}> = ({glow, near, far, a}) => {
-  const mat = useBahan(a, false);
-  const geo = useMemo(() => {if (!a) return null; const g = new THREE.PlaneGeometry(10, 10, 400, 400); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, (a.h[i] - 1200) * 7.4e-4); return g;}, [a]);
+const vertG = 'varying vec2 vUv; varying float vD,vH; varying vec2 vP; void main(){vUv=uv; vH=position.z; vP=position.xy; vec3 q=position; q.z=max(q.z,0.); vec4 p=modelViewMatrix*vec4(q,1.); vD=-p.z; gl_Position=projectionMatrix*p;}';
+const fragG = `varying vec2 vUv; varying float vD,vH; varying vec2 vP; uniform sampler2D map; uniform float near,far,glow,t;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float om(vec2 p){return ns(p*vec2(22.,34.)+vec2(t*.5,t*.8))*.5+ns(p*vec2(58.,92.)+vec2(-t*.9,t*1.1))*.27+ns(p*vec2(140.,230.)+vec2(t*1.6,-t))*.14+ns(p*vec2(330.,520.)+t*2.)*.07;}
+float fb(vec2 p){return ns(p*70.)*.45+ns(p*160.)*.33+ns(p*370.)*.22;}
+void main(){float r=length(vP); vec3 c=texture2D(map,vUv).rgb; float d1=fb(vP)-fb(vP+vec2(.0025,-.0025)); c*=.72+.56*fb(vP+3.)+d1*1.3; c+=vec3(1.,.34,.1)*glow*(exp(-r*r*420.)*1.7+exp(-r*r*16.)*.34);
+ float ee=.0035; float w=om(vP); float sx=(om(vP+vec2(ee,0.))-w), sy=(om(vP+vec2(0.,ee))-w); float jauh=smoothstep(6.,15.,vD); float lr=clamp(.5+(sy*1.1-sx*.7)*mix(2.2,.8,jauh),0.,1.);
+ vec3 s=mix(vec3(.012,.06,.078),vec3(.07,.2,.225),lr*.85); s=mix(s,vec3(.1,.17,.17),jauh*.55); s+=vec3(.6,.68,.66)*pow(lr,6.)*.3; s+=vec3(1.,.38,.13)*glow*exp(-r*r*1.3)*(.05+.5*lr*lr);
+ float buih=smoothstep(-.006,-.0005,vH)*smoothstep(.4,.7,ns(vP*vec2(90.)+t*.5)); s=mix(s,vec3(.7,.78,.77),buih*.6);
+ c=mix(s,c,smoothstep(-.0015,.003,vH)); gl_FragColor=vec4(c,1.-smoothstep(near,far,vD));}`;
+export const Gunung: React.FC<{glow: number; near: number; far: number; t: number; a: Aset | null}> = ({glow, near, far, t, a}) => {
+  const mat = useMemo(() => new THREE.ShaderMaterial({vertexShader: vertG, fragmentShader: fragG, transparent: true, uniforms: {map: {value: a?.tex[0]}, glow: {value: 0}, near: {value: 9}, far: {value: 17}, t: {value: 0}}}), [a]);
+  const geo = useMemo(() => {if (!a) return null; const g = new THREE.PlaneGeometry(10, 10, 400, 400); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, (a.h[i] - 1.5) * 8.6e-4); return g;}, [a]);
   if (!geo) return null;
-  Object.entries({glow, near, far, terang: 0.95}).forEach(([k, v]) => {mat.uniforms[k].value = v;});
+  Object.entries({glow, near, far, t}).forEach(([k, v]) => {mat.uniforms[k].value = v;});
   return <mesh geometry={geo} material={mat} />;
 };
 
