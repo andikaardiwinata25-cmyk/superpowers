@@ -3,6 +3,7 @@ import {Demo3D} from './Demo3D';
 import {DemoMap} from './DemoMap';
 import {Video1, VIDEO1_FRAMES} from './Video1';
 import {Video1Wide} from './Video1Wide';
+import {durasi, Perjalanan} from './Perjalanan';
 
 export const Root: React.FC = () => (
   <>
@@ -38,5 +39,17 @@ export const Root: React.FC = () => (
       fps={30}
       durationInFrames={VIDEO1_FRAMES}
     />
+    {[2, 3, 4].map((v) => (
+      <Composition
+        key={v}
+        id={`Video${v}Wide`}
+        component={Perjalanan}
+        defaultProps={{v}}
+        width={1920}
+        height={1080}
+        fps={30}
+        durationInFrames={durasi(v)}
+      />
+    ))}
   </>
 );
