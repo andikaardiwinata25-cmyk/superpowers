@@ -8,7 +8,7 @@ vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N]; vo*=0.8/abs(vo).max()
 fx=np.zeros((N,2),np.float32)
 def put(name,t,peak,ref,cut=(0,None),fo=.05):
   """taruh sfx sehingga titik ref (dtk dalam file) jatuh tepat di t"""
-  a=ld(f"sfx3/{name}.mp3");s=int(cut[0]*SR);e=len(a) if cut[1] is None else int(cut[1]*SR)
+  a=ld(f"sfx4/{name}.mp3");s=int(cut[0]*SR);e=len(a) if cut[1] is None else int(cut[1]*SR)
   a=a[s:e]*(peak/abs(a[s:e]).max());k=min(len(a),int(fo*SR));a[-k:]*=np.linspace(1,0,k)[:,None]
   i=int((t-ref+cut[0])*SR)
   if i<0:a=a[-i:];i=0
@@ -22,11 +22,11 @@ put("air",6.45,.11,**A)
 put("air",8.2,.12,**A)
 put("air",10.9,.08,**A)
 put("boom",11.42,.5,.03,fo=.8)
-bed=np.zeros((N,2),np.float32);src=ld("sfx3/bed.mp3");src/=abs(src).max()
+bed=np.zeros((N,2),np.float32);src=ld("sfx4/bed.mp3");src/=abs(src).max()
 one=src[int(1.45*SR):];n1=min(len(one),N);bed[:n1]+=one[:n1]
 i=int((11.42-2.42)*SR);bed[i:]+=src[:N-i]
 env=np.convolve(abs(vo).mean(1),np.ones(9600)/9600,"same");bed*=(.19*(1-.35*np.clip(env/.06,0,1)))[:,None]
 m=vo+fx+bed
 k=int(.3*SR);m[-k:]*=np.linspace(1,0,k)[:,None]
 print("rasio VO/fx+bed dB",20*np.log10(np.sqrt((vo**2).mean()/((fx+bed)**2).mean())))
-subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar","48000","-ac","2","-i","-","-af","volume=0.4dB,alimiter=limit=0.84:level=false","-c:a","pcm_s16le","work/mix1.wav"],input=m.astype(np.float32).tobytes())
+subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar","48000","-ac","2","-i","-","-af","volume=0.4dB,alimiter=limit=0.84:level=false","-c:a","pcm_s16le","work/b/mix1.wav"],input=m.astype(np.float32).tobytes())

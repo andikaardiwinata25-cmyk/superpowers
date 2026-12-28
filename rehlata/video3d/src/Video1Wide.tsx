@@ -16,7 +16,7 @@ const IVORY = '#F6F1E6';
 const GOLD = '#DDBf83';
 const SANS = 'Montserrat, sans-serif';
 const TITLE = 'Inter, sans-serif';
-const TIGHT = '-0.06em';
+const TIGHT = '-0.078em';
 const f = (s: number) => Math.round(s * 30);
 const CL = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const OUT = {...CL, easing: Easing.bezier(0.16, 1, 0.3, 1)};
@@ -27,14 +27,11 @@ const X = 7; // lama dissolve (frame)
 const Rise: React.FC<{at: number; dur?: number; style?: React.CSSProperties; children: React.ReactNode}> = ({at, dur = 22, style, children}) => {
   const p = interpolate(useCurrentFrame(), [at, at + dur], [0, 1], OUT);
   return (
-    <div style={{overflow: 'hidden', padding: '0.06em 0.05em 0.2em', margin: '-0.06em -0.05em -0.2em', ...style}}>
-      <div style={{transform: `translateY(${(1 - p) * 105}%)`, opacity: p}}>{children}</div>
+    <div style={{clipPath: 'inset(-14px -60px -34px -60px)', ...style}}>
+      <div style={{transform: `translateY(${(1 - p) * 118}%)`, opacity: Math.min(1, p * 1.6)}}>{children}</div>
     </div>
   );
 };
-const Rule: React.FC<{at: number; w: number; style?: React.CSSProperties}> = ({at, w, style}) => (
-  <div style={{height: 2, background: GOLD, width: interpolate(useCurrentFrame(), [at, at + 26], [0, w], OUT), ...style}} />
-);
 const Grade: React.FC = () => (
   <AbsoluteFill style={{background: 'radial-gradient(ellipse at 52% 45%, transparent 45%, rgba(4,10,8,.5) 100%), linear-gradient(0deg, rgba(4,10,8,.6), transparent 30%)'}} />
 );
@@ -53,7 +50,7 @@ const Subs: React.FC = () => {
   const i = chunks.findIndex((c, k) => t >= c[0].start - 0.08 && t < Math.min(c[c.length - 1].end + 0.3, (chunks[k + 1]?.[0].start ?? 99) - 0.08));
   if (i < 0 || t > 10.88) return null;
   return (
-    <div style={{position: 'absolute', bottom: 74, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 36, color: IVORY, textShadow: '0 1px 3px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.65)'}}>
+    <div style={{position: 'absolute', bottom: 74, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 600, letterSpacing: '-0.035em', fontSize: 36, color: IVORY, textShadow: '0 1px 3px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.65)'}}>
       {chunks[i].map((w, k) => (
         <span key={k} style={{margin: '0 5px', color: w.key ? GOLD : IVORY, opacity: interpolate(t, [w.start - 0.05, w.start + 0.13], [0.28, 1], CL)}}>{w.text}</span>
       ))}
@@ -80,7 +77,7 @@ const SceneA: React.FC = () => {
   return (
     <Face from={0} seg="a" segCount={64} zoom={(k) => 1 + k * 0.0007} shade="linear-gradient(180deg, rgba(8,20,16,.86), rgba(8,20,16,.62) 60%, rgba(8,20,16,.3))" dim={(k) => interpolate(k, [0, 24], [0.35, 1], CL)}>
       <div style={{position: 'absolute', top: 52, left: 70, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Rise at={0}><div style={{fontFamily: TITLE, fontWeight: 600, fontSize: 62, lineHeight: 1.1, color: GOLD, letterSpacing: '-0.045em'}}>Travel Umroh</div></Rise>
+        <Rise at={0}><div style={{fontFamily: TITLE, fontWeight: 600, fontSize: 62, lineHeight: 0.95, color: GOLD, letterSpacing: '-0.068em'}}>Travel Umroh</div></Rise>
       </div>
       <div style={{position: 'absolute', top: 118, left: 55, width: '100%', display: 'flex', justifyContent: 'center', gap: 0, fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 560, lineHeight: 1, color: IVORY, fontVariantNumeric: 'lining-nums'}}>
         {['20', '26'].map((d, i) => <Rise key={d} at={f(0.98) + i * 5} dur={28}>{d}</Rise>)}
@@ -123,9 +120,8 @@ const SceneB: React.FC = () => {
       </ThreeCanvas>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,19,15,.75), transparent 48%, rgba(8,19,15,.55))'}} />
       <div style={{position: 'absolute', left: 150, top: 150}}>
-        <Rise at={f(2.6 - T.b)} dur={26}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 178, lineHeight: 1.05, color: IVORY}}>Dinamika</div></Rise>
-        <Rule at={f(3.2 - T.b)} w={440} style={{margin: '26px 0 22px 10px'}} />
-        <Rise at={f(3.35 - T.b)} dur={22}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 500, fontSize: 60, lineHeight: 1.1, color: GOLD, paddingLeft: 8}}>yang tidak biasa</div></Rise>
+        <Rise at={f(2.6 - T.b)} dur={26}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 178, lineHeight: 0.95, color: IVORY}}>Dinamika</div></Rise>
+        <Rise at={f(3.35 - T.b)} dur={22}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 500, fontSize: 60, lineHeight: 0.95, color: GOLD, paddingLeft: 8}}>yang tidak biasa</div></Rise>
       </div>
     </AbsoluteFill>
   );
@@ -137,10 +133,9 @@ const SceneC: React.FC = () => {
   const n = useCurrentFrame();
   return (
     <Face from={f(T.c) - X} zoom={(k) => 1.05 + k * 0.0005 + hits.reduce((a, h) => a + interpolate(k, [h, h + 9], [0, 0.028], OUT), 0)} shade="linear-gradient(90deg, rgba(7,17,13,.88), rgba(7,17,13,.62) 32%, transparent 56%)" dim={(k) => interpolate(k, [hits[0] - 14, hits[0]], [0.25, 1], CL)}>
-      <div style={{position: 'absolute', left: 150, top: 215, fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 172, lineHeight: 1.06}}>
+      <div style={{position: 'absolute', left: 150, top: 215, fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 172, lineHeight: 0.92}}>
         {['Dar.', 'Der.', 'Dor.'].map((w, i) => <Rise key={w} at={hits[i] - 1} dur={12}><div style={{color: i === 2 ? GOLD : IVORY}}>{w}</div></Rise>)}
       </div>
-      <Rule at={hits[0]} w={2} style={{position: 'absolute', left: 116, top: 240, height: interpolate(n, [hits[0], hits[0] + 24], [0, 560], OUT)}} />
     </Face>
   );
 };
@@ -150,7 +145,7 @@ const makeScreen = () => {
   const c = document.createElement('canvas'); c.width = 900; c.height = 1880;
   const g = c.getContext('2d')!;
   const rr = (x: number, y: number, w: number, h: number, r: number, col: string | CanvasGradient) => {g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();};
-  g.letterSpacing = '-4px';
+  g.letterSpacing = '-6px';
   g.fillStyle = '#0f1614'; g.fillRect(0, 0, 900, 1880);
   rr(320, 36, 260, 62, 31, '#000');
   g.fillStyle = IVORY; g.font = '600 54px Inter'; g.fillText('Linimasa', 64, 214);
@@ -195,8 +190,7 @@ const SceneD: React.FC = () => {
         ))}
       </ThreeCanvas>
       <div style={{position: 'absolute', left: 150, top: 330}}>
-        <Rise at={f(6.68 - T.d) + X} dur={24}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 144, lineHeight: 1.03, color: IVORY}}>Di media<br />sosial</div></Rise>
-        <Rule at={f(7.1 - T.d) + X} w={360} style={{margin: '30px 0 0 8px'}} />
+        <Rise at={f(6.68 - T.d) + X} dur={24}><div style={{fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, fontSize: 144, lineHeight: 0.92, color: IVORY}}>Di media<br />sosial</div></Rise>
       </div>
       <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(8,19,15,.85), transparent 26%)'}} />
     </AbsoluteFill>
@@ -217,10 +211,9 @@ const SceneE: React.FC = () => {
 /* F: Masih kuatkah? */
 const SceneF: React.FC = () => (
   <Face from={f(T.end) - X} seg="f" segCount={45} segStart={324} zoom={(k) => 1.06 + k * 0.0011} shade="linear-gradient(90deg, rgba(7,17,13,.94), rgba(7,17,13,.8) 45%, rgba(7,17,13,.62))" dim={(k) => interpolate(k, [0, 22], [0.4, 1], CL)}>
-    <div style={{position: 'absolute', left: 130, top: 300, fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, lineHeight: 1}}>
+    <div style={{position: 'absolute', left: 130, top: 300, fontFamily: TITLE, letterSpacing: TIGHT, fontWeight: 600, lineHeight: 0.92}}>
       <Rise at={f(10.96 - T.end) + X} dur={18}><div style={{fontSize: 140, letterSpacing: TIGHT, color: IVORY}}>Masih</div></Rise>
       <Rise at={f(11.4 - T.end) + X} dur={18}><div style={{fontSize: 140, letterSpacing: TIGHT, color: GOLD}}>kuatkah?</div></Rise>
-      <Rule at={f(11.6 - T.end) + X} w={300} style={{margin: '26px 0 0 8px'}} />
     </div>
   </Face>
 );

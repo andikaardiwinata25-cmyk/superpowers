@@ -6,7 +6,7 @@ def ld(p,af=None):
   return np.frombuffer(subprocess.run(c,capture_output=True).stdout,np.float32).reshape(-1,2).copy()
 vo=ld(f"dl/{v}.mov","highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5")
 vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N];vo*=.8/np.percentile(abs(vo),99.995)
-F={k:ld(f"sfx3/{k}.mp3") for k in("air","thud","boom","paper","rumble","bed","bed2","bed3")}
+F={k:ld(f"sfx4/{k}.mp3") for k in("air","thud","boom","paper","rumble","bed","bed2","bed3")}
 fx=np.zeros((N,2),np.float32)
 def put(name,t,peak,ref,cut=(0,None),fo=.05):
   a=F[name];s=int(cut[0]*SR);e=len(a) if cut[1] is None else int(cut[1]*SR)
@@ -22,7 +22,7 @@ hit=lambda t,g=.24:put("thud",t,g,.03,(0,2.2),1.2)
 S=sc["s"];prev=None
 for q in S:
   k,t=q["k"],q["t"];a=q.get("at",[]);a=a if isinstance(a,list) else [a]
-  if k!=prev or k not in("face","clip","photo"):air(t,.075 if k in("face","clip","photo") else .11)
+  if k!=prev or k not in("face","clip","photo"):air(t,.075 if k in("face","clip","photo","img") else .11)
   if k=="face" and a:hit(a[-1],.15)
   if k=="behind":hit(a[0],.34)
   if k in("clip","ridge") and a:hit(a[0],.2)
@@ -30,16 +30,19 @@ for q in S:
   if k=="date":hit(a[0],.42);hit(a[-1],.2)
   if k=="map":
     if q["m"]=="war":put("boom",a[0],.42,.03,fo=.8)
-    elif q["m"] in("closed","stop"):hit(a[0],.4)
+    elif q["m"] in("closed","stop"):hit(a[-1],.4)
     else:hit(a[-1],.18)
     for n,x in q.get("tag",[]):hit(x,.16)
-  if k=="letter":put("paper",t+.55,.24,2.5,(1.2,4.6),.8);hit(a[-1],.16)
+  if k=="img":(put("boom",a[0],.42,.03,fo=.8) if a else hit(t+.1,.26))
+  if k=="photo":hit(t+.05,.1)
+  if k in("letter","doc"):put("paper",t+.55,.24,2.5,(1.2,4.6),.8);hit(a[-1],.16)
   if k=="graph":hit(a[0],.18)
   if k=="num":hit(a[0]+.2,.42)
   if k=="volcano":put("rumble",a[0],.36,1.3,(.3,6.5),2.5);hit(a[0],.3)
   if k in("board","span"):[hit(x,.17) for x in a]
   if k=="cal":[hit(a[0]+i*.3,.2) for i in range(4)]
-  if k=="dots":hit(a[0]+.5,.22);hit(a[1],.17);hit(a[2],.36)
+  if k=="dots":hit(a[0]+.5,.22);[hit(z,.2) for z in a[1:]]
+  for z in q.get("dok",{}).get("hlAt",[]):hit(z,.13)
   prev=k
 # musik: tiga frasa 13 dtk bergantian, saling tumpang 3,2 dtk
 bed=np.zeros((N,2),np.float32);p=-1.2;j=0
@@ -58,4 +61,4 @@ def go(g,out):
   s=r[r.rindex("Summary"):];I=float(s.split("I:")[1].split()[0]);P=float(s.split("Peak:")[1].split()[0]);return I,P
 g=0
 for _ in range(3):I,P=go(g,["-f","null","-"]);g+=-14-I
-print("LUFS,peak",go(round(g,2),["-c:a","pcm_s16le",f"work/mix{v}.wav"]),"gain",round(g,2))
+print("LUFS,peak",go(round(g,2),["-c:a","pcm_s16le",f"work/b/mix{v}.wav"]),"gain",round(g,2))
