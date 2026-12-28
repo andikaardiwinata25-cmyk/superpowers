@@ -89,7 +89,7 @@
 {"t": 152.35, "k": "clip", "src": "u_tawaf.mp4"},
 {"t": 153.9, "k": "face", "z": 1.0},
 {"t": 157.6, "k": "face", "z": 1.14},
-{"t": 161.5, "k": "face", "z": 1.03, "x": ["Maskapai", "alternatif"], "at": [163.0, 163.5]},
-{"t": 164.6, "k": "map", "m": "transit", "x": ["Transit"], "at": [165.6], "tag": [["Emirates", 167.4], ["Etihad", 168.6]]},
+{"t": 162.2, "k": "logo", "src": ["logo_emirates.png", "logo_etihad.png", "logo_omanair.png", "logo_hifly.png"], "x": ["Maskapai", "alternatif"], "at": [162.9, 163.4, 162.95]},
+{"t": 165.4, "k": "map", "m": "transit", "x": ["Transit"], "at": [165.8], "tag": [["Emirates", 167.4], ["Etihad", 168.6]]},
 {"t": 169.4, "k": "clip", "src": "u_senja.mp4"},
 {"t": 171.0, "k": "face", "z": 1.06}]}}

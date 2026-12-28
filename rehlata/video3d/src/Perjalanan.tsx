@@ -165,6 +165,34 @@ const RidgeScene: React.FC<P> = (p) => {
 /* ---------- Latar medan gelap ---------- */
 const Latar: React.FC<{pilih: number}> = ({pilih}) => <LatarMedan pilih={pilih}>{(el, z) => <ThreeCanvas width={1920} height={1080} camera={{position: [0, 0, z], fov: 40}}>{el}</ThreeCanvas>}</LatarMedan>;
 
+/* ---------- Logo maskapai ---------- */
+const LEMBUT = Easing.bezier(0.16, 0.84, 0.26, 1);
+const Kartu: React.FC<{src: string; at: number; w: number; h: number; isi?: number; i?: number; kilau?: boolean}> = ({src, at, w, h, isi = 0.72, i = 0, kilau}) => {
+  const n = useCurrentFrame(); const q = interpolate(n, [at, at + 34], [0, 1], {...CL, easing: LEMBUT}); const t = n / 30;
+  const y = (1 - q) * 110 + Math.sin(t * 1.5 + i * 0.9) * 5; const ry = (1 - q) * -46 + Math.sin(t * 1.1 + i * 0.8) * 2.2; const rx = (1 - q) * 16 + Math.cos(t * 1.2 + i) * 1.4;
+  const k = interpolate(n, [at + 16, at + 52], [-60, 160], {...CL, easing: Easing.inOut(Easing.sin)});
+  return (
+    <div style={{width: w, height: h, opacity: Math.min(1, q * 1.5), filter: q < 1 ? `blur(${(1 - q) * 9}px)` : undefined, transform: `perspective(1500px) translate3d(0, ${y}px, 0) rotateY(${ry}deg) rotateX(${rx}deg) scale(${0.9 + 0.1 * q})`, borderRadius: w * 0.065, background: 'linear-gradient(165deg, #ffffff, #f4f1ea 70%, #e7e2d6)', boxShadow: '0 34px 70px rgba(0,0,0,.45), 0 6px 16px rgba(0,0,0,.28)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative'}}>
+      <Img src={A(src)} style={{width: w * isi, height: h * 0.66, objectFit: 'contain'}} />
+      {kilau ? <div style={{position: 'absolute', top: '-30%', bottom: '-30%', left: `${k}%`, width: '34%', transform: 'rotate(16deg)', background: 'linear-gradient(90deg, transparent, rgba(214,178,98,.3), transparent)'}} /> : null}
+    </div>
+  );
+};
+const LogoScene: React.FC<P> = ({s, L, len}) => {
+  const n = useCurrentFrame(); const at = arr(s.at); const src = s.src as string[]; const z = 1 + 0.025 * (n / len);
+  return (
+    <AbsoluteFill style={{background: '#0b1a15'}}>
+      <Latar pilih={1} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 56%, rgba(26,66,52,.55), rgba(6,16,12,.6) 70%)'}} />
+      <AbsoluteFill style={{transform: `scale(${z})`}}>
+        <div style={{position: 'absolute', left: 0, width: '100%', top: 214, display: 'flex', justifyContent: 'center', gap: 38, ...bigText, fontSize: JUDUL, lineHeight: 0.93}}>{s.x!.map((q, i) => <Rise key={i} at={L(at[i])}><span style={{color: i ? GOLD : IVORY}}>{q}</span></Rise>)}</div>
+        <div style={{position: 'absolute', left: 0, width: '100%', top: 490, display: 'flex', justifyContent: 'center', gap: 30}}>{src.map((q, i) => <Kartu key={q} src={q} at={L(at[2]) + i * 8} w={400} h={260} isi={[0.58, 0.74, 0.84, 0.62][i]} i={i} kilau />)}</div>
+      </AbsoluteFill>
+      <Foot />
+    </AbsoluteFill>
+  );
+};
+
 /* ---------- Kartu tanggal ---------- */
 const DateScene: React.FC<P> = ({s, L}) => {
   const at = arr(s.at); const x = s.x!;
@@ -220,7 +248,10 @@ const MapScene: React.FC<P> = (p) => {
       {m === 'egypt' || m === 'stop' ? <><Tag c={[32.4, 26.2]} t="Mesir" dy={0} /><Tag c={[43.5, 24.8]} t="Arab Saudi" dy={0} /><Tag c={C.Kairo} t="Kairo" a={12} dy={-34} dx={-20} /></> : null}
       {m === 'egypt' ? <Tag c={[48.2, 33.2]} t="Zona konflik" a={L(s.subAt!)} col="#ffc2ab" dy={0} /> : null}
       {['egypt', 'stop', 'transit'].includes(m) ? <Tag c={C.Jeddah} t="Jeddah" a={24} dy={m === 'egypt' ? -14 : 40} dx={m === 'egypt' ? 92 : 0} /> : null}
-      {m === 'transit' ? <><Tag c={C.Dubai} t="Emirates · Dubai" a={L(s.tag![0][1])} col="#f0d49a" dx={60} dy={-66} /><Tag c={C['Abu Dhabi']} t="Etihad · Abu Dhabi" a={L(s.tag![1][1])} col="#f0d49a" dx={30} dy={70} /></> : null}
+      {m === 'transit' ? ([[C.Dubai, 'Dubai', 'logo_emirates.png', 0.56, -62, 210, -122], [C['Abu Dhabi'], 'Abu Dhabi', 'logo_etihad.png', 0.74, 48, 210, 92]] as [Pt, string, string, number, number, number, number][]).map(([c, t, src, isi, dy, kx, ky], i) => {
+        const [x, y] = proj(c); const a = L(s.tag![i][1]);
+        return <React.Fragment key={t}><Tag c={c} t={t} a={a - 10} col="#f0d49a" dx={-96} dy={dy * 0.5} /><div style={{position: 'absolute', left: x + kx - 130, top: y + ky - 80}}><Kartu src={src} at={a - 6} w={260} h={160} isi={isi} i={i} kilau /></div></React.Fragment>;
+      }) : null}
       <Head p={p} y={BAWAH} accent={m === 'closed' || m === 'stop' ? COPPER : GOLD} />
     </AbsoluteFill>
   );
@@ -452,7 +483,7 @@ const Subs: React.FC<{v: number}> = ({v}) => {
 };
 
 /* ---------- Rangkai ---------- */
-const K: Record<string, React.FC<P>> = {face: FaceScene, behind: BehindScene, clip: ClipScene, photo: PhotoScene, who: WhoScene, ridge: RidgeScene, date: DateScene, map: MapScene, letter: LetterScene, img: ImgScene, doc: DocScene, graph: GraphScene, num: NumScene, volcano: VolcanoScene, board: BoardScene, span: SpanScene, cal: CalScene, dots: DotsScene};
+const K: Record<string, React.FC<P>> = {face: FaceScene, behind: BehindScene, clip: ClipScene, photo: PhotoScene, who: WhoScene, ridge: RidgeScene, date: DateScene, map: MapScene, letter: LetterScene, img: ImgScene, logo: LogoScene, doc: DocScene, graph: GraphScene, num: NumScene, volcano: VolcanoScene, board: BoardScene, span: SpanScene, cal: CalScene, dots: DotsScene};
 const all = data as unknown as Record<string, {end: number; s: Scene[]}>;
 export const durasi = (v: number) => f(all[v].end);
 const Fade: React.FC<{on: boolean; children: React.ReactNode}> = ({on, children}) => <AbsoluteFill style={{opacity: on ? interpolate(useCurrentFrame(), [0, X], [0, 1], CL) : 1}}>{children}</AbsoluteFill>;
